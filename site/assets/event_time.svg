@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="268" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 268" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="268"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-268)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="268" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="217" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="255" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,510) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="236" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,472) scale(1,-1)">EVENT TIME AND ARRIVAL ORDER ARE DIFFERENT AXES</text>
+			<rect x="18" y="224" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="187" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,374) scale(1,-1)">Arrival order</text>
+			<rect x="135" y="169" width="52" height="31" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="156.105859375" y="181.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,363) scale(1,-1)">12</text>
+			<path d="M 187,184 L 203,184 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="203 184, 198.6121 186.3971, 198.6121 181.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="203" y="169" width="52" height="31" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="224.105859375" y="181.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,363) scale(1,-1)">17</text>
+			<path d="M 255,184 L 271,184 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="271 184, 266.6121 186.3971, 266.6121 181.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="271" y="169" width="52" height="31" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="292.105859375" y="181.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,363) scale(1,-1)">14</text>
+			<path d="M 323,184 L 339,184 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="339 184, 334.6121 186.3971, 334.6121 181.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="339" y="169" width="52" height="31" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="360.105859375" y="181.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,363) scale(1,-1)">23</text>
+			<text x="18" y="147" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,294) scale(1,-1)">Numbers are event timestamps; arrival 3 is out of order.</text>
+			<path d="M 40,84 L 390,84 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 40,79 L 40,89 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="35.43955078125" y="65" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,130) scale(1,-1)">10</text>
+			<path d="M 140,79 L 140,89 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="135.43955078125" y="65" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,130) scale(1,-1)">14</text>
+			<path d="M 240,79 L 240,89 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="235.43955078125" y="65" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,130) scale(1,-1)">18</text>
+			<path d="M 290,79 L 290,89 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="285.43955078125" y="65" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,130) scale(1,-1)">20</text>
+			<path d="M 365,79 L 365,89 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="360.43955078125" y="65" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,130) scale(1,-1)">23</text>
+			<rect x="40" y="90" width="250" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="136.283984375" y="98" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,196) scale(1,-1)">window [10, 20)</text>
+			<path d="M 240,133 L 240,90 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="240 90, 242.3971 94.38791, 237.6029 94.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<text x="250" y="120" style="font-family: Arial; font-size: 8.2px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,240) scale(1,-1)">watermark 18</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">A watermark is an event-time progress policy, not the latest arrival.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Finalize at the configured window/lateness boundary; handle late data.</text>
+		</g>
+	</g>
+</svg>

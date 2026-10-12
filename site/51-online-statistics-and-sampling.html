@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Statistics and Sampling · Engineering Large Language Models</title><meta name="description" content="Online Statistics and Sampling. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/51-online-statistics-and-sampling.html">
+<meta property="og:title" content="Online Statistics and Sampling"><meta property="og:description" content="Online Statistics and Sampling. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details open><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html" aria-current="page"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part VI - Application Architecture and Verification</div><article><header class="chapter-header"><p class="eyebrow">Chapter 51</p><h1>Online Statistics and Sampling</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#online-mean-and-variance">Online mean and variance</a><ul>
+<li><a href="#deriving-welfords-update">Deriving Welford's update</a></li>
+<li><a href="#merging-two-variance-states">Merging two variance states</a></li>
+<li><a href="#weighted-updates-and-removals">Weighted updates and removals</a></li>
+<li><a href="#worked-variance-trace">Worked variance trace</a></li>
+</ul>
+</li>
+<li><a href="#uniform-reservoir-sampling">Uniform reservoir sampling</a><ul>
+<li><a href="#uniformity-proof">Uniformity proof</a></li>
+<li><a href="#distributed-sampling">Distributed sampling</a></li>
+<li><a href="#weighted-sampling-without-replacement">Weighted sampling without replacement</a></li>
+</ul>
+</li>
+<li><a href="#sampled-traces-are-not-the-request-population">Sampled traces are not the request population</a></li>
+<li><a href="#check-your-design-sampling-and-moments">Check your design: sampling and moments</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>Moments, samples, and tail or window summaries answer different questions. Stable moments describe center and spread; uniform samples preserve inclusion probabilities. Each needs a contract for the quantity and time range it represents.</p></div>
+
+<p>The runnable <code>examples/streaming.py</code> reference includes mergeable Welford moments and exact immutable-record top-k. Its tests compare moments against Python's independent statistics implementation and compare partitioned top-k against a full sort. The remaining algorithms below are derivations and illustrative excerpts, not implementations certified by that suite.</p>
+<h2 id="online-mean-and-variance">Online mean and variance<a class="headerlink" href="#online-mean-and-variance" title="Permanent link">¶</a></h2>
+<p>For observations <code>x_1, ..., x_n</code>, define:</p>
+<ul>
+<li>count <code>n</code>;</li>
+<li>mean <code>mu_n = (1/n) sum_i x_i</code>;</li>
+<li>centered sum of squares <code>M2_n = sum_i (x_i - mu_n)^2</code>.</li>
+</ul>
+<p>The variance of the observed population is <code>M2_n / n</code>. For independent, identically distributed observations with finite variance, <code>M2_n / (n - 1)</code> is an unbiased estimator of the generating distribution's variance when <code>n &gt;= 2</code>. Serial correlation or nonidentical sampling can invalidate that interpretation without changing the recurrence.</p>
+<p>The algebraically simple formula <code>variance = mean(x^2) - mean(x)^2</code> can catastrophically cancel when the variance is small relative to the squared mean. For values near <code>10^9</code> separated by units, both terms are near <code>10^18</code>; subtracting them can discard the meaningful low-order bits.</p>
+<h3 id="deriving-welfords-update">Deriving Welford's update<a class="headerlink" href="#deriving-welfords-update" title="Permanent link">¶</a></h3>
+<p>Assume state <code>(n, mu_n, M2_n)</code> and a new observation <code>x</code>. Let <code>n' = n + 1</code> and <code>delta = x - mu_n</code>.</p>
+<p>The new mean is:</p>
+<p><code>mu_n' = (n mu_n + x) / n' = mu_n + delta / n'</code>.</p>
+<p>Define <code>delta2 = x - mu_n'</code>. Since <code>mu_n' = mu_n + delta / n'</code>, we have <code>delta2 = delta * n / n'</code>.</p>
+<p>For the old observations, shifting the center from <code>mu_n</code> to <code>mu_n'</code> gives:</p>
+<p><code>sum_{i=1}^n (x_i - mu_n')^2 = M2_n + n (mu_n - mu_n')^2</code>,</p>
+<p>because the cross term contains <code>sum_i (x_i - mu_n) = 0</code>. Adding the new observation and simplifying yields:</p>
+<p><code>M2_n' = M2_n + delta * delta2</code>.</p>
+<p>That produces the stable update:</p>
+<p>Example status: Illustrative Python excerpt; not standalone.</p>
+<pre><code class="language-python">def update(state, x):
+    n, mean, M2 = state
+    n2 = n + 1
+    delta = x - mean
+    mean2 = mean + delta / n2
+    delta2 = x - mean2
+    M2_2 = M2 + delta * delta2
+    return n2, mean2, M2_2
+</code></pre>
+<p>The method avoids subtracting two nearly equal large accumulated moments. It does not make floating point exact: use an adequate accumulator dtype, reject non-finite inputs according to policy, and consider compensated summation or pairwise reduction for extreme dynamic range.</p>
+<h3 id="merging-two-variance-states">Merging two variance states<a class="headerlink" href="#merging-two-variance-states" title="Permanent link">¶</a></h3>
+<p>Let disjoint partitions <code>A</code> and <code>B</code> have states <code>(n_A, mu_A, M2_A)</code> and <code>(n_B, mu_B, M2_B)</code>. Let <code>n = n_A + n_B</code> and <code>delta = mu_B - mu_A</code>.</p>
+<p>The combined mean is:</p>
+<p><code>mu = mu_A + delta * n_B / n</code>.</p>
+<p>The combined centered sum is:</p>
+<p><code>M2 = M2_A + M2_B + delta^2 * n_A n_B / n</code>.</p>
+<p>The final term accounts for separation between partition means. It follows by writing each deviation from the combined mean as <code>(x - mu_A) + (mu_A - mu)</code> or <code>(x - mu_B) + (mu_B - mu)</code>. Within-partition cross terms vanish because centered deviations sum to zero.</p>
+<p>This merge is associative over exact arithmetic and therefore supports tree reduction. Floating-point results still depend slightly on merge order. Balanced pairwise merging usually limits error better than repeatedly merging a huge state with a tiny state.</p>
+<p>Handle empty states explicitly. For vector features, <code>mean</code> and elementwise <code>M2</code> have feature shape. A full covariance needs a matrix outer-product accumulator and costs <code>O(d^2)</code> state, not <code>O(d)</code>.</p>
+<h3 id="weighted-updates-and-removals">Weighted updates and removals<a class="headerlink" href="#weighted-updates-and-removals" title="Permanent link">¶</a></h3>
+<p>For positive weights, store total weight <code>W</code>, weighted mean <code>mu</code>, and:</p>
+<p><code>M2 = sum_i w_i (x_i - mu)^2</code>.</p>
+<p>Adding <code>(x, w)</code> is the same as merging the current state with a one-point state:</p>
+<p><code>W' = W + w</code>,</p>
+<p><code>delta = x - mu</code>,</p>
+<p><code>mu' = mu + (w/W') delta</code>,</p>
+<p><code>M2' = M2 + w delta (x - mu') = M2 + (W w/W') delta^2</code>.</p>
+<p>Two weighted states merge by replacing counts <code>n_A, n_B</code> in the parallel formula with total weights <code>W_A, W_B</code>.</p>
+<p>If an exactly known point <code>(x, w)</code> leaves a window and <code>W' = W - w &gt; 0</code>, reverse the update:</p>
+<p><code>mu' = (W mu - w x) / W'</code>,</p>
+<p><code>M2' = M2 - w (x - mu)(x - mu')</code>.</p>
+<p>Removal is more sensitive to floating-point error, especially when <code>W'</code> is tiny relative to <code>W</code>. Periodically rebuilding from live window state can be safer. If the removed point is not stored exactly, Welford state alone cannot reconstruct it.</p>
+<p>Roundoff can leave a tiny negative <code>M2</code> after removal or merging. Clamp only a value within a justified floating-point tolerance of zero; a materially negative result indicates corrupted state, mismatched removal, or an implementation error.</p>
+<p>"Sample variance" for weights is not one universal formula. Frequency weights model repeated observations; reliability or inverse-variance weights use a different effective degrees-of-freedom correction. State the statistical interpretation before dividing weighted <code>M2</code>.</p>
+<h3 id="worked-variance-trace">Worked variance trace<a class="headerlink" href="#worked-variance-trace" title="Permanent link">¶</a></h3>
+<p>For <code>[4, 7, 13, 16]</code>, the state evolves:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>New value</th>
+<th style="text-align: right;"><code>n</code></th>
+<th style="text-align: right;"><code>mean</code></th>
+<th style="text-align: right;"><code>M2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5.5</td>
+<td style="text-align: right;">4.5</td>
+</tr>
+<tr>
+<td><code>13</code></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr>
+<td><code>16</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">90</td>
+</tr>
+</tbody>
+</table></div>
+<p>The population variance is <code>90/4 = 22.5</code>; the unbiased sample variance is <code>90/3 = 30</code>. Splitting into <code>A=[4,7]</code> and <code>B=[13,16]</code> gives means <code>5.5</code> and <code>14.5</code>, with <code>M2_A=M2_B=4.5</code>. The merge correction is <code>(14.5-5.5)^2 * 2*2/4 = 81</code>, so combined <code>M2 = 4.5 + 4.5 + 81 = 90</code>.</p>
+<h2 id="uniform-reservoir-sampling">Uniform reservoir sampling<a class="headerlink" href="#uniform-reservoir-sampling" title="Permanent link">¶</a></h2>
+<p>The goal is a simple random sample without replacement of size <code>min(k, N)</code> from a stream whose final length <code>N</code> is unknown. For <code>N &gt;= k</code>, every size-k subset must be equally likely; each item then has inclusion probability <code>k / N</code>. If <code>N &lt; k</code>, retain every item.</p>
+<p>Algorithm R fills the reservoir with the first <code>k</code> items. For the item at one-based position <code>i &gt; k</code>, draw <code>j</code> uniformly from <code>{1, ..., i}</code>. If <code>j &lt;= k</code>, replace reservoir slot <code>j</code>; otherwise discard the item.</p>
+<p>Example status: Illustrative Python excerpt; not standalone.</p>
+<pre><code class="language-python">def reservoir_sample(stream, k, rng):
+    if k &lt; 0:
+        raise ValueError(&quot;k must be nonnegative&quot;)
+    reservoir = []
+    for i, item in enumerate(stream, start=1):
+        if i &lt;= k:
+            reservoir.append(item)
+        else:
+            j = rng.randint(1, i)  # inclusive
+            if j &lt;= k:
+                reservoir[j - 1] = item
+    return reservoir
+</code></pre>
+<h3 id="uniformity-proof">Uniformity proof<a class="headerlink" href="#uniformity-proof" title="Permanent link">¶</a></h3>
+<p>Proceed by induction on processed length <code>i</code>.</p>
+<ul>
+<li>After <code>i = k</code>, every item is present with probability <code>1 = k/k</code>.</li>
+<li>Assume every earlier item is present after <code>i - 1</code> updates with probability <code>k/(i - 1)</code>.</li>
+<li>New item <code>i</code> is inserted exactly when <code>j &lt;= k</code>, which has probability <code>k/i</code>.</li>
+<li>An earlier retained item is replaced only when the algorithm chooses its particular slot. That occurs with probability <code>1/i</code>, so it survives the update with probability <code>(i - 1)/i</code>.</li>
+</ul>
+<p>Therefore an earlier item's final inclusion probability is:</p>
+<p><code>(k / (i - 1)) * ((i - 1) / i) = k / i</code>.</p>
+<p>The invariant holds for all <code>i &gt;= k</code>, and at <code>N &gt;= k</code> every item has probability <code>k/N</code>. Equal marginal probabilities alone do not prove uniform subsets. For a fixed size-k subset after step <code>i</code>, if it excludes item <code>i</code>, its probability is <code>(1 - k/i) / choose(i-1, k) = 1 / choose(i, k)</code>. If it includes item <code>i</code>, there are <code>i-k</code> possible predecessor subsets, each replacing its one extra member with probability <code>1/i</code>; the total is again <code>(i-k) / (i * choose(i-1, k)) = 1 / choose(i, k)</code>. This establishes the stronger uniform-subset invariant.</p>
+<p>The algorithm processes every record and makes one random draw after the reservoir fills. Skip-based reservoir algorithms improve constants for very long streams by sampling how many records to skip before the next replacement, while preserving the same sample distribution.</p>
+<h3 id="distributed-sampling">Distributed sampling<a class="headerlink" href="#distributed-sampling" title="Permanent link">¶</a></h3>
+<p>Concatenating arbitrary per-shard reservoirs and sampling uniformly from their items is biased when shard sizes differ. A record on a small shard has a larger chance of entering its local reservoir.</p>
+<p>Two exact approaches are:</p>
+<ul>
+<li>assign every record an independent continuous random priority derived from a stable record ID and sampling seed, retain the <code>k</code> smallest priorities per shard, then retain the global <code>k</code> smallest priorities; or</li>
+<li>merge local uniform reservoirs with weights derived from shard counts using the appropriate multivariate hypergeometric allocation.</li>
+</ul>
+<p>The priority approach has the same compositional proof as distributed top-k: a record outside a shard's local <code>k</code> smallest priorities cannot be among the global <code>k</code> smallest. Stable hash-derived priorities also make replay deterministic, but only if record identity and seed are stable and the hash behaves as a suitable pseudorandom function.</p>
+<p>For the shard-allocation approach, let shard sizes be <code>n_1, ..., n_p</code>, total <code>N</code>, and let <code>s_j</code> be the number of final sample records drawn from shard <code>j</code>, with <code>sum_j s_j = k</code>. A uniform global subset induces the multivariate hypergeometric law:</p>
+<p><code>P(s_1, ..., s_p) = product_j choose(n_j, s_j) / choose(N, k)</code>.</p>
+<p>First draw the allocation vector from this distribution. Then choose a uniform size-<code>s_j</code> subset from each shard. A local uniform reservoir of size <code>min(k, n_j)</code> is sufficient: choosing a uniform <code>s_j</code> subset of that reservoir is itself uniform over size-<code>s_j</code> subsets of the shard. This method requires trustworthy shard counts and coordinated random allocation.</p>
+<h3 id="weighted-sampling-without-replacement">Weighted sampling without replacement<a class="headerlink" href="#weighted-sampling-without-replacement" title="Permanent link">¶</a></h3>
+<p>For positive item weights <code>w_i</code>, "weighted" needs a target law. One common law chooses each next item with probability proportional to its weight among items not yet selected. Generate independent <code>U_i</code> uniform on <code>(0,1]</code>, define:</p>
+<p><code>priority_i = -ln(U_i) / w_i</code>,</p>
+<p>and retain the <code>k</code> smallest priorities. Since <code>-ln(U_i)</code> is exponential with rate one, dividing by <code>w_i</code> gives an exponential random variable with rate <code>w_i</code>. For <code>k = 1</code>, the probability that item <code>i</code> has the minimum clock is:</p>
+<p><code>P(i first) = w_i / sum_j w_j</code>.</p>
+<p>The memoryless property of exponential clocks makes the next minimum proportional to the remaining weights, producing sequential probability-proportional-to-size sampling without replacement.</p>
+<p>The priority is composable across shards: keep local <code>k</code> smallest, then global <code>k</code> smallest. Compute <code>-ln(U)/w</code> rather than <code>U^(1/w)</code> to avoid numerical underflow. Zero or negative weights are outside this model. Inclusion probability is not generally <code>k w_i / sum_j w_j</code>; that expression can exceed one and ignores without-replacement dependence.</p>
+<p>Sampling with replacement, weighted sampling, and time-decayed sampling have different distributions. Do not label them "reservoir sampling" without naming the target probability and random-priority construction.</p>
+<h2 id="sampled-traces-are-not-the-request-population">Sampled traces are not the request population<a class="headerlink" href="#sampled-traces-are-not-the-request-population" title="Permanent link">¶</a></h2>
+<p><a href="https://opentelemetry.io/docs/concepts/sampling/">OpenTelemetry sampling guidance</a> distinguishes head decisions, made before a trace completes, from tail decisions that can retain traces based on observed latency or errors. Tail sampling is useful for diagnosis, but its selected traces generally do not represent production traffic uniformly. Measure request counters and SLO histograms before selective trace export, or use a defensible sampling estimator.</p>
+<p>Here is an original example. A service handles 10,000 requests: 100 fail and 9,900 succeed. Retain every failure and independently retain each success with probability 0.01. If the realized sample contains 100 failures and 99 successes, the raw sampled error fraction is <code>100/199 ~= 50.25%</code>, while the population fraction is 1%.</p>
+<p>When each request has a known nonzero inclusion probability <code>p_i</code>, estimate a total by <code>sum(y_i / p_i)</code> over retained requests. In the example, weighted failures are 100 and weighted requests are <code>100 + 99/0.01 = 10,000</code>. Their ratio is 1%. The total estimator is unbiased under its sampling design; a ratio of two estimated totals is not generally unbiased, and this realized sample is unusually convenient. If the complete request count is independently known, divide the estimated failure total by that known count instead.</p>
+<p>Keep inclusion probabilities, policy versions, and sampling units with the data. A request-level metric cannot silently use span-level inclusion probabilities. Adaptive quotas, head-plus-tail selection, collector drops, and incomplete traces can make the effective probability unknown. A class sampled with probability zero cannot be recovered by weighting. Report that blind spot, and do not derive a population p99 from a failure-enriched trace sample. Weighted moments and quantiles need estimators that explicitly support those weights.</p>
+<p><strong>Worked check:</strong> does keeping every error make an unweighted sample suitable for an error-rate dashboard? No. It improves diagnostic coverage while altering the denominator. Separate diagnostic trace selection from population measurement.</p>
+<h2 id="check-your-design-sampling-and-moments">Check your design: sampling and moments<a class="headerlink" href="#check-your-design-sampling-and-moments" title="Permanent link">¶</a></h2>
+<p>When merging two partitions, explain why averaging their means without counts is wrong. For sampling, explain why equal-size samples from unequal-size partitions cannot simply be concatenated and treated as uniform. The answer must weight observations by the populations represented, not by how many summary objects happen to arrive.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="50-exact-streaming-queries-and-time-windows.html"><small>← Previous</small>Exact Streaming Queries and Time Windows</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><small>Next →</small>Heavy Hitters and Probabilistic Sketches</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

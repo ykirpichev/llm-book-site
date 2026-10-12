@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="310" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 310" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="310"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-310)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="310" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="259" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="297" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,594) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="278" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,556) scale(1,-1)">DATA RELEASES BIND PAYLOADS, LINEAGE, AND POLICY</text>
+			<rect x="18" y="266" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="193" width="110" height="44" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="36.575390625" y="218.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,436) scale(1,-1)">Immutable inputs</text>
+			<text x="33.9951171875" y="206.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,412) scale(1,-1)">source revision + ID</text>
+			<rect x="160" y="193" width="110" height="44" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="190.7935546875" y="218.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,436) scale(1,-1)">Transforms</text>
+			<text x="184.0603515625" y="206.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,412) scale(1,-1)">version + config</text>
+			<rect x="302" y="193" width="110" height="44" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="321.16259765625" y="218.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,436) scale(1,-1)">Features + scores</text>
+			<text x="323.84501953125" y="206.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,412) scale(1,-1)">versioned outputs</text>
+			<path d="M 128,215 L 160,215 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="160 215, 155.6121 217.3971, 155.6121 212.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 270,215 L 302,215 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="302 215, 297.6121 217.3971, 297.6121 212.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="76" width="144" height="49" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="41.33496093749999" y="103.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,207) scale(1,-1)">Lineage + policy catalog</text>
+			<text x="43.54365234374999" y="91.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,183) scale(1,-1)">parents, rights, decisions</text>
+			<rect x="200" y="76" width="88" height="49" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="219.60185546875" y="103.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,207) scale(1,-1)">Select + mix</text>
+			<text x="219.95458984375" y="91.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,183) scale(1,-1)">release rules</text>
+			<rect x="322" y="76" width="90" height="49" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="349.96416015625" y="103.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,207) scale(1,-1)">Manifest</text>
+			<text x="342.95048828125" y="91.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,183) scale(1,-1)">training input</text>
+			<path d="M 357,193 L 357,156 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 357,156 L 244,156 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 244,156 L 244,125 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="244 125, 246.3971 129.3879, 241.6029 129.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 162,100 L 200,100 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="200 100, 195.6121 102.3971, 195.6121 97.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<path d="M 288,100 L 322,100 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="322 100, 317.6121 102.3971, 317.6121 97.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<path d="M 73,169 L 357,169 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 73,193 L 73,169 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 215,193 L 215,169 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 328,193 L 328,169 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="18" y="146" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,292) scale(1,-1)">Lineage records</text>
+			<path d="M 145,169 L 145,125 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="145 125, 147.3971 129.3879, 142.6029 129.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">The manifest binds selected IDs and versions; payload objects stay immutable.</text>
+		</g>
+	</g>
+</svg>

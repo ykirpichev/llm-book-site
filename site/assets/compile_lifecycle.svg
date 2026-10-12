@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="342" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 342" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="342"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-342)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="342" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="291" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="329" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,658) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="310" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,620) scale(1,-1)">COLD COMPILATION IS NOT WARM REQUEST EXECUTION</text>
+			<rect x="18" y="298" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="238" width="152" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="46.96010742187501" y="262.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,525) scale(1,-1)">Request + configuration</text>
+			<text x="43.63286132812501" y="250.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,501) scale(1,-1)">shape, dtype, static choices</text>
+			<rect x="224" y="238" width="188" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="278.587548828125" y="262.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,525) scale(1,-1)">Compatible variant?</text>
+			<text x="262.16953125" y="250.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,501) scale(1,-1)">model, target, compiler identity</text>
+			<path d="M 170,259 L 224,259 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="224 259, 219.6121 261.3971, 219.6121 256.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="224" y="150" width="188" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="264.908203125" y="174.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,349) scale(1,-1)">Execute compatible variant</text>
+			<text x="261.490869140625" y="162.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,325) scale(1,-1)">measure warm calls separately</text>
+			<path d="M 318,238 L 318,193 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="318 193, 320.3971 197.3879, 315.6029 197.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="326" y="213" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,426) scale(1,-1)">hit</text>
+			<rect x="18" y="150" width="152" height="43" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="49.11621093750001" y="174.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,349) scale(1,-1)">Miss: admission policy</text>
+			<text x="46.60375976562501" y="162.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,325) scale(1,-1)">compile, fallback, or reject</text>
+			<path d="M 224,248 L 196,248 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 196,248 L 196,218 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 196,218 L 94,218 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 94,218 L 94,193 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="94 193, 96.39713 197.3879, 91.60287 197.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<rect x="18" y="57" width="152" height="43" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="57.4443359375" y="81.5" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,163) scale(1,-1)">Compile + validate</text>
+			<text x="53.4017333984375" y="69.5" style="font-family: Arial; font-size: 8.3px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,139) scale(1,-1)">publish trusted artifact</text>
+			<path d="M 94,150 L 94,100 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="94 100, 96.39713 104.3879, 91.60287 104.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<text x="101" y="120" style="font-family: Arial; font-size: 8.1px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,240) scale(1,-1)">if admitted</text>
+			<path d="M 170,78 L 318,78 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 318,78 L 318,150 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="318 150, 315.6029 145.6121, 320.3971 145.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<text x="216.52109375" y="91" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,182) scale(1,-1)">then execute</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">Prewarm important variants before readiness; bound the miss path.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">A supported fallback must exist before a policy can select it.</text>
+		</g>
+	</g>
+</svg>

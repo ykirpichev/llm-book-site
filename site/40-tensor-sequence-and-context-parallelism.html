@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tensor, Sequence, and Context Parallelism · Engineering Large Language Models</title><meta name="description" content="Tensor, Sequence, and Context Parallelism. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/40-tensor-sequence-and-context-parallelism.html">
+<meta property="og:title" content="Tensor, Sequence, and Context Parallelism"><meta property="og:description" content="Tensor, Sequence, and Context Parallelism. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details open><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html" aria-current="page"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part V - Distributed ML Systems</div><article><header class="chapter-header"><p class="eyebrow">Chapter 40</p><h1>Tensor, Sequence, and Context Parallelism</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#column-parallel-linear-layers">Column-parallel linear layers</a></li>
+<li><a href="#row-parallel-linear-layers">Row-parallel linear layers</a></li>
+<li><a href="#tensor-layouts-are-types">Tensor layouts are types</a></li>
+<li><a href="#vocabulary-parallel-embedding-and-loss">Vocabulary-parallel embedding and loss</a></li>
+<li><a href="#differentiate-vocabulary-parallel-cross-entropy">Differentiate vocabulary-parallel cross-entropy</a></li>
+<li><a href="#local-gemm-efficiency">Local GEMM efficiency</a></li>
+<li><a href="#sequence-parallelism">Sequence parallelism</a></li>
+<li><a href="#context-parallelism">Context parallelism</a></li>
+<li><a href="#causal-and-ragged-context">Causal and ragged context</a></li>
+<li><a href="#choosing-tp-versus-cp">Choosing TP versus CP</a></li>
+<li><a href="#topology-and-communicator-concurrency">Topology and communicator concurrency</a></li>
+<li><a href="#design-exercises">Design Exercises</a></li>
+<li><a href="#worked-solutions">Worked Solutions</a><ul>
+<li><a href="#1-paired-linear-layers">1. Paired linear layers</a></li>
+<li><a href="#2-vocabulary-parallel-loss">2. Vocabulary-parallel loss</a></li>
+<li><a href="#3-excess-tp">3. Excess TP</a></li>
+<li><a href="#4-sequence-versus-context">4. Sequence versus context</a></li>
+<li><a href="#5-causal-balance">5. Causal balance</a></li>
+<li><a href="#6-tp-and-cp-selection">6. TP and CP selection</a></li>
+</ul>
+</li>
+<li><a href="#carry-one-tensor-through-tensor-parallel-ownership">Carry one tensor through tensor-parallel ownership</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>Intra-layer parallelism partitions the tensor dimensions of one model replica. It makes large layers or long activations fit, but puts communication inside every transformer block and can shrink local kernels below efficient shapes.</p></div>
+
+<h2 id="column-parallel-linear-layers">Column-parallel linear layers<a class="headerlink" href="#column-parallel-linear-layers" title="Permanent link">¶</a></h2>
+<p>For a linear operation <code>Y = X A</code>, column parallelism partitions output columns of <code>A</code> across <code>p</code> ranks. Each rank computes a shard <code>Y_i = X A_i</code>. The input <code>X</code> is replicated across the tensor-parallel group, while the output feature dimension is sharded.</p>
+<p>This maps naturally to Q, K, V, or the first MLP projection when attention heads or intermediate features divide evenly. A following operation that can consume the sharded features avoids an immediate all-gather.</p>
+<p>Bias, activation, and gating should be applied locally when their partition matches. If the API materializes full <code>Y</code> unnecessarily, an all-gather erases the benefit and adds memory.</p>
+<h2 id="row-parallel-linear-layers">Row-parallel linear layers<a class="headerlink" href="#row-parallel-linear-layers" title="Permanent link">¶</a></h2>
+<p>Row parallelism partitions the input rows of <code>A</code> and the corresponding feature dimension of <code>X</code>. Rank <code>i</code> computes a partial output <code>X_i A_i</code>; partials must be summed across ranks. The result is usually produced by all-reduce, or reduce-scatter when the next region can consume a sharded output.</p>
+<p>A common transformer plan pairs a column-parallel expansion with a row-parallel contraction. In the forward pass, the intermediate activation remains sharded and the contraction's partial outputs require reduction. Backward has a corresponding boundary: a column-parallel layer produces partial input gradients that must be summed across tensor-parallel ranks, commonly by all-reduce or by a reduce-scatter/all-gather sequence when sequence parallelism is active. The same principle applies to attention projections: choose adjacent layouts so communication occurs at a small number of deliberate boundaries.</p>
+<h2 id="tensor-layouts-are-types">Tensor layouts are types<a class="headerlink" href="#tensor-layouts-are-types" title="Permanent link">¶</a></h2>
+<p>Treat each tensor as carrying a distribution type such as:</p>
+<ul>
+<li>replicated;</li>
+<li>sharded on hidden, head, vocabulary, sequence, or batch dimension;</li>
+<li>partial, meaning local values require reduction;</li>
+<li>uneven or padded shard with a validity mask.</li>
+</ul>
+<p>Operators transform these types. A compiler or framework can insert collectives, but a robust design should state them. Many accidental all-gathers come from an interface that forgets a tensor is already sharded.</p>
+<p>Residual connections require compatible layouts. Dropout masks, bias, and normalization statistics must have a defined logical mapping so changing tensor-parallel degree does not silently change model semantics beyond the reproducibility contract.</p>
+<h2 id="vocabulary-parallel-embedding-and-loss">Vocabulary-parallel embedding and loss<a class="headerlink" href="#vocabulary-parallel-embedding-and-loss" title="Permanent link">¶</a></h2>
+<p>Large vocabularies can shard embedding rows or output logits. For embedding lookup, each rank identifies token IDs it owns, produces local vectors for those IDs, and reduces or routes results. For vocabulary-parallel cross-entropy, compute a distributed log-sum-exp:</p>
+<ol>
+<li>reduce the maximum logit across vocabulary shards;</li>
+<li>compute local shifted exponentials and reduce their sums;</li>
+<li>locate the target token's owning shard and reduce its logit contribution;</li>
+<li>form loss and local gradient without gathering all logits.</li>
+</ol>
+<p>Numerical stability and padding vocabulary entries matter. Sampling from sharded logits similarly needs exact global top candidates or distributed normalization, depending on the decoding policy.</p>
+<h2 id="differentiate-vocabulary-parallel-cross-entropy">Differentiate vocabulary-parallel cross-entropy<a class="headerlink" href="#differentiate-vocabulary-parallel-cross-entropy" title="Permanent link">¶</a></h2>
+<p>Let rank <code>r</code> own vocabulary set <code>V_r</code>, with logits <code>z_rj</code> for one target token <code>y</code>. Compute global <code>m=max_r max_j z_rj</code>, local <code>s_r=sum_j exp(z_rj-m)</code>, and global <code>s=sum_r s_r</code>. Exactly one owner contributes the target logit to <code>z_y=sum_r 1[y in V_r]*z_ry</code>. Then <code>loss=m+log(s)-z_y</code>.</p>
+<p>The local derivative is <code>dz_rj=exp(z_rj-m)/s-1[j=y]</code>. For an ignored token, multiply the whole row by zero and exclude it from the supervised denominator. Every vocabulary rank must agree on that mask. Do not divide by vocabulary-parallel degree: the shards partition classes, not independent training examples.</p>
+<p>A custom backward can save the normalized local probabilities and avoid differentiating the max collective. Algebraically, the terms involving the stabilizing maximum cancel in the exact log-sum-exp derivative. Label smoothing adds a global class-sum term and must use global vocabulary size, including a stated policy for padded classes. Gathering all logits is unnecessary, but global normalization and target ownership are not optional.</p>
+<h2 id="local-gemm-efficiency">Local GEMM efficiency<a class="headerlink" href="#local-gemm-efficiency" title="Permanent link">¶</a></h2>
+<p>Increasing tensor-parallel degree divides matrix dimensions. Communication grows as a fraction of step time, and local GEMMs may lose tile efficiency or tensor-core alignment. The useful degree is bounded by:</p>
+<ul>
+<li>hidden, head, and intermediate dimensions;</li>
+<li>batch-token dimension at the target workload;</li>
+<li>link latency and bandwidth;</li>
+<li>memory required for one shard;</li>
+<li>collective overlap opportunity.</li>
+</ul>
+<p>Strong scaling eventually stops when smaller local work no longer amortizes collectives. Quantization or faster kernels can move that crossover to a lower degree because compute shrinks while communication may not.</p>
+<h2 id="sequence-parallelism">Sequence parallelism<a class="headerlink" href="#sequence-parallelism" title="Permanent link">¶</a></h2>
+<p>Within a tensor-parallel region, LayerNorm and dropout can operate on separate sets of tokens. Sequence parallelism assigns each rank a sequence shard with the full hidden vector for every locally owned token, reducing replicated activation memory. LayerNorm still needs that token's full hidden dimension for its statistics; splitting the hidden dimension would require an additional distributed reduction.</p>
+<p>Transitions often use reduce-scatter to produce sequence shards and all-gather before operations that require another layout. It complements tensor parallelism; it does not by itself partition attention's all-token dependency.</p>
+<p>Random operations need a logical mask policy. If dropout is intended to be invariant to partition degree, map randomness by global token and feature coordinate, not local rank index. If exact cross-degree identity is not promised, at least preserve distribution and rank consistency.</p>
+<h2 id="context-parallelism">Context parallelism<a class="headerlink" href="#context-parallelism" title="Permanent link">¶</a></h2>
+<p>Context parallelism partitions the entire sequence and its activations across a group. Tokenwise linear and normalization operations run locally. Attention is different: local queries require keys and values from the full logical context.</p>
+<p>In training, many query positions are processed together and the backward pass must return attention-gradient contributions to the owning sequence shards. Serving adds a different distinction: prefill and autoregressive decode have different query-to-history ratios and therefore need different context-parallel layouts. The distributed-inference chapter distinguishes <strong>prefill context parallelism (PCP)</strong> from <strong>decode context parallelism (DCP)</strong>; the two should not be treated as interchangeable settings.</p>
+<p>Do not confuse these with <strong>phase-specific tensor parallelism</strong>: a disaggregated service can run ordinary TP at one degree in its prefill pool and another degree in its decode pool. That changes model-group ownership across a KV handoff, whereas PCP and DCP partition sequence work or history. Part III's “Different TP sizes for prefill and decode” gives a concrete TP=4 to TP=2 handoff.</p>
+<p>Implementations may:</p>
+<ul>
+<li>all-gather K/V for attention, paying memory;</li>
+<li>circulate K/V blocks in a ring while updating online attention state;</li>
+<li>exchange queries and accumulate partial results;</li>
+<li>use hierarchical variants aligned with topology.</li>
+</ul>
+<p>Ring-style attention keeps only a K/V block at a time and overlaps transfer with attention compute. It needs an online softmax merge so partial score ranges combine exactly. Backward must route gradient contributions to the owners of Q, K, and V.</p>
+<h2 id="causal-and-ragged-context">Causal and ragged context<a class="headerlink" href="#causal-and-ragged-context" title="Permanent link">¶</a></h2>
+<p>Causal attention has triangular work. A naive contiguous sequence partition gives early query blocks little valid K/V work and late blocks much more, creating imbalance. Zigzag or interleaved partitions can distribute early and late positions across ranks. The mapping must preserve output order and mask semantics.</p>
+<p>Packed ragged sequences add boundaries and different lengths. Do not let an attention block cross sequence identity. Cost models should use valid query-key pairs, not padded maximum length alone. Load balance may require bucketing, packing, or a nonuniform block assignment.</p>
+<h2 id="choosing-tp-versus-cp">Choosing TP versus CP<a class="headerlink" href="#choosing-tp-versus-cp" title="Permanent link">¶</a></h2>
+<p>Both can reduce activation memory, but they affect different work. Raising TP shrinks hidden-dimension GEMMs and adds collectives throughout the block. Raising CP shrinks sequence-local activations and attention queries while replicating weights across the CP group and communicating attention context. Because CP ranks process different fragments of one logical sequence rather than independent examples, their parameter-gradient contributions must also be combined before the optimizer step. In a dense layout this reduction commonly spans DP×CP ranks at fixed PP and TP coordinates, or the equivalent sharded group. Its normalization must preserve the intended logical-token objective rather than treating CP as another independent-example dimension.</p>
+<p>For very long sequence and already efficient hidden-dimension kernels, CP may preserve better local GEMM shapes than another TP step. For huge hidden layers that do not fit, TP remains necessary. Compose them only after measuring the communication paths and divisibility constraints.</p>
+<h2 id="topology-and-communicator-concurrency">Topology and communicator concurrency<a class="headerlink" href="#topology-and-communicator-concurrency" title="Permanent link">¶</a></h2>
+<p>TP collectives are frequent and latency-sensitive, so keep TP groups on the fastest local fabric. CP transfers can be large and may span a broader domain if attention compute hides them. When TP and CP overlap, their communicator traffic can contend for the same links.</p>
+<p>Schedule group operations in a consistent order across ranks and reserve streams/buffers deliberately. A theoretically independent CP ring and TP all-reduce can deadlock or serialize if communicator creation or launch order differs.</p>
+<aside class="callout insight"><p class="callout-title">Follow the tensor layouts</p><p>For every transformer sublayer, label input, intermediate, and output as replicated, sharded, or partial. The required collective and its bytes then become visible, and redundant gathers are hard to hide.</p></aside>
+
+<h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
+<ol>
+<li>Derive the collectives in paired column- and row-parallel linear layers.</li>
+<li>How would you implement vocabulary-parallel cross-entropy without gathering logits?</li>
+<li>Why can a larger tensor-parallel degree make both compute and communication efficiency worse?</li>
+<li>Compare sequence parallelism with context parallelism.</li>
+<li>Design causal context partitioning that avoids severe load imbalance.</li>
+<li>How do you choose TP and CP degrees for a long-context transformer?</li>
+</ol>
+<h2 id="worked-solutions">Worked Solutions<a class="headerlink" href="#worked-solutions" title="Permanent link">¶</a></h2>
+<h3 id="1-paired-linear-layers">1. Paired linear layers<a class="headerlink" href="#1-paired-linear-layers" title="Permanent link">¶</a></h3>
+<p>Column sharding replicates input <code>X</code>, partitions output columns of <code>A</code>, and produces a sharded feature activation with no forward reduction. A compatible activation and next linear consume that shard. Row sharding of the contraction computes partial full outputs from each input-feature shard, then all-reduces them, or reduce-scatters if the next region accepts a shard. The efficient forward pair avoids gathering the expanded intermediate and communicates at the contraction boundary; during backward, the column-parallel layer also sums its partial input gradients across the tensor-parallel group.</p>
+<h3 id="2-vocabulary-parallel-loss">2. Vocabulary-parallel loss<a class="headerlink" href="#2-vocabulary-parallel-loss" title="Permanent link">¶</a></h3>
+<p>Reduce the maximum across vocabulary shards for stable logits, subtract it locally, reduce the local exponential sums into a global denominator, and reduce the target logit from the one owning rank. Each rank can then compute loss and its local gradient shard. Mask padded vocabulary entries and use consistent reduction precision. This avoids materializing batch-by-full-vocabulary logits on every rank.</p>
+<h3 id="3-excess-tp">3. Excess TP<a class="headerlink" href="#3-excess-tp" title="Permanent link">¶</a></h3>
+<p>Each extra shard reduces local matrix dimensions and may break tile alignment, lower arithmetic intensity, and expose launch overhead. Collectives remain inside every layer; smaller messages can become latency-bound and a higher rank count adds steps or contention. The group also spans slower links once it exceeds a fabric domain. Profile local GEMM efficiency, collective exposure, and memory; stop strong scaling when step time or cost per token worsens.</p>
+<h3 id="4-sequence-versus-context">4. Sequence versus context<a class="headerlink" href="#4-sequence-versus-context" title="Permanent link">¶</a></h3>
+<p>Sequence parallelism typically shards tokenwise activation regions associated with tensor parallelism, reducing duplicated normalization/dropout activations and using layout transitions around tensor-parallel blocks. Context parallelism partitions full network inputs and activations by sequence. Attention then communicates K/V or Q across context ranks because tokens interact. CP targets long-context activation/attention scaling; SP is a lighter complement to TP.</p>
+<h3 id="5-causal-balance">5. Causal balance<a class="headerlink" href="#5-causal-balance" title="Permanent link">¶</a></h3>
+<p>Estimate valid query-key work per sequence block. Assign each rank a mixture of early and late query blocks, such as a zigzag mapping, so triangular work sums are similar. Circulate K/V blocks and skip masked interactions, preserve global position and output order, and handle ragged sequence boundaries explicitly. Validate both per-rank attention FLOPs and communication, because equal tokens do not imply equal causal work.</p>
+<h3 id="6-tp-and-cp-selection">6. TP and CP selection<a class="headerlink" href="#6-tp-and-cp-selection" title="Permanent link">¶</a></h3>
+<p>Use enough TP to fit large hidden layers while keeping local GEMMs efficient and groups within fast links. Use CP when sequence-driven activation memory or attention work remains the constraint and another TP step would make hidden-dimension kernels too small. Sweep feasible factor pairs with actual batch/sequence, measure peak memory, TP and CP exposed communication, attention balance, and end-to-end tokens per second, then map groups to noncontending topology paths.</p>
+<h2 id="carry-one-tensor-through-tensor-parallel-ownership">Carry one tensor through tensor-parallel ownership<a class="headerlink" href="#carry-one-tensor-through-tensor-parallel-ownership" title="Permanent link">¶</a></h2>
+<p>For two ranks and row-vector notation, let <code>X</code> be <code>[B,S,D]</code>, <code>W1</code> be <code>[D,4D]</code>, and <code>W2</code> be <code>[4D,D]</code>. Column-shard <code>W1</code> so rank r produces <code>U_r</code> of shape <code>[B,S,2D]</code>. Its local nonlinear activation feeds the matching row shard of <code>W2</code>, producing a partial <code>[B,S,D]</code> output. Sum those partial outputs to recover the unsharded result; concatenation would have the wrong semantics.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Rank-local value</th>
+<th>Communication obligation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First projection input</td>
+<td>Replicated X</td>
+<td>Backward partial dX contributions must be summed</td>
+</tr>
+<tr>
+<td>Hidden activation</td>
+<td>Half of the 4D channels</td>
+<td>No gather for a pointwise nonlinearity</td>
+</tr>
+<tr>
+<td>Second projection output</td>
+<td>Partial sum over hidden channels</td>
+<td>Forward sum, or reduce-scatter if downstream expects a sequence shard</td>
+</tr>
+<tr>
+<td>Sequence-sharded residual</td>
+<td>A declared slice of B/S with full D</td>
+<td>Gather before an operation requiring all input positions, unless its kernel supports the distributed layout</td>
+</tr>
+</tbody>
+</table></div>
+<p>Context parallel attention has a different dependency: each query needs eligible global K/V contributions. Combining local normalized outputs by ordinary averaging is wrong; combine their normalization statistics as in the online attention derivation. Backward must return remote contributions to the owners of K/V. Shape compatibility alone cannot establish either reduction.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><small>← Previous</small>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><small>Next →</small>Pipeline Parallelism and Hybrid Plans</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

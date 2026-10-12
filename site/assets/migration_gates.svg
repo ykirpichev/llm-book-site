@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="266" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 266" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="266"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-266)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="266" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="215" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="253" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,506) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="234" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,468) scale(1,-1)">MIGRATION PROCEEDS THROUGH EVIDENCE GATES</text>
+			<rect x="18" y="222" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="158" width="91" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="47.399316406249994" y="174.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">Shadow</text>
+			<path d="M 109,177 L 119,177 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="119 177, 114.6121 179.3971, 114.6121 174.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="119" y="158" width="91" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="150.259375" y="174.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">Canary</text>
+			<path d="M 210,177 L 220,177 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="220 177, 215.6121 179.3971, 215.6121 174.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="220" y="158" width="91" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="241.93037109375" y="174.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">New default</text>
+			<path d="M 311,177 L 321,177 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="321 177, 316.6121 179.3971, 316.6121 174.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="321" y="158" width="91" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="351.56416015625" y="174.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">Migrate</text>
+			<rect x="18" y="60" width="184" height="44" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="68.69111328125" y="85.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,170) scale(1,-1)">At each commitment</text>
+			<text x="49.30712890624999" y="73.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,146) scale(1,-1)">quality, SLOs, state compatibility</text>
+			<rect x="234" y="60" width="178" height="44" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="293.59794921875" y="85.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,170) scale(1,-1)">Retire old path</text>
+			<text x="269.54638671875" y="73.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,146) scale(1,-1)">only after verified exit criteria</text>
+			<path d="M 412,177 L 421,177 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 421,177 L 421,82 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 421,82 L 412,82 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="412 82, 416.3879 79.60287, 416.3879 84.39713" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<path d="M 64,158 L 64,132 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 165,158 L 165,132 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 266,158 L 266,132 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 367,158 L 367,132 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 64,132 L 367,132 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 110,132 L 110,104 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="110 104, 112.3971 108.3879, 107.6029 108.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Define rollback for the migrated state, traffic cohort, and recovery time.</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="297" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 297" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="297"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-297)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="297" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="246" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="284" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,568) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="265" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,530) scale(1,-1)">ZeRO: WHICH MODEL STATE DOES EACH RANK KEEP?</text>
+			<rect x="18" y="253" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="226" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,452) scale(1,-1)">Resident model state on each rank</text>
+			<text x="149.1173828125" y="205" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,410) scale(1,-1)">Parameters</text>
+			<text x="246.39453125" y="205" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,410) scale(1,-1)">Gradients</text>
+			<text x="340.63037109375" y="205" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,410) scale(1,-1)">Optimizer</text>
+			<text x="18" y="169" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,338) scale(1,-1)">DP</text>
+			<rect x="130" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="151" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="172" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="193" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="224" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="245" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="266" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="287" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="318" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="339" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="360" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="381" y="159" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="136" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,272) scale(1,-1)">ZeRO-1</text>
+			<rect x="130" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="151" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="172" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="193" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="224" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="245" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="266" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="287" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="318" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="339" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="360" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="381" y="126" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="18" y="103" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,206) scale(1,-1)">ZeRO-2</text>
+			<rect x="130" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="151" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="172" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="193" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="224" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="245" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="266" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="287" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="318" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="339" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="360" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="381" y="93" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="18" y="70" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,140) scale(1,-1)">ZeRO-3</text>
+			<rect x="130" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="151" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="172" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="193" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="224" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="245" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="266" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="287" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="318" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="339" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="360" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="381" y="60" width="19" height="23" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">Four ranks illustrated. Filled: retained locally. Outline: held by peers.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Stage 3 still gathers parameters for compute; activations are extra.</text>
+		</g>
+	</g>
+</svg>

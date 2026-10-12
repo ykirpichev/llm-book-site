@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="316" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 316" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="316"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-316)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="316" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="265" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="303" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,606) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="284" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,568) scale(1,-1)">MoE: TOKENS TRAVEL TO SELECTED EXPERTS</text>
+			<rect x="18" y="272" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="155" width="110" height="44" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="45.8630859375" y="180.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,360) scale(1,-1)">Token owner</text>
+			<text x="41.325585937499994" y="168.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,336) scale(1,-1)">router + packing</text>
+			<rect x="160" y="204" width="110" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="196.905859375" y="226.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,452) scale(1,-1)">Expert A</text>
+			<text x="188.3421875" y="214.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,428) scale(1,-1)">selected MLP</text>
+			<rect x="160" y="137" width="110" height="38" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="196.905859375" y="159.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,318) scale(1,-1)">Expert B</text>
+			<text x="188.3421875" y="147.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,294) scale(1,-1)">selected MLP</text>
+			<rect x="160" y="70" width="110" height="38" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="196.905859375" y="92.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,184) scale(1,-1)">Expert C</text>
+			<text x="191.27265625" y="80.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,160) scale(1,-1)">not selected</text>
+			<rect x="302" y="155" width="110" height="44" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="329.8630859375" y="180.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,360) scale(1,-1)">Token owner</text>
+			<text x="321.53359375" y="168.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,336) scale(1,-1)">weighted combine</text>
+			<path d="M 128,185 L 143,185 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 143,185 L 143,223 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 143,223 L 160,223 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="160 223, 155.6121 225.3971, 155.6121 220.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 128,169 L 143,169 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 143,169 L 143,156 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 143,156 L 160,156 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="160 156, 155.6121 158.3971, 155.6121 153.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<path d="M 270,223 L 287,223 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 287,223 L 287,185 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 287,185 L 302,185 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="302 185, 297.6121 187.3971, 297.6121 182.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 270,156 L 287,156 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 287,156 L 287,169 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 287,169 L 302,169 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="302 169, 297.6121 171.3971, 297.6121 166.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<text x="18" y="118" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,236) scale(1,-1)">Dispatch</text>
+			<text x="302" y="118" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,236) scale(1,-1)">Return + combine</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">Top-2 example for one token. Router weights combine the returned outputs.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">All expert weights remain resident somewhere, including inactive experts.</text>
+		</g>
+	</g>
+</svg>

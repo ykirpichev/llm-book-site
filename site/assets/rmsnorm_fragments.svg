@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="309" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 309" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="309"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-309)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="309" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="258" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="296" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,592) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="277" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,554) scale(1,-1)">ROW FRAGMENTS MUST SHARE THE FULL-ROW NORM</text>
+			<rect x="18" y="265" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="204" width="178" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="83.3863525390625" y="228.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,457) scale(1,-1)">Fragment A</text>
+			<text x="72.0391845703125" y="216.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,433) scale(1,-1)">load its row values</text>
+			<rect x="18" y="145" width="178" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="66.85185546874999" y="169.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,339) scale(1,-1)">Partial squared sum</text>
+			<text x="60.77949218749999" y="157.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,315) scale(1,-1)">not a complete row norm</text>
+			<path d="M 107,204 L 107,188 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="107 188, 109.3971 192.3879, 104.6029 192.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="234" y="204" width="178" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="299.3863525390625" y="228.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,457) scale(1,-1)">Fragment B</text>
+			<text x="288.0391845703125" y="216.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,433) scale(1,-1)">load its row values</text>
+			<rect x="234" y="145" width="178" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="282.85185546875" y="169.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,339) scale(1,-1)">Partial squared sum</text>
+			<text x="276.7794921875" y="157.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,315) scale(1,-1)">not a complete row norm</text>
+			<path d="M 323,204 L 323,188 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="323 188, 325.3971 192.3879, 320.6029 192.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="108" y="77" width="214" height="43" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="148.929541015625" y="101.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,203) scale(1,-1)">Combine sums, then inverse RMS</text>
+			<text x="172.61464843750002" y="89.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,179) scale(1,-1)">use the full row width N</text>
+			<path d="M 107,145 L 107,133 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 107,133 L 163,133 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 163,133 L 163,120 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="163 120, 165.3971 124.3879, 160.6029 124.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<path d="M 323,145 L 323,133 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 323,133 L 267,133 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 267,133 L 267,120 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="267 120, 269.3971 124.3879, 264.6029 124.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<text x="18" y="58" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,116) scale(1,-1)">Scale A with shared inverse</text>
+			<text x="234" y="58" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,116) scale(1,-1)">Scale B with shared inverse</text>
+			<path d="M 108,96 L 71,96 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 71,96 L 71,74 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="71 74, 73.39713 78.38791, 68.60287 78.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<path d="M 322,96 L 359,96 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 359,96 L 359,74 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="359 74, 361.3971 78.38791, 356.6029 78.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">Logical dependency: choose a supported multi-stage implementation.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Keep or reload each fragment's values; a global divisor is not enough.</text>
+		</g>
+	</g>
+</svg>

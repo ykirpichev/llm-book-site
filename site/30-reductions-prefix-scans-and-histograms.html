@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reductions, Prefix Scans, and Histograms · Engineering Large Language Models</title><meta name="description" content="Reductions, Prefix Scans, and Histograms. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/30-reductions-prefix-scans-and-histograms.html">
+<meta property="og:title" content="Reductions, Prefix Scans, and Histograms"><meta property="og:description" content="Reductions, Prefix Scans, and Histograms. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details open><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html" aria-current="page"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part IV - CUDA and Accelerator Programming</div><article><header class="chapter-header"><p class="eyebrow">Chapter 30</p><h1>Reductions, Prefix Scans, and Histograms</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#reduction-as-a-tree">Reduction as a tree</a></li>
+<li><a href="#establish-a-reduction-invariant-before-using-shuffles">Establish a reduction invariant before using shuffles</a></li>
+<li><a href="#device-wide-reduction">Device-wide reduction</a></li>
+<li><a href="#numerical-reduction">Numerical reduction</a></li>
+<li><a href="#prefix-scan">Prefix scan</a></li>
+<li><a href="#stream-compaction">Stream compaction</a></li>
+<li><a href="#histograms">Histograms</a></li>
+<li><a href="#segmented-reductions">Segmented reductions</a></li>
+<li><a href="#gather-scatter-and-irregular-access">Gather, scatter, and irregular access</a></li>
+<li><a href="#use-production-primitives-deliberately">Use production primitives deliberately</a></li>
+<li><a href="#design-exercises">Design Exercises</a></li>
+<li><a href="#worked-solutions">Worked Solutions</a><ul>
+<li><a href="#1-warp-plus-block-reduction">1. Warp-plus-block reduction</a></li>
+<li><a href="#2-atomics-versus-two-passes">2. Atomics versus two passes</a></li>
+<li><a href="#3-device-wide-scan">3. Device-wide scan</a></li>
+<li><a href="#4-stream-compaction">4. Stream compaction</a></li>
+<li><a href="#5-hot-bin-histogram">5. Hot-bin histogram</a></li>
+<li><a href="#6-deterministic-reduction">6. Deterministic reduction</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>Collective primitives expose the essential GPU issues: participation masks, associative structure, synchronization scope, contention, and the boundary between local and device-wide coordination.</p></div>
+
+<p>GEMM builds the large linear maps. Softmax, normalization, sampling, and expert routing still need collective operations: maxima, sums, prefix offsets, and bin counts. This section develops those primitives once, with ownership and masks stated carefully, so later kernels can compose them instead of inventing synchronization ad hoc.</p>
+<h2 id="reduction-as-a-tree">Reduction as a tree<a class="headerlink" href="#reduction-as-a-tree" title="Permanent link">¶</a></h2>
+<p>A reduction replaces a linear dependency with a tree. Within a warp, shuffle instructions exchange register values. Across warps, one common pattern writes a partial per warp to shared memory and lets the first warp finish.</p>
+<p>Example status: CUDA excerpt; not compiled or benchmarked.</p>
+<pre><code class="language-cuda">// Contract: all 32 lanes participate; invalid data contributes zero.
+__device__ float warp_sum(float x) {
+  int lane = threadIdx.x &amp; 31;
+  for (int offset = 16; offset &gt; 0; offset &gt;&gt;= 1) {
+    float other = __shfl_down_sync(0xffffffffu, x, offset);
+    if (lane + offset &lt; 32) x += other;
+  }
+  return x;
+}
+
+__device__ float block_sum(float x) {
+  __shared__ float partial[32];
+  int lane = threadIdx.x &amp; 31;
+  int warp = threadIdx.x &gt;&gt; 5;
+  x = warp_sum(x);
+  if (lane == 0) partial[warp] = x;
+  __syncthreads();
+
+  int warp_count = blockDim.x &gt;&gt; 5;
+  float value = (threadIdx.x &lt; warp_count) ? partial[lane] : 0.0f;
+  if (warp == 0) {
+    value = warp_sum(value);
+  }
+  __syncthreads();  // protect shared partials before a subsequent call
+  return value;  // valid in lane 0 of warp 0
+}
+</code></pre>
+<p>This excerpt requires a one-dimensional block with 32 to 1,024 threads in a multiple of 32, and every block thread must call it. Threads outside the logical input contribute zero rather than exit. This explicit full-warp contract avoids treating an arbitrary sparse mask as a valid shuffle reduction tree. Only thread zero owns the final value. A caller that lets every thread store <code>value</code> is incorrect; a caller that needs the sum everywhere must broadcast it through shared memory and a block barrier.</p>
+<h2 id="establish-a-reduction-invariant-before-using-shuffles">Establish a reduction invariant before using shuffles<a class="headerlink" href="#establish-a-reduction-invariant-before-using-shuffles" title="Permanent link">¶</a></h2>
+<p>The down-shuffle tree has a useful invariant: after stages with offsets 16, 8, 4, 2, and 1, lane zero covers all 32 original values exactly once. Other lanes may hold overlapping suffixes; those values are not independent partial sums to add again. All lanes named in the synchronization mask must execute the corresponding shuffle with the same mask, and a consumed source lane must participate. A predicate that excludes invalid data is not permission to exclude its physical lane from the collective.</p>
+<p>For a final tile of 19 valid values executed by a full warp, put zero in lanes 19 through 31 and retain full-warp participation. A sparse mask containing 19 lanes does not make an offset-16 tree a general sparse reduction. Compaction to consecutive logical ranks or a primitive with a documented active-lane contract is needed for arbitrary membership.</p>
+<p>For block reduction, use one partial per warp, synchronize the block, then let a complete warp reduce those partials with neutral values in unused lanes. Only the documented result lane may consume the answer. If the same scratch storage is reused by another reduction, all readers must finish before the next writers begin. This final lifetime edge matters when reductions are called repeatedly inside softmax or normalization.</p>
+<h2 id="device-wide-reduction">Device-wide reduction<a class="headerlink" href="#device-wide-reduction" title="Permanent link">¶</a></h2>
+<p>Blocks cannot generally synchronize with arbitrary other blocks in one ordinary launch. Common strategies are:</p>
+<ul>
+<li>first kernel writes one partial per block; second kernel reduces partials;</li>
+<li>blocks atomically accumulate into one or several outputs;</li>
+<li>a persistent/cooperative kernel performs a grid-wide protocol on supported launches;</li>
+<li>use a production primitive such as CUB.</li>
+</ul>
+<p>Atomics are attractive when there are few blocks or contention is low. A two-pass reduction has extra launch and workspace cost but scales predictably.</p>
+<h2 id="numerical-reduction">Numerical reduction<a class="headerlink" href="#numerical-reduction" title="Permanent link">¶</a></h2>
+<p>Floating-point addition is not associative. A parallel tree changes result order and can vary across launch shape. Accumulating FP16 or BF16 values in FP32 improves stability. Pairwise trees often have better error than one long linear sum. Compensated summation improves accuracy but adds instructions and state.</p>
+<p>Determinism may require a fixed partition and reduction order, which can reduce performance. State whether reproducibility means bitwise identity, stable tolerance, or stable model-level metrics.</p>
+<h2 id="prefix-scan">Prefix scan<a class="headerlink" href="#prefix-scan" title="Permanent link">¶</a></h2>
+<p>An exclusive scan of <code>[a, b, c, d]</code> produces <code>[identity, a, a+b, a+b+c]</code>. An inclusive scan includes the current element. Scan powers stream compaction, radix sort, cumulative offsets, token packing, and sparse indexing.</p>
+<p>A work-efficient block scan has an upsweep that builds partial sums and a downsweep that propagates prefixes. Warp-shuffle scans reduce shared-memory traffic within warps; shared memory carries warp totals.</p>
+<p>Example status: CUDA excerpt; not compiled or benchmarked.</p>
+<pre><code class="language-cuda">// Contract: all 32 lanes participate; valid items form a lane prefix.
+__device__ int warp_inclusive_scan(int x) {
+  int lane = threadIdx.x &amp; 31;
+  for (int offset = 1; offset &lt; 32; offset &lt;&lt;= 1) {
+    int y = __shfl_up_sync(0xffffffffu, x, offset);
+    if (lane &gt;= offset) x += y;
+  }
+  return x;
+}
+</code></pre>
+<p>Unused data lanes contribute zero but still execute the scan. This is not an arbitrary-mask scan: a sparse participation pattern requires a different lane mapping or a collective with that contract. For a device-wide scan, each block scans a tile, block totals are scanned, and the resulting offsets are added to each tile. A library handles edge cases, recursion, tuning, and temporary storage.</p>
+<h2 id="stream-compaction">Stream compaction<a class="headerlink" href="#stream-compaction" title="Permanent link">¶</a></h2>
+<p>Compaction keeps elements whose predicate is true:</p>
+<ol>
+<li>compute a zero-or-one flag;</li>
+<li>exclusive-scan flags into output positions;</li>
+<li>scatter selected elements;</li>
+<li>derive output count from the last prefix and flag.</li>
+</ol>
+<p>This avoids one atomic per selected item. For very sparse or small workloads, atomics can be simpler and competitive. Compare contention and scan overhead.</p>
+<h2 id="histograms">Histograms<a class="headerlink" href="#histograms" title="Permanent link">¶</a></h2>
+<p>A naive histogram performs one global atomic per sample. If many samples choose the same bin, contention serializes updates. Common improvements:</p>
+<ul>
+<li>privatize bins per warp or block in shared memory;</li>
+<li>aggregate repeated values within a warp before one atomic;</li>
+<li>use a sort-and-run-length strategy for highly concentrated inputs;</li>
+<li>partition bins or data across blocks, then merge partial histograms.</li>
+</ul>
+<p>Shared-memory atomics are not free, and a large bin count may not fit. The input distribution controls the best method. Benchmark uniform, skewed, and adversarial distributions.</p>
+<p>These primitives reappear later when mixture-of-experts routing counts tokens per expert and scans those counts into expert-buffer offsets.</p>
+<h2 id="segmented-reductions">Segmented reductions<a class="headerlink" href="#segmented-reductions" title="Permanent link">¶</a></h2>
+<p>A segmented reduction combines values within variable-length groups. Segments may be represented by offsets, keys, or boundary flags. Short segments waste blocks if assigned one per block; long segments need multi-block cooperation.</p>
+<p>Sort or bucket by size, combine tiny segments per block, and split very long segments. The overhead of preprocessing must be amortized across repeated operations or large workloads.</p>
+<h2 id="gather-scatter-and-irregular-access">Gather, scatter, and irregular access<a class="headerlink" href="#gather-scatter-and-irregular-access" title="Permanent link">¶</a></h2>
+<p>Gather reads <code>out[i] = input[index[i]]</code>; scatter writes to indexed destinations. Address locality, duplicate indices, and output conflicts dominate. Sort or reorder indices to improve locality when semantics allow. For scatter with duplicates, define whether updates are last-writer, atomic sum, max, or invalid.</p>
+<p>Caching helps repeated gather indices, but random accesses can remain latency-bound. Vectorizing random accesses does not make them coalesced.</p>
+<h2 id="use-production-primitives-deliberately">Use production primitives deliberately<a class="headerlink" href="#use-production-primitives-deliberately" title="Permanent link">¶</a></h2>
+<p>CUB provides warp-, block-, and device-wide reductions, scans, histograms, and selection. Use it unless a fused operator, unusual data type, fixed small shape, or special semantics justify custom code.</p>
+<p>The value of implementing a primitive is understanding its invariants. The production decision still favors a maintained library when the boundary fits.</p>
+<aside class="callout insight"><p class="callout-title">State ownership before writing the loop</p><p>Before coding a reduction or scan, name which lane owns the result, which mask participates, what identity fills inactive lanes, and which barrier makes partials visible. Most collective bugs are ownership bugs dressed as arithmetic bugs.</p></aside>
+
+<h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
+<ol>
+<li>Write and explain a warp-plus-block sum reduction.</li>
+<li>When would you choose atomics over a two-pass device reduction?</li>
+<li>Explain a device-wide exclusive scan.</li>
+<li>Design stream compaction and derive the output count.</li>
+<li>How would you optimize a histogram with severe hot-bin contention?</li>
+<li>What does deterministic reduction cost?</li>
+</ol>
+<h2 id="worked-solutions">Worked Solutions<a class="headerlink" href="#worked-solutions" title="Permanent link">¶</a></h2>
+<h3 id="1-warp-plus-block-reduction">1. Warp-plus-block reduction<a class="headerlink" href="#1-warp-plus-block-reduction" title="Permanent link">¶</a></h3>
+<p>Each warp reduces its lanes with shuffles under the correct active mask. Lane zero writes a warp partial to shared memory. A block barrier ensures all partials are visible. The first warp loads those partials, filling inactive entries with the identity, and reduces again. Lane zero of the first warp owns the block result. The answer must state mask construction, identity values, barrier placement, and result ownership.</p>
+<h3 id="2-atomics-versus-two-passes">2. Atomics versus two passes<a class="headerlink" href="#2-atomics-versus-two-passes" title="Permanent link">¶</a></h3>
+<p>Use atomics when the number of blocks is modest, contention is low, the hardware supports the type efficiently, or the output has several independent bins. Use a two-pass reduction when many blocks target one location, deterministic order matters, or atomic serialization dominates. The two-pass method costs workspace, another launch, and another read/write of partials.</p>
+<h3 id="3-device-wide-scan">3. Device-wide scan<a class="headerlink" href="#3-device-wide-scan" title="Permanent link">¶</a></h3>
+<p>Each block scans a tile and writes its total. Recursively scan block totals to produce a prefix offset for each tile. Launch a uniform-add phase that adds the tile offset to every local prefix. Production single-pass variants exist, but this three-stage decomposition is easy to reason about and test. The operator must be associative and the identity must be correct.</p>
+<h3 id="4-stream-compaction">4. Stream compaction<a class="headerlink" href="#4-stream-compaction" title="Permanent link">¶</a></h3>
+<p>Map the predicate to flags. Exclusive-scan the flags; each true element writes to <code>output[prefix[i]]</code>. The final count is <code>prefix[n-1] + flag[n-1]</code> for nonempty input. Handle <code>n = 0</code>, avoid duplicate writers, and choose stable or unstable semantics explicitly.</p>
+<h3 id="5-hot-bin-histogram">5. Hot-bin histogram<a class="headerlink" href="#5-hot-bin-histogram" title="Permanent link">¶</a></h3>
+<p>Reduce the number of contending atomics. Privatize bins per warp or block, aggregate equal values inside a warp, then merge partial histograms. If the bin range is large or the distribution is extremely concentrated, sort or partition keys and reduce runs. Measure shared-memory footprint, merge traffic, and skewed cases; a uniform-only benchmark hides the problem.</p>
+<h3 id="6-deterministic-reduction">6. Deterministic reduction<a class="headerlink" href="#6-deterministic-reduction" title="Permanent link">¶</a></h3>
+<p>Determinism fixes partitioning and operation order, restricts atomic races, and may require extra passes or workspace. This can reduce load balancing, eliminate faster nondeterministic atomics, and lower parallelism. The cost is justified only when bitwise reproducibility is a real requirement; many applications need a numerical tolerance rather than identical bits.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="29-hierarchical-matrix-multiplication.html"><small>← Previous</small>Hierarchical Matrix Multiplication</a><a href="31-softmax-normalization-top-k-and-sampling.html"><small>Next →</small>Softmax, Normalization, Top-K, and Sampling</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

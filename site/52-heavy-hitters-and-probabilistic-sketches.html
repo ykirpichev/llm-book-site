@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heavy Hitters and Probabilistic Sketches · Engineering Large Language Models</title><meta name="description" content="Heavy Hitters and Probabilistic Sketches. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/52-heavy-hitters-and-probabilistic-sketches.html">
+<meta property="og:title" content="Heavy Hitters and Probabilistic Sketches"><meta property="og:description" content="Heavy Hitters and Probabilistic Sketches. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details open><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html" aria-current="page"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part VI - Application Architecture and Verification</div><article><header class="chapter-header"><p class="eyebrow">Chapter 52</p><h1>Heavy Hitters and Probabilistic Sketches</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#deterministic-heavy-hitters-with-misra-gries">Deterministic heavy hitters with Misra-Gries</a><ul>
+<li><a href="#reference-implementation-and-cost">Reference implementation and cost</a></li>
+<li><a href="#merging-misra-gries-states">Merging Misra-Gries states</a></li>
+<li><a href="#space-saving-tighter-candidates-in-practice">Space-Saving: tighter candidates in practice</a></li>
+</ul>
+</li>
+<li><a href="#count-min-sketch-and-its-error-derivation">Count-Min Sketch and its error derivation</a><ul>
+<li><a href="#pointwise-versus-many-query-guarantees">Pointwise versus many-query guarantees</a></li>
+<li><a href="#from-frequency-estimates-to-top-k">From frequency estimates to top-k</a></li>
+</ul>
+</li>
+<li><a href="#cardinality-with-hyperloglog">Cardinality with HyperLogLog</a></li>
+<li><a href="#bloom-filters-and-the-false-positive-derivation">Bloom filters and the false-positive derivation</a><ul>
+<li><a href="#optimal-number-of-hashes">Optimal number of hashes</a></li>
+</ul>
+</li>
+<li><a href="#streaming-quantiles">Streaming quantiles</a><ul>
+<li><a href="#how-kll-compaction-works">How KLL compaction works</a></li>
+</ul>
+</li>
+<li><a href="#three-different-tail-guarantees">Three different tail guarantees</a><ul>
+<li><a href="#choosing-a-quantile-sketch">Choosing a quantile sketch</a></li>
+</ul>
+</li>
+<li><a href="#check-your-design-approximation">Check your design: approximation</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>A sketch trades retained state for a precisely defined error. Frequency, cardinality, membership, and rank are different queries; their guarantees and merge operations cannot be interchanged.</p></div>
+
+<h2 id="deterministic-heavy-hitters-with-misra-gries">Deterministic heavy hitters with Misra-Gries<a class="headerlink" href="#deterministic-heavy-hitters-with-misra-gries" title="Permanent link">¶</a></h2>
+<p>For an insertion-only stream of length <code>N</code>, a <code>phi</code>-heavy hitter is a key with frequency greater than <code>phi N</code>. Exact counts may require one counter per distinct key. Misra-Gries provides deterministic candidates with bounded error.</p>
+<p>Choose <code>r</code> counters. For each key <code>x</code>:</p>
+<ol>
+<li>if <code>x</code> is tracked, increment its counter;</li>
+<li>else if fewer than <code>r</code> keys are tracked, insert <code>x</code> with count one;</li>
+<li>else decrement every counter and delete zeros.</li>
+</ol>
+<p>With <code>r = ceil(1/phi) - 1</code>, every key with frequency greater than <code>N/(r + 1)</code> is retained as a candidate.</p>
+<p>Why? Each global decrement can be paired with the untracked arriving item and one occurrence from each of the <code>r</code> tracked keys, canceling <code>r + 1</code> distinct occurrences. There can be at most <code>floor(N/(r + 1))</code> such cancellation rounds. A key absent from the final table must have had all of its occurrences canceled, so its true frequency is at most that number.</p>
+<p>If <code>c_hat(x)</code> is the final counter for a retained key, then:</p>
+<p><code>c_hat(x) &lt;= f(x)</code> and <code>f(x) - c_hat(x) &lt;= g &lt;= N/(r + 1)</code>,</p>
+<p>where <code>g</code> is the number of decrement-all rounds. Also,</p>
+<p><code>g = (N - sum_x c_hat(x)) / (r + 1)</code>,</p>
+<p>because every ordinary increment increases counter mass by one, while a decrement-all round consumes the arriving untracked item and removes one from each of <code>r</code> counters. A second pass over replayable data can compute exact frequencies for the candidates. Without replay, report estimates and bounds, not exact counts.</p>
+<p>Misra-Gries is excellent when a deterministic no-false-negative candidate guarantee matters. It does not directly retain the numerical top <code>k</code> under arbitrary signed updates or event-time expiration.</p>
+<h3 id="reference-implementation-and-cost">Reference implementation and cost<a class="headerlink" href="#reference-implementation-and-cost" title="Permanent link">¶</a></h3>
+<p>Example status: Illustrative Python excerpt; not standalone.</p>
+<pre><code class="language-python">def misra_gries(stream, capacity):
+    if capacity &lt;= 0:
+        raise ValueError(&quot;capacity must be positive&quot;)
+
+    counters = {}
+    for key in stream:
+        if key in counters:
+            counters[key] += 1
+        elif len(counters) &lt; capacity:
+            counters[key] = 1
+        else:
+            dead = []
+            for candidate in counters:
+                counters[candidate] -= 1
+                if counters[candidate] == 0:
+                    dead.append(candidate)
+            for candidate in dead:
+                del counters[candidate]
+    return counters
+</code></pre>
+<p>This literal implementation spends <code>O(r)</code> time on a decrement-all step, but there are at most <code>N/(r+1)</code> such steps. With expected constant-time hash-map operations, total processing time is therefore <code>O(N)</code>, with <code>O(1)</code> amortized update time and <code>O(r)</code> worst-case work for one arrival. Global offsets, counter buckets, or another batched-decrement representation can reduce update spikes. Those optimizations must preserve deletion at logical zero; merely postponing decrements without handling zero crossings changes the candidates.</p>
+<p>As a trace, process <code>a, b, a, c, a, b, d, a</code> with <code>r = 2</code>. The table evolves:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Arrival</th>
+<th>Counters after update</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code></td>
+<td><code>{a:1}</code></td>
+<td>Free counter</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td><code>{a:1, b:1}</code></td>
+<td>Free counter</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td><code>{a:2, b:1}</code></td>
+<td>Tracked increment</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td><code>{a:1}</code></td>
+<td>Cancel <code>a</code>, <code>b</code>, and arriving <code>c</code></td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td><code>{a:2}</code></td>
+<td>Tracked increment</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td><code>{a:2, b:1}</code></td>
+<td>Free counter</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td><code>{a:1}</code></td>
+<td>Cancel <code>a</code>, <code>b</code>, and arriving <code>d</code></td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td><code>{a:2}</code></td>
+<td>Tracked increment</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here <code>N = 8</code>, final counter mass is two, and <code>g = (8 - 2)/3 = 2</code>. Thus <code>2 &lt;= f(a) &lt;= 4</code>; the true count is four. The estimate is deliberately a lower bound.</p>
+<h3 id="merging-misra-gries-states">Merging Misra-Gries states<a class="headerlink" href="#merging-misra-gries-states" title="Permanent link">¶</a></h3>
+<p>Suppose two disjoint partitions have the same capacity <code>r</code>, stream masses <code>N_A, N_B</code>, and counter maps <code>c_A, c_B</code>. First add counters keywise:</p>
+<p><code>c(x) = c_A(x) + c_B(x)</code>.</p>
+<p>There are at most <code>2r</code> keys. If there are more than <code>r</code>, let <code>C</code> be the <code>(r + 1)</code>th-largest positive combined counter. Replace every counter by:</p>
+<p><code>c'(x) = max(c(x) - C, 0)</code>.</p>
+<p>At most <code>r</code> positive counters remain. This is a weighted reduction: it is equivalent to performing enough cancellation rounds on the summarized weighted items.</p>
+<p>The error proof is worth stating. Define each input error budget:</p>
+<p><code>Delta_A = (N_A - sum_x c_A(x))/(r + 1)</code></p>
+<p>and likewise for <code>B</code>. Before pruning,</p>
+<p><code>0 &lt;= f(x) - c(x) &lt;= Delta_A + Delta_B</code>.</p>
+<p>Pruning decreases any one counter by at most <code>C</code>, so its error rises by at most <code>C</code>. At least <code>r + 1</code> combined counters were at least <code>C</code>, hence pruning removes at least <code>(r + 1)C</code> total counter mass. Therefore the merged budget</p>
+<p><code>Delta' = (N_A + N_B - sum_x c'(x))/(r + 1)</code></p>
+<p>is at least <code>Delta_A + Delta_B + C</code>, which covers the new pointwise error. The merged state retains the same deterministic contract. Repeated merges remain valid, although they need not produce the same counters as one serial ordering.</p>
+<h3 id="space-saving-tighter-candidates-in-practice">Space-Saving: tighter candidates in practice<a class="headerlink" href="#space-saving-tighter-candidates-in-practice" title="Permanent link">¶</a></h3>
+<p>Space-Saving also keeps <code>r</code> entries but uses a different replacement rule:</p>
+<ol>
+<li>increment a tracked key;</li>
+<li>insert an untracked key with <code>(estimate=1, error=0)</code> if a slot is free;</li>
+<li>otherwise replace a minimum entry of estimate <code>c_min</code> by the new key with <code>(estimate=c_min+1, error=c_min)</code>.</li>
+</ol>
+<p>For a tracked key:</p>
+<p><code>estimate(x) - error(x) &lt;= f(x) &lt;= estimate(x)</code>.</p>
+<p>For an untracked key, its frequency is at most the current minimum estimate. Unlike Misra-Gries, Space-Saving estimates tracked keys from above and often allocates counters more effectively to skewed streams. It guarantees that every key with frequency greater than <code>N/r</code> is tracked.</p>
+<p>These intervals can certify a ranking only when they separate. If the kth candidate's lower bound exceeds every other tracked candidate's upper bound and the untracked upper bound, the top-k set is established. Otherwise the result is a candidate ranking, not an exact one.</p>
+<p>The ordinary Space-Saving update is nonlinear, so two tables cannot be merged by simply adding entries or taking local winners. Use a published error-aware merge procedure, convert to a summary with a proved reduction rule, or use Misra-Gries when simple deterministic merging is a core requirement. Record which variant is implemented; the shared name alone does not specify merge correctness.</p>
+<h2 id="count-min-sketch-and-its-error-derivation">Count-Min Sketch and its error derivation<a class="headerlink" href="#count-min-sketch-and-its-error-derivation" title="Permanent link">¶</a></h2>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/count_min.svg" width="430" height="292" alt="Three independent row hashes select counters for a key. Querying takes their minimum; collision mass explains why the result can overestimate a nonnegative frequency. Blank cells contain other counters whose values are irrelevant to this query." loading="lazy"></div><a class="figure-open" href="assets/count_min.svg">Open full diagram ↗</a><figcaption><p>Three independent row hashes select counters for a key. Querying takes their minimum; collision mass explains why the result can overestimate a nonnegative frequency. Blank cells contain other counters whose values are irrelevant to this query.</p></figcaption></figure>
+
+<p>A Count-Min Sketch estimates nonnegative key frequencies using a table with depth <code>d</code> and width <code>w</code>. Row <code>j</code> has an independent pairwise-independent hash <code>h_j</code>. An increment <code>(x, c)</code> with <code>c &gt;= 0</code> adds <code>c</code> to cell <code>(j, h_j(x))</code> in every row. The estimate is:</p>
+<p><code>f_hat(x) = min_j table[j, h_j(x)]</code>.</p>
+<p>For a fixed row, the queried counter equals the true frequency plus collision noise:</p>
+<p><code>C_j(x) = f(x) + sum_{y != x, h_j(y)=h_j(x)} f(y)</code>.</p>
+<p>Because every current frequency is nonnegative, <code>C_j(x) &gt;= f(x)</code>, so the estimate never undercounts. The insertion-only stream used in this derivation satisfies that condition directly.</p>
+<p>Let total mass be <code>F_1 = sum_y f(y)</code>. For a pairwise-independent hash into <code>w</code> columns, any other key collides with probability <code>1/w</code>. The expected collision noise in one row is at most:</p>
+<p><code>E[noise_j] &lt;= (F_1 - f(x)) / w &lt;= F_1 / w</code>.</p>
+<p>Choose <code>w = ceil(e / epsilon)</code>. Then <code>E[noise_j] &lt;= epsilon F_1 / e</code>. By Markov's inequality:</p>
+<p><code>P(noise_j &gt;= epsilon F_1) &lt;= 1/e</code>.</p>
+<p>The estimate takes the minimum over <code>d</code> independent rows, so it exceeds <code>f(x) + epsilon F_1</code> only if every row has large collision noise:</p>
+<p><code>P(f_hat(x) &gt; f(x) + epsilon F_1) &lt;= e^(-d)</code>.</p>
+<p>Choosing <code>d = ceil(ln(1/delta))</code> gives, for a fixed queried key:</p>
+<p><code>f(x) &lt;= f_hat(x) &lt;= f(x) + epsilon F_1</code></p>
+<p>with probability at least <code>1 - delta</code>.</p>
+<p>The table uses <code>O((1/epsilon) log(1/delta))</code> counters. Update and query cost are <code>O(log(1/delta))</code>. Counter width must accommodate total mass; overflow silently destroys the guarantee.</p>
+<h3 id="pointwise-versus-many-query-guarantees">Pointwise versus many-query guarantees<a class="headerlink" href="#pointwise-versus-many-query-guarantees" title="Permanent link">¶</a></h3>
+<p>The derivation is pointwise: fix <code>x</code> independently of the randomly chosen hashes, then ask for its estimate. If a job will issue <code>Q</code> fixed queries and wants every one to satisfy the bound with total failure probability at most <code>eta</code>, the union bound is:</p>
+<p><code>P(any query fails) &lt;= Q delta</code>.</p>
+<p>Allocate <code>delta = eta/Q</code>, which changes the depth to:</p>
+<p><code>d = ceil(ln(Q/eta))</code>.</p>
+<p>This is conservative but explicit. It does not automatically cover an adversary that adaptively chooses the next query after seeing previous outputs or keys crafted after learning the hash functions. For exposed services, protect seeds, rotate versions deliberately, and validate the threat model.</p>
+<p>As a sizing example, <code>epsilon = 0.001</code> and pointwise <code>delta = 10^(-6)</code> give:</p>
+<ul>
+<li><code>w = ceil(e/epsilon) = 2,719</code>;</li>
+<li><code>d = ceil(ln(1/delta)) = 14</code>;</li>
+<li><code>38,066</code> counters;</li>
+<li>about <code>297.4 KiB</code> with unsigned 64-bit counters, before array and metadata overhead.</li>
+</ul>
+<p>If <code>F_1 = 100,000,000</code>, the additive error allowance is <code>epsilon F_1 = 100,000</code>. That may be excellent for million-count heavy hitters and useless for hundred-count rare keys. Count-Min Sketch does not turn an additive guarantee into a relative one merely because the observed estimate is small.</p>
+<h3 id="from-frequency-estimates-to-top-k">From frequency estimates to top-k<a class="headerlink" href="#from-frequency-estimates-to-top-k" title="Permanent link">¶</a></h3>
+<p>The sketch contains counters but not the original keys, so it cannot enumerate heavy hitters by itself. Pair it with a candidate mechanism:</p>
+<ul>
+<li>a bounded heap or Space-Saving summary updated from observed keys;</li>
+<li>a Misra-Gries candidate table;</li>
+<li>an external dictionary for a constrained key universe;</li>
+<li>a second pass that queries known candidates.</li>
+</ul>
+<p>Using sketch estimates as heap priorities can admit false positives due to overestimation. A candidate near the boundary should be reported with its error interval. If the gap between the <code>k</code>th and <code>(k+1)</code>th true frequency is smaller than the possible sketch error, exact ordering is not guaranteed.</p>
+<p>Standard sketches merge by elementwise addition only when width, depth, hash functions, seeds, counter type, and update semantics match. Include those fields in the serialized schema. For disjoint stream partitions, the merged sketch represents the union multiset. It does not deduplicate replicated events.</p>
+<p>For an unweighted increment, conservative update raises only counters at the current row minimum and often reduces empirical overestimation. For a weighted nonnegative increment <code>c</code>, let <code>m = min_j C_j(x)</code> and set every addressed counter to <code>max(C_j(x), m + c)</code>; merely adding <code>c</code> to counters equal to <code>m</code> is correct only when <code>c = 1</code>. Conservative update is not the same state transition as ordinary Count-Min. Adding two conservatively updated arrays produces useful combined counters in some implementations, but not the state that serial conservative updates would have produced; use only a merge contract proved by the chosen library and do not silently attach the standard linear-state interpretation.</p>
+<p>Valid strict-turnstile deletions preserve this argument for the standard linear sketch: apply the signed delta to every hashed row, and require all true frequencies to remain nonnegative. The bound then uses current mass <code>F_1</code>. A sketch cannot itself certify that a deletion was valid; authoritative event or keyed state must enforce that contract. In a general-turnstile stream, negative true frequencies can cancel collision mass and break the minimum estimator's one-sided guarantee. Use a sketch and estimator analyzed for that model, or exact keyed state.</p>
+<h2 id="cardinality-with-hyperloglog">Cardinality with HyperLogLog<a class="headerlink" href="#cardinality-with-hyperloglog" title="Permanent link">¶</a></h2>
+<p>HyperLogLog estimates the number of distinct keys, not total frequency. Hash each key to a uniformly distributed bit string. Use the first <code>p</code> bits to choose one of <code>m = 2^p</code> registers. In the remaining suffix, let <code>rho</code> be one plus the number of leading zeros. Update the selected register:</p>
+<p><code>M[j] = max(M[j], rho)</code>.</p>
+<p>The intuition begins with one bit string: the event <code>rho &gt; r</code> means the first <code>r</code> suffix bits are zero, which has probability <code>2^(-r)</code>. Seeing a very long zero prefix is therefore evidence of many distinct hashes. Multiple registers reduce variance, and the harmonic mean limits domination by unusually large registers.</p>
+<p>The raw estimator is:</p>
+<p><code>E_raw = alpha_m * m^2 / sum_{j=1}^m 2^(-M[j])</code>,</p>
+<p>where <code>alpha_m</code> is a bias-correction constant determined by the estimator analysis. In the original estimator, for <code>m &gt;= 128</code>:</p>
+<p><code>alpha_m = 0.7213 / (1 + 1.079/m)</code>.</p>
+<p>For the usual range and sufficiently large <code>m</code>, relative standard error is approximately:</p>
+<p><code>RSE ~= 1.04 / sqrt(m)</code>.</p>
+<p>Choosing <code>p = 14</code> gives <code>m = 2^14 = 16,384</code> and:</p>
+<p><code>RSE ~= 1.04 / 128 = 0.008125 = 0.8125%</code>.</p>
+<p>A plain byte per register therefore uses <code>16 KiB</code>, plus metadata; packed implementations can use less. This RSE is a standard deviation, not a hard maximum error. A rough normal-model 95% interval would be about <code>+/- 1.96 RSE</code>, but real implementations should expose their calibrated interval and estimator version.</p>
+<p>Sparse representations save memory at low cardinality. If <code>V</code> registers are still zero, the classical small-range estimate is linear counting:</p>
+<p><code>E_small = m ln(m/V)</code>.</p>
+<p>For example, with <code>m = 16,384</code> and <code>V = 10,000</code>, this gives about <code>8,089</code> distinct items. Implementations switch estimators using tested thresholds and bias tables; very large ranges also need a hash-width correction. Use the library's published estimator rather than applying every correction unconditionally.</p>
+<p>The update itself is idempotent. Repeating an identical canonical key produces the same register index and <code>rho</code>, and <code>max(M[j], rho)</code> does not change. That means HLL estimates set cardinality despite duplicate occurrences. It does not mean two different events with the same business identifier should always be deduplicated; canonical key choice defines the set being counted.</p>
+<p>Two compatible HLL states merge by registerwise maximum because each register summarizes the maximum <code>rho</code> seen in that bucket. This produces a cardinality estimate for set union. Inclusion-exclusion, <code>|A intersect B| = |A| + |B| - |A union B|</code>, can be numerically poor when the intersection is small relative to estimation error. Use a sketch designed for set expressions when intersections are a primary query.</p>
+<p>Ordinary HLL cannot delete a key: a register maximum does not reveal the second-largest <code>rho</code> that should replace it. Windowed distinct counting therefore uses separate sketches per pane/window, a specialized time-aware sketch, or recomputation from retained state. Subtracting registers or cardinality estimates is invalid.</p>
+<p>Hash width bounds useful cardinality and collision behavior. Seeds, precision <code>p</code>, estimator version, and canonical key encoding are part of the state definition. An attacker who can choose hashes can bias registers or create denial-of-service behavior, so exposed systems need keyed hashing or controlled input.</p>
+<h2 id="bloom-filters-and-the-false-positive-derivation">Bloom filters and the false-positive derivation<a class="headerlink" href="#bloom-filters-and-the-false-positive-derivation" title="Permanent link">¶</a></h2>
+<p>A Bloom filter represents approximate set membership in <code>m</code> bits using <code>h</code> hash locations per inserted key. Insert sets all <code>h</code> bits. Query returns "possibly present" if all <code>h</code> bits are one and "definitely absent" otherwise.</p>
+<p>Under independent uniform hashing, after inserting <code>n</code> distinct keys:</p>
+<ul>
+<li>one hash leaves a particular bit zero with probability <code>1 - 1/m</code>;</li>
+<li>all <code>h n</code> hash placements leave it zero with probability <code>(1 - 1/m)^(h n)</code>;</li>
+<li>for large <code>m</code>, this is approximately <code>exp(-h n / m)</code>;</li>
+<li>a queried bit is therefore one with probability <code>1 - exp(-h n / m)</code>;</li>
+<li>all <code>h</code> queried bits are one with approximate probability:</li>
+</ul>
+<p><code>p_fp ~= (1 - exp(-h n / m))^h</code>.</p>
+<p>This is the false-positive probability for a key not inserted. There are no false negatives only if the filter has not lost bits, hashing and encoding are consistent, and no unsupported deletion occurs.</p>
+<h3 id="optimal-number-of-hashes">Optimal number of hashes<a class="headerlink" href="#optimal-number-of-hashes" title="Permanent link">¶</a></h3>
+<p>For fixed <code>m</code> and expected <code>n</code>, let <code>a = m/n</code> and minimize:</p>
+<p><code>log p_fp(h) = h ln(1 - exp(-h/a))</code>.</p>
+<p>Set <code>y = exp(-h/a)</code>. Differentiating with respect to continuous <code>h</code> gives:</p>
+<p><code>d(log p_fp)/dh = ln(1-y) + h y/(a(1-y))</code>.</p>
+<p>At <code>y = 1/2</code>, the relation <code>h = a ln 2</code> makes the two terms <code>-ln 2</code> and <code>+ln 2</code>, so the derivative is zero. This is the unique interior minimum. Thus the optimum occurs when about half the bits remain zero and:</p>
+<p><code>h_opt = (m / n) ln 2</code>.</p>
+<p>At that point:</p>
+<p><code>p_min ~= (1/2)^h = exp(-(m/n) (ln 2)^2) ~= (0.6185)^(m/n)</code>.</p>
+<p>Solving for a desired false-positive rate <code>p</code> gives:</p>
+<p><code>m ~= -n ln p / (ln 2)^2</code></p>
+<p>and:</p>
+<p><code>h ~= (m/n) ln 2 = -ln p / ln 2</code>.</p>
+<p>For <code>n = 10,000,000</code> and <code>p = 0.001</code>, the design needs about <code>143,775,876</code> bits, or <code>17.1 MiB</code>, and roughly <code>10</code> hash probes. Capacity planning must use the number of distinct inserted keys during the filter's lifetime, not request count.</p>
+<p>The optimum is real-valued, but an implementation uses an integer. Evaluate the predicted false-positive rate for the two neighboring positive integers and choose based on both probability and CPU cost. The common double-hashing construction derives locations as:</p>
+<p><code>g_i(x) = (h_1(x) + i h_2(x)) mod m</code>, for <code>i = 0, ..., h-1</code>.</p>
+<p>This avoids computing <code>h</code> unrelated hashes, but <code>h_1</code>, <code>h_2</code>, modulus choice, and domain separation must follow a construction with an appropriate independence argument. If <code>h_2</code> shares a factor with <code>m</code>, locations can cycle through only part of the bit array.</p>
+<p>If actual <code>n</code> exceeds the design capacity, more bits become one and false positives rise. If observed fraction <code>q</code> of bits is one, the same occupancy model estimates:</p>
+<p><code>n_hat = -(m/h) ln(1-q)</code>.</p>
+<p>Use that as an operational saturation signal, not as an exact distinct counter. Rotate, layer, or rebuild before occupancy approaches one.</p>
+<p>Counting Bloom filters replace bits with counters so deletion can decrement locations. They cost more memory and still require exact update discipline: deleting a key that was never inserted, applying a duplicate deletion, or losing an insertion can reduce counters shared by other keys and create false negatives. Stable Bloom filters intentionally forget old membership and therefore change the error contract.</p>
+<p>Compatible Bloom filters can be unioned with bitwise OR. Their bitwise AND has no false negatives for keys in the intersection under the same valid-use assumptions, but its false positives are not determined by intersection cardinality alone: keys present in only one input may still pass. Do not treat AND as a freshly built filter sized for the true intersection, or use it to count the intersection. Filters must share <code>m</code>, hash count, seeds, and encoding.</p>
+<h2 id="streaming-quantiles">Streaming quantiles<a class="headerlink" href="#streaming-quantiles" title="Permanent link">¶</a></h2>
+<p>A percentile query asks for a value by rank, not by numeric distance. For sorted values <code>x_(1) &lt;= ... &lt;= x_(N)</code>, a target quantile fraction <code>phi</code> corresponds to rank near <code>phi N</code>, with an explicitly chosen rounding convention. For distinct values, an <code>epsilon</code>-approximate quantile summary can express its returned-value guarantee as a rank in:</p>
+<p><code>[r - epsilon N, r + epsilon N]</code>.</p>
+<p>Clamp the interval to <code>[1, N]</code>. With repeated values, v occupies the occurrence-rank interval <code>[R_lt(v)+1, R_le(v)]</code>; a returned value is valid when this interval intersects the permitted target range. Using only its upper rank would incorrectly reject the median of a stream of identical values. This returned-value criterion differs from a rank query, which estimates a specified inclusive or strict cumulative count. Pin the library's convention; the <a href="https://datasketches.apache.org/docs/QuantilesAll/QuantilesOverview.html">DataSketches quantile overview</a> distinguishes rank error from value error and exposes inclusive/exclusive query choices.</p>
+<p>This rank contract does not guarantee a small value error. Consider 500 zeros followed by 500 values equal to one billion. For target rank 500 with tolerance ten, the permitted range is <code>[490,510]</code>. Zero occupies ranks 1–500 and one billion occupies 501–1000, so both occurrence intervals intersect that range. Either value can therefore satisfy the returned-quantile contract despite a numerical difference of one billion. In a dense region, the same rank error may have negligible value effect.</p>
+<p>Without assumptions on the value distribution, an exact arbitrary quantile in one pass requires linear state in the worst case: an adversary can arrange unseen order information so that many retained distinctions may determine the final rank. Approximate rank is what permits sublinear summaries.</p>
+<p>The deterministic Greenwald-Khanna summary stores ordered tuples that bound the minimum and maximum possible rank of retained values. It periodically compresses adjacent tuples while preserving a maximum rank uncertainty proportional to <code>epsilon N</code>. Its usual asymptotic space bound is <code>O((1/epsilon) log(epsilon N))</code> in the large-stream regime. For <code>epsilon N &lt;= 1</code>, retain the small stream exactly in <code>O(N)</code> space; the logarithmic expression is not a meaningful small-stream allocation formula.</p>
+<h3 id="how-kll-compaction-works">How KLL compaction works<a class="headerlink" href="#how-kll-compaction-works" title="Permanent link">¶</a></h3>
+<p>KLL is a randomized hierarchy of compactors. Level <code>ell</code> stores values with implicit weight <code>2^ell</code>. New items enter level zero with weight one. When a level exceeds its configured capacity:</p>
+<ol>
+<li>sort the level;</li>
+<li>choose odd or even positions with an independent fair coin;</li>
+<li>discard the other positions;</li>
+<li>promote the survivors to level <code>ell + 1</code>, doubling their implicit weight;</li>
+<li>recursively compact an overflowing higher level.</li>
+</ol>
+<p>For an even buffer of <code>2s</code> items, compaction retains <code>s</code> items of double weight, so represented total mass remains <code>2s * 2^ell</code>. An odd buffer must leave one item at its original level and compact an even subset; otherwise mass changes. For any fixed query threshold <code>v</code>, sorted pairing means the number of retained representatives at or below <code>v</code>, after doubling, differs from the original prefix count by at most one level-<code>ell</code> item. Thus that compaction contributes rank error at most <code>2^ell</code>. Choosing odd versus even positions makes the contribution conditionally mean zero. Later buffers depend on earlier choices, so the errors are not simply independent; the capacity schedule and concentration analysis control their accumulation.</p>
+<p>A tiny example shows the approximation. Compact level-zero values <code>[1, 2, 4, 7]</code>. If the coin retains <code>[2, 7]</code>, each survivor has weight two. Estimated cumulative weights at thresholds <code>1, 2, 4, 7</code> are <code>0, 2, 2, 4</code>, whereas true ranks are <code>1, 2, 3, 4</code>; the absolute rank error is at most one, exactly the level-zero bound. Retaining <code>[1, 4]</code> gives the opposite signed error.</p>
+<p>To query, gather retained items from all levels, attach weight <code>2^ell</code>, sort by value, and scan cumulative weight until reaching the target rank. A production sketch caches or incrementally maintains enough structure to avoid rebuilding everything for each query.</p>
+<p>Compatible KLL states merge by concatenating corresponding levels and running the same compaction rule until capacities are restored. The merge represents the union's weighted items, but random choices and merge-tree shape can change the retained sample. Compatibility includes the capacity parameter, comparator or numeric encoding, weight semantics, randomization/serialization version, and the library's declared merge contract.</p>
+<p>The canonical analysis achieves space logarithmic in the failure-probability logarithm, commonly stated as <code>O((1/epsilon) log log(1/delta))</code> words for its core probabilistic quantile contract. Constants, all-quantiles versus single-query guarantees, and confidence interpretation vary by implementation. Size from the selected library's published normalized-rank-error table rather than treating its tuning parameter as literally <code>1/epsilon</code>.</p>
+<h2 id="three-different-tail-guarantees">Three different tail guarantees<a class="headerlink" href="#three-different-tail-guarantees" title="Permanent link">¶</a></h2>
+<p><a href="https://datasketches.apache.org/docs/KLL/KLLSketch.html">KLL</a> is a useful general rank sketch. <a href="https://datasketches.apache.org/docs/REQ/ReqSketch.html">REQ</a> concentrates rank accuracy toward a configured end of the distribution. <a href="https://www.vldb.org/pvldb/vol12/p2195-masson.pdf">DDSketch</a>, a 2019 foundation still relevant to telemetry, uses logarithmic value buckets to bound relative value error for supported quantiles. These solve different measurement problems.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Error quantity</th>
+<th>Engineering consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General percentiles</td>
+<td>Absolute normalized-rank error</td>
+<td>A small rank interval can span a large latency jump</td>
+</tr>
+<tr>
+<td>Extremely high or low ranks</td>
+<td>Rank error concentrated toward the chosen tail</td>
+<td>Choose and record which tail the REQ configuration favors</td>
+</tr>
+<tr>
+<td>Latency values within a percentage</td>
+<td>Relative numerical-value error</td>
+<td>Specify value range, near-zero treatment, and bucket-collapse policy</td>
+</tr>
+</tbody>
+</table></div>
+<p>For an original numerical example, a true p99 of 2,000 ms with a valid 1% relative-value guarantee permits 1,980-2,020 ms. A normalized-rank error of 0.01 around p99 instead permits a broad rank neighborhood; it does not promise a 20 ms error. Near zero, a relative-value contract needs a separate absolute tolerance. If a bounded sketch collapses buckets, establish which quantiles retain its guarantee rather than applying the unbounded analysis to every query.</p>
+<p>A hard SLO such as "at least 99% of requests finish within 2,000 ms" often needs only a threshold counter: increment total requests and requests meeting that boundary. That avoids estimating a percentile to answer a threshold question. Choose the treatment of cancellation and timeout first; excluding failed requests can make a broken service look faster. Merge compatible histograms or sketches, never average per-worker p99 values.</p>
+<p><strong>Worked check:</strong> two shards have p99 values of 10 ms and 1,000 ms. Is the fleet p99 505 ms? No. Those two numbers omit counts and the distributions needed to locate the fleet's 99th percentile.</p>
+<h3 id="choosing-a-quantile-sketch">Choosing a quantile sketch<a class="headerlink" href="#choosing-a-quantile-sketch" title="Permanent link">¶</a></h3>
+<p>Distribution-oriented structures such as t-digest are often chosen for accurate tails, but their guarantee and merge behavior differ from deterministic uniform rank error. The phrase "relative error" is ambiguous: it may refer to the rank domain or to numerical value. Name the quantity before choosing a library. A design should name:</p>
+<ul>
+<li>the exact rank-error definition;</li>
+<li>pointwise versus simultaneous rank queries;</li>
+<li>deterministic versus probabilistic failure and the value of <code>delta</code>;</li>
+<li>support for weights and deletions;</li>
+<li>merge behavior and whether repeated merging degrades accuracy;</li>
+<li>tail accuracy requirements;</li>
+<li>serialization compatibility.</li>
+</ul>
+<p>Ordinary KLL and GK summaries support insertion, not arbitrary deletion. Sliding-window quantiles need pane decomposition, an expiration-aware algorithm, or retained raw data; subtracting one sketch from another is invalid. Weighted updates also require a library whose compaction and error analysis cover weights.</p>
+<p>Do not use a histogram with arbitrary fixed buckets as if it were a general quantile sketch. Its value resolution is fixed by bucket boundaries, and distribution drift can make the approximation useless. Conversely, do not claim KLL bounds numerical interpolation error: it bounds rank.</p>
+<h2 id="check-your-design-approximation">Check your design: approximation<a class="headerlink" href="#check-your-design-approximation" title="Permanent link">¶</a></h2>
+<p>Before choosing a sketch, state whether a false positive, a missed candidate, or a rank error is acceptable. Give the guarantee's failure probability and update model. A correct answer rejects using a membership filter as a frequency estimator, subtracting an insertion-only quantile sketch, or advertising a point-query guarantee as an unlimited simultaneous guarantee.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="51-online-statistics-and-sampling.html"><small>← Previous</small>Online Statistics and Sampling</a><a href="53-building-a-streaming-telemetry-service.html"><small>Next →</small>Building a Streaming Telemetry Service</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

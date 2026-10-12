@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Contracts, Provenance, and Normalization · Engineering Large Language Models</title><meta name="description" content="Data Contracts, Provenance, and Normalization. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/09-data-contracts-provenance-and-normalization.html">
+<meta property="og:title" content="Data Contracts, Provenance, and Normalization"><meta property="og:description" content="Data Contracts, Provenance, and Normalization. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details open><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html" aria-current="page"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part II - Training Systems, Data, and Adaptation</div><article><header class="chapter-header"><p class="eyebrow">Chapter 09</p><h1>Data Contracts, Provenance, and Normalization</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#start-with-the-data-contract">Start with the data contract</a></li>
+<li><a href="#source-contracts-and-provenance">Source contracts and provenance</a><ul>
+<li><a href="#identity-is-layered">Identity is layered</a></li>
+<li><a href="#model-provenance-as-a-graph">Model provenance as a graph</a></li>
+<li><a href="#a-minimal-record-envelope">A minimal record envelope</a></li>
+<li><a href="#one-record-through-the-release">One record through the release</a></li>
+<li><a href="#worked-deletion-trace">Worked deletion trace</a></li>
+</ul>
+</li>
+<li><a href="#normalization-without-erasing-signal">Normalization without erasing signal</a><ul>
+<li><a href="#separate-parsing-from-canonicalization">Separate parsing from canonicalization</a></li>
+<li><a href="#unicode-and-encoding-choices">Unicode and encoding choices</a></li>
+<li><a href="#preserve-structure-that-carries-supervision">Preserve structure that carries supervision</a></li>
+<li><a href="#determinism-and-invariants">Determinism and invariants</a></li>
+<li><a href="#language-and-modality-routing">Language and modality routing</a></li>
+<li><a href="#normalization-review-checklist">Normalization review checklist</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>Removing a source requires tracing it from raw object through normalized records and packed sequences to affected releases and checkpoints. That lineage makes a training dataset a versioned product with an enforceable contract.</p></div>
+
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/data_pipeline.svg" width="430" height="300" alt="A dataset is the result of transformations and gates. Every retained example should have provenance and a reason to exist." loading="lazy"></div><a class="figure-open" href="assets/data_pipeline.svg">Open full diagram ↗</a><figcaption><p>A dataset is the result of transformations and gates. Every retained example should have provenance and a reason to exist.</p></figcaption></figure>
+
+<h2 id="start-with-the-data-contract">Start with the data contract<a class="headerlink" href="#start-with-the-data-contract" title="Permanent link">¶</a></h2>
+<p>The word "example" hides several distinct objects:</p>
+<ul>
+<li>a <strong>source object</strong> is the retrieved file, page, repository revision, conversation, image, or record;</li>
+<li>a <strong>document</strong> is a parsed logical unit with boundaries and metadata;</li>
+<li>a <strong>training example</strong> is a selected or generated unit before token packing;</li>
+<li>a <strong>sequence</strong> is the tokenizer-specific tensor presented to the model;</li>
+<li>a <strong>dataset release</strong> is an immutable manifest selecting exact versions of those objects.</li>
+</ul>
+<p>Counts at these layers are not interchangeable. Deduplicating documents can leave repeated substrings inside long documents. Packing can join examples and obscure their source boundaries unless lineage is carried separately. A report that says "we trained on 10 billion examples" is incomplete without the unit, tokenizer, filtering version, and sample weights.</p>
+<p>Before building the pipeline, define:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Questions that determine the implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intended use</td>
+<td>Pretraining, supervised tuning, preference learning, retrieval, evaluation, or red-teaming?</td>
+</tr>
+<tr>
+<td>Unit</td>
+<td>Document, turn, function, repository, image-text pair, trajectory, or packed sequence?</td>
+</tr>
+<tr>
+<td>Rights and policy</td>
+<td>What use is permitted, for how long, in which products, and under what deletion obligations?</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>What makes two records the same source revision, the same bytes, or the same semantic example?</td>
+</tr>
+<tr>
+<td>Utility</td>
+<td>Which capabilities should improve, and what evidence makes an example useful?</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>Privacy, toxicity, security, leakage, poisoning, and representational harms?</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Which domains, languages, difficulty levels, and rare critical slices need what mass?</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>Can a release be reconstructed byte-for-byte from immutable inputs and versioned code?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use notation consistently:</p>
+<ul>
+<li><code>N</code> is a document or example count, as stated locally;</li>
+<li><code>T</code> is a token count under a named tokenizer version;</li>
+<li><code>n_d</code> is available token mass in domain <code>d</code>;</li>
+<li><code>q_d</code> is the probability of sampling domain <code>d</code>;</li>
+<li><code>w_i</code> is the effective training weight of example <code>i</code>;</li>
+<li><code>H(bytes)</code> is a cryptographic content digest, not a semantic identifier.</li>
+</ul>
+<p>The main design principle is separation of concerns. A policy gate answers "may this data be used?" A corruption gate answers "can it be parsed safely?" A quality score estimates expected utility. A mixture policy decides how often an eligible example should influence gradients. Combining all four into one opaque scalar makes failures difficult to diagnose and reverse.</p>
+<h2 id="source-contracts-and-provenance">Source contracts and provenance<a class="headerlink" href="#source-contracts-and-provenance" title="Permanent link">¶</a></h2>
+<p>For every source, record the acquisition and use contract before expensive processing. At minimum:</p>
+<ul>
+<li>source namespace, stable source ID, revision, retrieval time, and retrieval method;</li>
+<li>owner or publisher, asserted license or agreement, policy decision, and decision owner;</li>
+<li>permitted purposes, geographic or product restrictions, retention period, and deletion obligations;</li>
+<li>original URI or object location, raw byte digest, media type, and declared encoding;</li>
+<li>consent or privacy classification where applicable;</li>
+<li>language, domain, temporal coverage, and known collection bias;</li>
+<li>parent objects, transformations, generated descendants, and release memberships.</li>
+</ul>
+<p>This metadata supports engineering and governance review; it is not a substitute for legal or privacy judgment. Unknown rights should be represented as unknown, not silently mapped to permitted.</p>
+<h3 id="identity-is-layered">Identity is layered<a class="headerlink" href="#identity-is-layered" title="Permanent link">¶</a></h3>
+<p>Use different identifiers for different questions:</p>
+<p><code>source_revision_id = H(source_namespace || source_id || revision)</code></p>
+<p>identifies one logical revision from one source. A raw content hash:</p>
+<p><code>raw_content_id = H(raw_bytes)</code></p>
+<p>finds byte-identical objects across locations. A normalized content hash:</p>
+<p><code>normalized_content_id = H(normalizer_version || normalized_bytes)</code></p>
+<p>finds exact duplicates after a declared transformation. These IDs must remain separate. If the source ID is mixed into the content digest, mirrors will no longer deduplicate. If only a content hash is kept, two independently licensed copies become indistinguishable for deletion and rights analysis.</p>
+<p>Hashes also have scope. A hash collision is unlikely with an appropriate cryptographic digest, but a digest does not prove authorship, permission, semantic equivalence, or absence of personal information. Store the algorithm and canonical serialization in the schema. The concatenation symbol above denotes an encoded tuple, not undelimited strings: <code>("ab","c")</code> and <code>("a","bc")</code> must not both serialize as <code>abc</code>. Use a versioned typed encoding or length-prefixed fields, bind field order, and include an object-type tag so a source identity cannot be confused with a transform identity.</p>
+<h3 id="model-provenance-as-a-graph">Model provenance as a graph<a class="headerlink" href="#model-provenance-as-a-graph" title="Permanent link">¶</a></h3>
+<p>Represent provenance as a directed acyclic graph:</p>
+<ul>
+<li><strong>entities:</strong> raw objects, parsed documents, normalized examples, synthetic records, shards, manifests, and checkpoints;</li>
+<li><strong>activities:</strong> fetch, parse, normalize, deduplicate, score, generate, verify, sample, tokenize, and pack;</li>
+<li><strong>agents:</strong> source owners, pipelines, models, reviewers, and approving teams.</li>
+</ul>
+<p>An output entity points to its input entities and the exact activity version that produced it. A packed sequence may therefore point to several examples; a synthetic answer points to its seed, generator checkpoint, prompt template, decoding parameters, verifier, and adjudication record.</p>
+<p>The graph must answer both forward and reverse questions:</p>
+<ul>
+<li>Which release and checkpoint contain descendants of source object <code>s</code>?</li>
+<li>Which raw objects, transforms, scorers, and random seeds produced sequence <code>z</code>?</li>
+<li>Which examples changed when normalizer version <code>v7</code> replaced <code>v6</code>?</li>
+<li>Which evaluations used a benchmark item that entered a training release?</li>
+</ul>
+<p>Lineage that exists only in logs is fragile. Keep durable edge tables or manifests, version their schema, and test impact queries before an incident.</p>
+<h3 id="a-minimal-record-envelope">A minimal record envelope<a class="headerlink" href="#a-minimal-record-envelope" title="Permanent link">¶</a></h3>
+<p>Example status: Illustrative Python excerpt; not standalone.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class DataEnvelope:
+    source_revision_id: str
+    raw_content_id: str
+    parent_ids: tuple[str, ...]
+    acquisition_time: str
+    use_policy_id: str
+    transform_version: str
+    payload_uri: str
+    metadata_uri: str
+</code></pre>
+<p>The payload can remain in object storage while the envelope flows through distributed transforms. Derived records receive new IDs and retain parent edges. Mutating a record in place destroys the ability to explain an old release.</p>
+<h3 id="one-record-through-the-release">One record through the release<a class="headerlink" href="#one-record-through-the-release" title="Permanent link">¶</a></h3>
+<p>Keep one schematic artifact in view as the next chapters add decisions. The names below are readable teaching IDs, not literal cryptographic hashes. Actual identities bind canonical bytes and transform versions as specified above. The lineage uses the same <code>raw:A</code>, <code>synth:B</code> and <code>pack:C</code> relationship exercised later by <code>examples/data_release.py</code>.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Artifact and newly recorded fields</th>
+<th>What remains traceable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acquisition</td>
+<td><code>raw:A</code>: source revision <code>manual@17</code>, raw digest, permitted-use decision and acquisition time</td>
+<td>Original bytes and source contract</td>
+</tr>
+<tr>
+<td>Normalization</td>
+<td><code>norm:A</code>: normalized digest, parser/normalizer version and source offsets</td>
+<td>Parent <code>raw:A</code>; changed whitespace is distinguishable from changed policy text</td>
+</tr>
+<tr>
+<td>Duplicate grouping</td>
+<td>Group <code>g7</code>: <code>norm:A</code> chosen over a mirrored copy by the declared representative rule</td>
+<td>Both source memberships; shared content does not erase different permissions</td>
+</tr>
+<tr>
+<td>Synthetic generation</td>
+<td><code>synth:B</code>: a question derived from <code>norm:A</code>, with generator, prompt, seed and verifier result</td>
+<td>Seed parent and generation activity; a plausible answer is not automatically verified</td>
+</tr>
+<tr>
+<td>Mixture selection</td>
+<td>Selection entry for <code>synth:B</code>: language/domain, eligibility snapshot and effective token weight</td>
+<td>Why it receives gradient mass; the selection record does not overwrite the source</td>
+</tr>
+<tr>
+<td>Token packing</td>
+<td><code>pack:C</code>: spans from <code>synth:B</code> and unrelated <code>norm:D</code>, tokenizer and target mask</td>
+<td>Which positions came from each example and which are scored</td>
+</tr>
+<tr>
+<td>Release and consumption</td>
+<td><code>release:1</code>: complete shard manifest and validation report; <code>checkpoint:1</code>: consumed release ID</td>
+<td>Reproducible inputs and affected checkpoints if the source is later revoked</td>
+</tr>
+</tbody>
+</table></div>
+<p>A higher quality score changes the selection record; it does not change <code>raw:A</code> or erase <code>norm:D</code>. Revoking <code>raw:A</code> reaches the synthetic question and packed sequence, while <code>norm:D</code> remains independently eligible and can be repacked. A tokenizer change instead creates a new packed representation and release without requiring a new raw acquisition. Use these differences to decide which stage a proposed change must rerun. The following deduplication, synthetic-data and release chapters supply the algorithms behind these fields.</p>
+<h3 id="worked-deletion-trace">Worked deletion trace<a class="headerlink" href="#worked-deletion-trace" title="Permanent link">¶</a></h3>
+<p>Suppose repository revision <code>R17</code> produced 800 parsed files, 620 normalized examples, 410 deduplicated representatives, and 75 synthetic debugging tasks. Three released manifests selected 190 of those descendants, and two checkpoints trained on the releases.</p>
+<p>A valid deletion workflow:</p>
+<ol>
+<li>tombstones <code>R17</code> and blocks it from future selection;</li>
+<li>traverses all descendant edges, including synthetic records;</li>
+<li>creates replacement manifests without affected records;</li>
+<li>invalidates caches, indexes, and pending generation jobs;</li>
+<li>records which checkpoints and evaluations were exposed;</li>
+<li>applies the organization's model-remediation policy;</li>
+<li>emits an auditable completion record.</li>
+</ol>
+<p>Deleting the current copy of <code>R17</code> from raw storage is insufficient. It leaves derived shards, packed sequences, indexes, and model artifacts unexplained.</p>
+<h2 id="normalization-without-erasing-signal">Normalization without erasing signal<a class="headerlink" href="#normalization-without-erasing-signal" title="Permanent link">¶</a></h2>
+<p>Normalization converts heterogeneous source objects into stable, comparable records. It should remove representation accidents while preserving task-relevant meaning. The contract is domain-specific: whitespace collapse that helps web prose can corrupt Python; stripping markup can destroy tables, equations, links, or speaker roles.</p>
+<h3 id="separate-parsing-from-canonicalization">Separate parsing from canonicalization<a class="headerlink" href="#separate-parsing-from-canonicalization" title="Permanent link">¶</a></h3>
+<p>A robust pipeline uses explicit stages:</p>
+<ol>
+<li><strong>decode:</strong> validate bytes, encoding, decompression limits, and media type;</li>
+<li><strong>parse:</strong> recover logical structure such as title, headings, paragraphs, code blocks, turns, and tables;</li>
+<li><strong>canonicalize:</strong> standardize safe representation details;</li>
+<li><strong>clean:</strong> remove source-specific boilerplate using versioned rules;</li>
+<li><strong>segment:</strong> create training units without crossing protected boundaries;</li>
+<li><strong>validate:</strong> check invariants and compare with the raw object.</li>
+</ol>
+<p>Keep the raw payload immutable. Store the normalized representation, structured parse, offset map where feasible, normalizer version, and a diff summary. If a later parser improves table recovery, the release can be rebuilt without recrawling or guessing what was removed.</p>
+<h3 id="unicode-and-encoding-choices">Unicode and encoding choices<a class="headerlink" href="#unicode-and-encoding-choices" title="Permanent link">¶</a></h3>
+<p>Canonical Unicode normalization such as NFC maps canonically equivalent sequences to a stable representation. Compatibility normalization such as NFKC can also fold distinctions including width, superscripts, and some mathematical character variants. That may help identifier matching and deduplication, but it can erase meaning in mathematics, code, linguistics, and historical text. <a href="https://www.unicode.org/reports/tr15/tr15-58.html">Unicode Standard Annex #15</a> defines these forms and explains why compatibility normalization must not be applied indiscriminately.</p>
+<p>Therefore:</p>
+<ul>
+<li>default prose may use NFC after valid decoding;</li>
+<li>code should preserve bytes or apply a language-aware representation;</li>
+<li>mathematical text should retain compatibility distinctions unless a reviewed transform says otherwise;</li>
+<li>case folding belongs in a comparison view, not necessarily in the training payload;</li>
+<li>control characters, bidirectional markers, and zero-width characters need explicit policy and security review.</li>
+</ul>
+<p>Do not silently replace decoding errors with an undifferentiated placeholder and then treat the result as clean text. Track replacement count and byte ranges, route high-error documents to quarantine, and retain the original bytes.</p>
+<h3 id="preserve-structure-that-carries-supervision">Preserve structure that carries supervision<a class="headerlink" href="#preserve-structure-that-carries-supervision" title="Permanent link">¶</a></h3>
+<p>Document and example boundaries affect the objective. Preserve:</p>
+<ul>
+<li>indentation and newline structure in code;</li>
+<li>cell, header, and row relationships in tables;</li>
+<li>equation spans and surrounding prose;</li>
+<li>speaker, tool, and system roles in conversations;</li>
+<li>repository path and file relationships for code;</li>
+<li>title, heading, list, citation, and hyperlink structure where useful;</li>
+<li>page or section location when later grounding or deletion requires it.</li>
+</ul>
+<p>Boilerplate removal should operate on parsed regions, not arbitrary repeated lines alone. A copyright footer repeated across a site may be removable; a repeated function signature or safety warning may be the exact signal the model needs.</p>
+<h3 id="determinism-and-invariants">Determinism and invariants<a class="headerlink" href="#determinism-and-invariants" title="Permanent link">¶</a></h3>
+<p>For fixed raw bytes and configuration, normalization should be deterministic:</p>
+<p><code>normalize(raw, version, config) -&gt; (structured_record, audit_metadata)</code>.</p>
+<p>Useful invariants include:</p>
+<ul>
+<li><strong>idempotence:</strong> <code>normalize(normalize(x)) = normalize(x)</code> for the canonical text view;</li>
+<li><strong>bounded loss:</strong> removed characters and regions are counted and classified;</li>
+<li><strong>boundary preservation:</strong> protected code, table, and conversation regions cannot merge accidentally;</li>
+<li><strong>stable identity:</strong> content IDs include the normalizer version;</li>
+<li><strong>resource safety:</strong> decompression ratio, nesting depth, field length, and parse time are bounded;</li>
+<li><strong>replayability:</strong> locale, Unicode version, parser model, and rule bundle are pinned.</li>
+</ul>
+<p>Sample diffs by source, language, and document type. Aggregate averages can hide a rule that corrupts every document in a small language.</p>
+<h3 id="language-and-modality-routing">Language and modality routing<a class="headerlink" href="#language-and-modality-routing" title="Permanent link">¶</a></h3>
+<p>Language identification should return scores and coverage, not only one label. A document can contain English explanation, a Spanish quotation, and code. Record predictions at document and segment level, plus model version and confidence.</p>
+<p>Route low-confidence, mixed-language, code-heavy, OCR-heavy, and formula-heavy content to specialized parsers or conservative paths. A hard English-only threshold can remove code, named entities, transliteration, and minority dialects while appearing highly accurate on a benchmark dominated by clean monolingual prose.</p>
+<h3 id="normalization-review-checklist">Normalization review checklist<a class="headerlink" href="#normalization-review-checklist" title="Permanent link">¶</a></h3>
+<p>Before publishing normalized data, verify:</p>
+<ul>
+<li>round-trip links to raw objects and offset maps for audited samples;</li>
+<li>per-domain distributions of length, replacement characters, removed fraction, and parse failures;</li>
+<li>code compilation or parser success where applicable;</li>
+<li>table, equation, and conversation-turn preservation;</li>
+<li>deterministic rerun hashes;</li>
+<li>security limits against archive bombs, malformed markup, and adversarial nesting;</li>
+<li>no train/evaluation split decision was made using a representation unavailable during reconstruction.</li>
+</ul>
+<p>The cumulative record now has stable raw and normalized identities. The next chapter decides whether <code>norm:A</code> represents a duplicate group and which evidence can justify selecting it; neither decision changes its source bytes.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="08-designing-a-training-recipe.html"><small>← Previous</small>Designing a Training Recipe</a><a href="10-deduplication-quality-and-contamination.html"><small>Next →</small>Deduplication, Quality, and Contamination</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

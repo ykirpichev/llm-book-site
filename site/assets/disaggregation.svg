@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="285" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 285" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="285"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-285)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="285" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="234" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="272" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,544) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="253" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,506) scale(1,-1)">A KV handoff changes physical ownership</text>
+			<rect x="18" y="241" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="219" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,438) scale(1,-1)">PREFILL / TP = 4</text>
+			<text x="277" y="219" style="font-family: Arial; font-size: 8px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,438) scale(1,-1)">DECODE / TP = 2</text>
+			<rect x="18" y="172" width="109" height="25" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="46.7109375" y="181.5" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,363) scale(1,-1)">P0: heads 0-1</text>
+			<path d="M 127,184 L 180,184 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 180,184 L 180,157 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 180,157 L 277,157 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="277 157, 272.6121 159.3971, 272.6121 154.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="138" width="109" height="25" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="46.7109375" y="147.5" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,295) scale(1,-1)">P1: heads 2-3</text>
+			<path d="M 127,150 L 192,150 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 192,150 L 192,157 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 192,157 L 277,157 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="277 157, 272.6121 159.3971, 272.6121 154.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="104" width="109" height="25" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="46.7109375" y="113.5" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,227) scale(1,-1)">P2: heads 4-5</text>
+			<path d="M 127,116 L 204,116 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 204,116 L 204,89 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 204,89 L 277,89 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="277 89, 272.6121 91.39713, 272.6121 86.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<rect x="18" y="70" width="109" height="25" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="46.7109375" y="79.5" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,159) scale(1,-1)">P3: heads 6-7</text>
+			<path d="M 127,82 L 216,82 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 216,82 L 216,89 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 216,89 L 277,89 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="277 89, 272.6121 91.39713, 272.6121 86.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<rect x="277" y="141" width="135" height="32" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="316.539501953125" y="154.0" style="font-family: Arial; font-size: 8.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,308) scale(1,-1)">D0: heads 0-3</text>
+			<rect x="277" y="73" width="135" height="32" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="316.539501953125" y="86.0" style="font-family: Arial; font-size: 8.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,172) scale(1,-1)">D1: heads 4-7</text>
+			<text x="18" y="51" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,102) scale(1,-1)">62.5 MiB per source</text>
+			<text x="277" y="51" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,102) scale(1,-1)">125 MiB per destination</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">2,000 tokens x 128 KiB = 250 MiB total KV; payload ownership only.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Reserve, transfer, validate, then publish; weights and workspace are extra.</text>
+		</g>
+	</g>
+</svg>

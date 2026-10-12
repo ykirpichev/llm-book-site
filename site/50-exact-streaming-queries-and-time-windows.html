@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact Streaming Queries and Time Windows · Engineering Large Language Models</title><meta name="description" content="Exact Streaming Queries and Time Windows. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/50-exact-streaming-queries-and-time-windows.html">
+<meta property="og:title" content="Exact Streaming Queries and Time Windows"><meta property="og:description" content="Exact Streaming Queries and Time Windows. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details open><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html" aria-current="page"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part VI - Application Architecture and Verification</div><article><header class="chapter-header"><p class="eyebrow">Chapter 50</p><h1>Exact Streaming Queries and Time Windows</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#start-with-the-streaming-contract">Start with the streaming contract</a></li>
+<li><a href="#notation-and-error-vocabulary">Notation and error vocabulary</a></li>
+<li><a href="#exact-top-k-for-immutable-records">Exact top-k for immutable records</a><ul>
+<li><a href="#correctness-proof">Correctness proof</a></li>
+<li><a href="#worked-heap-trace">Worked heap trace</a></li>
+<li><a href="#boundary-semantics">Boundary semantics</a></li>
+</ul>
+</li>
+<li><a href="#exact-distributed-top-k">Exact distributed top-k</a></li>
+<li><a href="#mutable-scores-updates-and-deletions">Mutable scores, updates, and deletions</a></li>
+<li><a href="#sliding-windows-and-the-monotonic-deque">Sliding windows and the monotonic deque</a><ul>
+<li><a href="#amortized-analysis">Amortized analysis</a></li>
+</ul>
+</li>
+<li><a href="#approximate-sliding-counts-with-exponential-histograms">Approximate sliding counts with exponential histograms</a><ul>
+<li><a href="#worked-exponential-histogram-query">Worked exponential-histogram query</a></li>
+</ul>
+</li>
+<li><a href="#event-time-watermarks-and-late-data">Event time, watermarks, and late data</a></li>
+<li><a href="#retention-clocks-and-replay-horizons">Retention clocks and replay horizons</a></li>
+<li><a href="#check-your-design-exact-queries">Check your design: exact queries</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>A streaming query must update its answer as events arrive, without retaining the entire history. This chapter implements exact top-k and time-window queries, including expiration and duplicate handling.</p></div>
+
+<aside class="callout note"><p class="callout-title">Optional telemetry track</p><p>This chapter and the next three develop event-time windows, sampling, tail estimates and mergeable summaries. Read them when implementing telemetry; their derivations are not prerequisites for the preceding retrieval and agent applications.</p></aside>
+
+<h2 id="start-with-the-streaming-contract">Start with the streaming contract<a class="headerlink" href="#start-with-the-streaming-contract" title="Permanent link">¶</a></h2>
+<p>Let the stream be updates <code>u_1, u_2, ...</code>. An update may be:</p>
+<ul>
+<li>an insertion <code>(key, value, event_time)</code>;</li>
+<li>a weighted increment <code>(key, delta)</code>;</li>
+<li>a replacement of a previously identified record;</li>
+<li>a deletion or negative increment;</li>
+<li>a duplicate delivery of an earlier update.</li>
+</ul>
+<p>Those cases are not interchangeable. A cash-register stream permits only nonnegative increments. A strict-turnstile stream permits negative increments but requires every true frequency to remain nonnegative. A general-turnstile stream permits signed frequencies. Standard linear Count-Min Sketch has its familiar one-sided guarantee for nonnegative frequencies, including valid strict-turnstile updates; it does not have that guarantee for arbitrary signed frequencies. A heap over immutable records does not implement updates or deletion.</p>
+<p>Define the query before the data structure:</p>
+<ul>
+<li>top <code>k</code> immutable records by score;</li>
+<li>top <code>k</code> keys by frequency;</li>
+<li>maximum over the most recent <code>w</code> arrivals;</li>
+<li>maximum over an event-time interval;</li>
+<li>mean or variance since a checkpoint;</li>
+<li>a uniform sample of all records seen;</li>
+<li>approximate membership, cardinality, frequency, or quantile.</li>
+</ul>
+<p>Then define the contract along six dimensions:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Questions that change the algorithm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>All history, count window, event-time window, or exponential decay?</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>Exact, deterministic rank error, one-sided additive error, or probabilistic relative error?</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>Insert-only, replacements, deletions, or signed increments?</td>
+</tr>
+<tr>
+<td>Ordering</td>
+<td>In arrival order, event-time order, or no ordering guarantee?</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Must states merge exactly? Are partitions disjoint? Can records move between shards?</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Are updates replayable? Are sources idempotent? Must snapshots align with offsets?</td>
+</tr>
+</tbody>
+</table></div>
+<p>The space lower bound follows the query. Exact arbitrary-frequency counts require state proportional to the number of distinct keys. Exact arbitrary quantiles can require retaining the stream. Bounded memory therefore usually means a restricted window, a restricted input model, or an approximation.</p>
+<h2 id="notation-and-error-vocabulary">Notation and error vocabulary<a class="headerlink" href="#notation-and-error-vocabulary" title="Permanent link">¶</a></h2>
+<p>The four-chapter streaming sequence uses the following notation:</p>
+<ul>
+<li><code>N</code> is the number of processed updates or the current window width, as stated locally;</li>
+<li><code>f(x)</code> is the true nonnegative frequency of key <code>x</code>;</li>
+<li><code>F_1 = sum_x f(x)</code> is total frequency mass;</li>
+<li><code>D = |{x : f(x) &gt; 0}|</code> is distinct cardinality;</li>
+<li><code>R_le(v) = |{i : x_i &lt;= v}|</code> and <code>R_lt(v) = |{i : x_i &lt; v}|</code> are inclusive and strict cumulative ranks; <code>R(v)</code> below denotes <code>R_le(v)</code>;</li>
+<li><code>p</code> is a probability and <code>delta</code> is usually a failure-probability budget;</li>
+<li><code>epsilon</code> is an application-selected error tolerance, not machine epsilon.</li>
+</ul>
+<p>An additive frequency bound <code>|f_hat(x) - f(x)| &lt;= epsilon F_1</code> scales with total mass. A relative bound <code>|f_hat(x) - f(x)| &lt;= epsilon f(x)</code> scales with the queried frequency and is much stronger for rare keys. A rank bound <code>|R_hat(v) - R(v)| &lt;= epsilon N</code> says nothing directly about numerical value error. A false-positive rate is a probability over queries and hash construction, not a count-error interval.</p>
+<p>Also state the scope of probability:</p>
+<ul>
+<li><strong>pointwise:</strong> a fixed query chosen independently of the sketch succeeds with probability at least <code>1 - delta</code>;</li>
+<li><strong>simultaneous:</strong> all queries in a declared set succeed together with probability at least <code>1 - delta</code>;</li>
+<li><strong>empirical:</strong> an observed error percentile from experiments, not a mathematical guarantee.</li>
+</ul>
+<p>To convert a pointwise failure probability to a simultaneous guarantee over <code>Q</code> fixed queries, a union bound can allocate <code>delta/Q</code> to each query. Adaptive queries chosen after inspecting outputs need a separate analysis; blindly reusing the pointwise statement can be invalid.</p>
+<p>Finally, "mergeable" does not mean byte-for-byte identical to processing one serial stream. It means a documented merge operation produces a summary of the multiset union while preserving the promised error contract. Floating-point states, randomized compaction, and order-sensitive implementations can produce different internal bytes while remaining valid.</p>
+<h2 id="exact-top-k-for-immutable-records">Exact top-k for immutable records<a class="headerlink" href="#exact-top-k-for-immutable-records" title="Permanent link">¶</a></h2>
+<p>Suppose each record has a total ordering key <code>(score, tie_breaker)</code>. The tie breaker must be deterministic and unique enough for the application, such as a record ID. Define "larger" as better. Maintain a min-heap <code>H</code> containing at most <code>k</code> records.</p>
+<p>Assume finite scores and unique, comparable IDs; duplicate deliveries must be deduplicated or assigned distinct occurrence IDs according to the query. The invariant after processing the first <code>i</code> accepted records is:</p>
+<blockquote>
+<p><code>H</code> contains exactly the best <code>min(i, k)</code> records among the prefix, and <code>H[0]</code> is the worst retained record.</p>
+</blockquote>
+<p>The update rule follows directly:</p>
+<ol>
+<li>If <code>len(H) &lt; k</code>, insert the record.</li>
+<li>Otherwise compare it with <code>H[0]</code>.</li>
+<li>If it is not better, discard it.</li>
+<li>If it is better, replace the root.</li>
+</ol>
+<p>Example status: Illustrative Python excerpt; not standalone.</p>
+<pre><code class="language-python">from math import isfinite
+from heapq import heappush, heapreplace
+
+def exact_top_k(stream, k):
+    if k &lt; 0:
+        raise ValueError(&quot;k must be nonnegative&quot;)
+    if k == 0:
+        return []
+
+    heap = []  # (score, stable_id, payload)
+    for item in stream:
+        if not isfinite(item.score):
+            # A production API must choose reject, canonical ordering, or alert.
+            continue
+        entry = (item.score, item.id, item)
+        if len(heap) &lt; k:
+            heappush(heap, entry)
+        elif entry &gt; heap[0]:
+            heapreplace(heap, entry)
+
+    return [entry[2] for entry in sorted(heap, reverse=True)]
+</code></pre>
+<h3 id="correctness-proof">Correctness proof<a class="headerlink" href="#correctness-proof" title="Permanent link">¶</a></h3>
+<p>Use induction on the prefix length.</p>
+<ul>
+<li><strong>Base case:</strong> before any record, the heap contains the best zero records.</li>
+<li><strong>Inductive step:</strong> assume the invariant holds after <code>i - 1</code> records. If the heap has fewer than <code>k</code> records, adding record <code>i</code> clearly gives the best prefix of size <code>i</code>. Otherwise, <code>H[0]</code> is the <code>k</code>th-best retained record. If the new record is no better than <code>H[0]</code>, at least <code>k</code> prefix records are at least as good, so the new record cannot belong to the top <code>k</code>. If it is better, the old root becomes rank <code>k + 1</code> or worse and replacing it produces exactly the new top <code>k</code>.</li>
+</ul>
+<p>Heap construction for the first <code>k</code> records costs <code>O(k)</code> with bottom-up heapify or <code>O(k log k)</code> with repeated insertion. Each of the remaining <code>n - k</code> records costs <code>O(1)</code> for comparison and <code>O(log k)</code> only when it enters the heap. The worst-case bound is <code>O(n log k)</code> time and <code>O(k)</code> state. Producing sorted output adds <code>O(k log k)</code>.</p>
+<p>A full sort costs <code>O(n log n)</code> and retains <code>O(n)</code> records. Selection by partitioning can find the threshold in expected <code>O(n)</code> time for a materialized finite array, but it is not a bounded-state one-pass streaming algorithm. The heap is the appropriate choice when <code>k &lt;&lt; n</code>, arrivals are incremental, and only retained records need storage.</p>
+<h3 id="worked-heap-trace">Worked heap trace<a class="headerlink" href="#worked-heap-trace" title="Permanent link">¶</a></h3>
+<p>Let <code>k = 3</code> and let the total-order keys arrive as <code>(8,a), (2,b), (5,c), (9,d), (5,e)</code>, where a larger score wins and the ID breaks ties. Heap storage order is an implementation detail; the retained sets evolve as:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Arrival</th>
+<th>Retained top set</th>
+<th>Boundary root</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(8,a)</code></td>
+<td><code>{(8,a)}</code></td>
+<td><code>(8,a)</code></td>
+</tr>
+<tr>
+<td><code>(2,b)</code></td>
+<td><code>{(2,b), (8,a)}</code></td>
+<td><code>(2,b)</code></td>
+</tr>
+<tr>
+<td><code>(5,c)</code></td>
+<td><code>{(2,b), (5,c), (8,a)}</code></td>
+<td><code>(2,b)</code></td>
+</tr>
+<tr>
+<td><code>(9,d)</code></td>
+<td><code>{(5,c), (8,a), (9,d)}</code></td>
+<td><code>(5,c)</code></td>
+</tr>
+<tr>
+<td><code>(5,e)</code></td>
+<td><code>{(5,e), (8,a), (9,d)}</code></td>
+<td><code>(5,e)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The last replacement depends on the declared ID order. If equal scores should preserve first arrival, use arrival sequence as an inverse tie breaker. If the product must return every record tied with the kth score, a fixed-size heap is only the first phase: find the kth score, then retain or replay all records at that score.</p>
+<h3 id="boundary-semantics">Boundary semantics<a class="headerlink" href="#boundary-semantics" title="Permanent link">¶</a></h3>
+<p>Production correctness includes details hidden by the asymptotic result:</p>
+<ul>
+<li>Define whether ties at the boundary return exactly <code>k</code> records or all tied records.</li>
+<li>Reject or order <code>NaN</code>; language comparisons involving <code>NaN</code> can violate heap assumptions.</li>
+<li>Include version and score definition in serialized state.</li>
+<li>Decide whether payloads live in the heap or the heap stores IDs into durable storage.</li>
+<li>Bound record size; <code>O(k)</code> records is not <code>O(k)</code> bytes when payloads vary.</li>
+<li>Make query snapshots atomic relative to updates if readers require a coherent top <code>k</code>.</li>
+</ul>
+<h2 id="exact-distributed-top-k">Exact distributed top-k<a class="headerlink" href="#exact-distributed-top-k" title="Permanent link">¶</a></h2>
+<p>Let shards partition immutable records into disjoint sets <code>S_1, ..., S_p</code>. Let <code>T_k(S)</code> denote the best <code>k</code> records in set <code>S</code>. The coordinator can compute:</p>
+<p><code>T_k(S_1 union ... union S_p) = T_k(T_k(S_1) union ... union T_k(S_p))</code>.</p>
+<p>To prove this, take a record <code>x</code> not in <code>T_k(S_j)</code> for its owning shard. At least <code>k</code> records in <code>S_j</code> rank above <code>x</code>; those same records exist globally. Therefore <code>x</code> cannot be in the global top <code>k</code>. Every possible global winner is present in some local top <code>k</code>, so taking top <code>k</code> of at most <code>p k</code> candidates is exact.</p>
+<p>Each shard spends <code>O(n_j log k)</code> time and sends <code>O(k)</code> records. A coordinator heap costs <code>O(p k log k)</code> time and <code>O(k)</code> working memory if candidates stream in. A tree reduction uses the same compositional rule and avoids one coordinator receiving all <code>p k</code> candidates at once.</p>
+<p>The proof fails when:</p>
+<ul>
+<li>records are replicated and duplicates are not deduplicated;</li>
+<li>scores change after local emission;</li>
+<li>a key's frequency is split across shards and must be summed;</li>
+<li>shards use inconsistent score versions or tie breakers;</li>
+<li>the query is "top keys by global count" rather than "top immutable records."</li>
+</ul>
+<p>For global frequency top-k, first aggregate each key's partial counts, or use a mergeable frequency summary with a stated error bound. Local top-k by partial count is not generally exact: a globally frequent key can rank just below <code>k</code> on every shard while its sum exceeds every local winner.</p>
+<p>A minimal counterexample uses <code>k = 1</code>. Shard 1 observes <code>A:6, X:5</code>; shard 2 observes <code>B:6, X:5</code>. The local winners are <code>A</code> and <code>B</code>, so merging only local top-1 candidates returns frequency six. Globally, <code>X</code> has frequency ten and is the true winner. Record top-k composes because each record has one owner and one score; frequency top-k does not compose until partial counts for the same key are combined.</p>
+<h2 id="mutable-scores-updates-and-deletions">Mutable scores, updates, and deletions<a class="headerlink" href="#mutable-scores-updates-and-deletions" title="Permanent link">¶</a></h2>
+<p>A size-<code>k</code> heap alone loses information needed when a retained record is deleted or its score decreases. Common exact patterns include:</p>
+<ul>
+<li>a map from ID to current version plus a heap with lazy stale-entry removal;</li>
+<li>two indexed heaps or an order-statistics tree when arbitrary updates and rank queries are frequent;</li>
+<li>a durable full state store plus a materialized top-k view;</li>
+<li>periodic rebuilds when lazy garbage grows beyond a threshold.</li>
+</ul>
+<p>Lazy deletion stores <code>(score, id, version)</code> in the heap and the current version in a map. Before reading or replacing the root, pop entries whose version is stale. This removes obsolete versions but does not recover candidates that a size-k heap already discarded. Exact arbitrary decreases and deletions require all live candidates in a score index, or an authoritative store from which to refill the top-k view. Stale versions add further memory when updates outpace cleanup; rebuild when physical heap size exceeds a multiple of live state.</p>
+<p>For windowed top-k, expiration is also deletion. Exact implementations often combine a time-indexed expiration structure with a score-indexed structure. A single heap ordered by score cannot efficiently find all expired items, and a heap ordered by time cannot answer top-k efficiently. State and index count must be included in the design estimate.</p>
+<h2 id="sliding-windows-and-the-monotonic-deque">Sliding windows and the monotonic deque<a class="headerlink" href="#sliding-windows-and-the-monotonic-deque" title="Permanent link">¶</a></h2>
+<p>A count window of width <code>w</code> at arrival index <code>i</code> contains indices <code>[i - w + 1, i]</code>. A monotonic deque gives the maximum using only candidates that can still win.</p>
+<p>Maintain two invariants:</p>
+<ol>
+<li>indices increase from front to back;</li>
+<li>values strictly decrease from front to back.</li>
+</ol>
+<p>Example status: Illustrative Python excerpt; not standalone.</p>
+<pre><code class="language-python">from collections import deque
+
+def sliding_max(values, window):
+    if window &lt;= 0:
+        raise ValueError(&quot;window must be positive&quot;)
+
+    q = deque()  # (arrival index, value), values decrease front to back
+    for i, value in enumerate(values):
+        while q and q[0][0] &lt;= i - window:
+            q.popleft()                 # expired
+        while q and q[-1][1] &lt;= value:
+            q.pop()                     # dominated
+        q.append((i, value))
+        if i + 1 &gt;= window:
+            yield q[0][1]
+</code></pre>
+<p>When a new value <code>x_i</code> arrives, any older candidate at the back with value <code>&lt;= x_i</code> is dominated: <code>x_i</code> is at least as large and expires later, so the older value can never again be the maximum. After removing expired and dominated entries, the front is the largest live candidate.</p>
+<h3 id="amortized-analysis">Amortized analysis<a class="headerlink" href="#amortized-analysis" title="Permanent link">¶</a></h3>
+<p>One update can pop many entries, so its worst-case time is <code>O(w)</code>. Across <code>n</code> updates, however, each index is:</p>
+<ul>
+<li>appended exactly once;</li>
+<li>removed from the back at most once;</li>
+<li>removed from the front at most once.</li>
+</ul>
+<p>The total number of deque operations is at most <code>3n</code>, so total work is <code>O(n)</code> and amortized work is <code>O(1)</code> per update. The deque stores at most <code>w</code> index/value pairs and accepts an iterator without retaining the full input. Values must have a consistent total order; reject or explicitly order NaNs. A minimum uses the reversed comparison. Returning both minimum and maximum uses two deques.</p>
+<p>The deque assumes an arrival-order count window. It does not directly solve out-of-order event-time windows because a late event can be inserted into the middle of the logical order and can invalidate previously emitted results.</p>
+<h2 id="approximate-sliding-counts-with-exponential-histograms">Approximate sliding counts with exponential histograms<a class="headerlink" href="#approximate-sliding-counts-with-exponential-histograms" title="Permanent link">¶</a></h2>
+<p>The monotonic deque exploits domination and is exact for min or max. A different problem is counting the number of ones among the last <code>W</code> bits. An exact algorithm may need enough information to know whether every expiring bit was zero or one, which requires <code>Theta(W)</code> bits in the worst case. An exponential histogram compresses old arrivals while keeping recent arrivals precise.</p>
+<p>Each bucket represents a consecutive group of one-bits and stores:</p>
+<ul>
+<li>a size that is a power of two;</li>
+<li>the timestamp of the bucket's most recent one-bit.</li>
+</ul>
+<p>Buckets are ordered newest to oldest. The following conservative variant makes the relative-error bound simple to prove: for <code>0 &lt; epsilon &lt; 1</code>, choose <code>b = ceil(1/epsilon) + 1</code> and keep at most <code>b</code> buckets of each size. On arrival:</p>
+<ol>
+<li>expire buckets whose newest timestamp is outside the window;</li>
+<li>ignore a zero, or create a newest size-one bucket for a one;</li>
+<li>if a size has <code>b + 1</code> buckets, merge its two oldest buckets;</li>
+<li>give the merged bucket double size and the newer of the two timestamps;</li>
+<li>cascade the same rule to larger sizes.</li>
+</ol>
+<p>Return zero when no buckets remain. A size-one oldest bucket is known exactly from its timestamp, so return the full sum in that case. Otherwise sum every bucket size but count only half of the oldest bucket:</p>
+<p><code>count_hat = total_bucket_size - oldest_bucket_size / 2</code>.</p>
+<p>Every bucket except the oldest is fully inside the window. Only the oldest bucket can straddle the boundary. If its size is <code>C</code>, the estimate's absolute error is at most <code>C/2</code>.</p>
+<p>Why is that a relative-error bound? A bucket of size <code>C &gt;= 2</code> is created by merging two size-<code>C/2</code> buckets when there are <code>b + 1</code> of them. At least <code>b - 1</code> newer buckets of size <code>C/2</code> remain, contributing <code>(b - 1) C/2</code> ones. Their mass stays newer through subsequent merges and cannot expire while this older bucket remains. Thus:</p>
+<p><code>(C/2) / (1 + sum_newer_bucket_sizes) &lt;= 1/(b - 1) &lt;= epsilon</code>.</p>
+<p>The <code>1</code> is justified because the boundary bucket's newest one has not expired; otherwise the whole bucket would have been deleted. The true live count is at least that one plus all fully live newer buckets. Therefore:</p>
+<p><code>|count_hat - true_count| / true_count &lt;= (C/2) / (1 + sum_newer_bucket_sizes) &lt;= epsilon</code>.</p>
+<p>This variant uses more buckets than tightly optimized exponential histograms but keeps the same asymptotic bound. There are <code>O((1/epsilon) log W)</code> buckets. A size needs <code>O(log log W)</code> bits and a timestamp stored modulo a suitable multiple of <code>W</code> needs <code>O(log W)</code> bits, giving <code>O((1/epsilon) log^2 W)</code> bits. Unbounded absolute timestamps instead grow with stream lifetime. With constant-time access to the oldest buckets of each size, cascading can take <code>O(log W)</code> for one arrival but is <code>O(1)</code> amortized because every merge reduces bucket count.</p>
+<h3 id="worked-exponential-histogram-query">Worked exponential-histogram query<a class="headerlink" href="#worked-exponential-histogram-query" title="Permanent link">¶</a></h3>
+<p>For <code>epsilon = 0.5</code>, choose <code>b = 3</code>. After 24 consecutive ones, one reachable bucket state from newest to oldest is <code>[1, 1, 2, 2, 2, 4, 4, 8]</code>. Suppose the size-eight bucket crosses the window boundary. The stored total is <code>24</code>; the estimate is <code>24 - 8/2 = 20</code>. The true contribution of the boundary bucket is somewhere from one through eight, so the true count is from <code>17</code> through <code>24</code>. The worst absolute error is four, exactly half the uncertain bucket; the relative error stays within the stated bound.</p>
+<p>This is a count-window algorithm. Event-time disorder still needs watermark and revision semantics. Also do not use the relative guarantee to hide near-zero behavior: when the true count is tiny, an exact sparse representation may be simpler and more useful.</p>
+<h2 id="event-time-watermarks-and-late-data">Event time, watermarks, and late data<a class="headerlink" href="#event-time-watermarks-and-late-data" title="Permanent link">¶</a></h2>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/event_time.svg" width="430" height="268" alt="Arrival order and event timestamps disagree. With the illustrative watermark at 18, the window ending at 20 has not reached its completion boundary. Allowed lateness and the late-update policy determine retention and corrections." loading="lazy"></div><a class="figure-open" href="assets/event_time.svg">Open full diagram ↗</a><figcaption><p>Arrival order and event timestamps disagree. With the illustrative watermark at 18, the window ending at 20 has not reached its completion boundary. Allowed lateness and the late-update policy determine retention and corrections.</p></figcaption></figure>
+
+<p>Streaming systems distinguish:</p>
+<ul>
+<li><strong>event time:</strong> when the source says the event occurred;</li>
+<li><strong>ingestion time:</strong> when the platform first accepted it;</li>
+<li><strong>processing time:</strong> when an operator executes it.</li>
+</ul>
+<p>A fixed event-time window of width <code>T</code> can assign timestamp <code>t</code> to <code>[floor(t / T) T, (floor(t / T) + 1) T)</code>. A sliding window has a width and a smaller slide, so one event may update several windows. A session window groups events separated by less than an inactivity gap.</p>
+<p>A watermark <code>W</code> is a progress claim: the system does not expect ordinary future arrivals with event time below <code>W</code>. It is not proof that no such event can arrive. Once <code>W</code> passes a window end, the system may emit an on-time pane. Allowed lateness <code>L</code> keeps state until approximately <code>window_end + L</code>; later records are dropped, side-output, or sent to a correction workflow.</p>
+<p>An event-time contract must define:</p>
+<ol>
+<li><strong>assignment:</strong> fixed, sliding, or session windows;</li>
+<li><strong>watermark generation:</strong> source offsets, observed timestamp lag, or explicit source progress;</li>
+<li><strong>triggers:</strong> early speculative, on-time, and late correction emissions;</li>
+<li><strong>accumulation:</strong> each pane contains only new changes or the full revised aggregate;</li>
+<li><strong>finalization:</strong> when state is deleted and no further in-place corrections occur;</li>
+<li><strong>sink semantics:</strong> append, upsert by <code>(key, window)</code>, or retract-and-replace.</li>
+</ol>
+<p>If a heavy-hitter result changes after a late event, an append-only sink that prints another list creates ambiguity. An upsert should include <code>window_id</code>, <code>revision</code>, watermark, completeness state, and estimator parameters. Consumers can then distinguish speculative results from final results.</p>
+<p>Watermarks in a multi-partition operator usually follow the minimum non-idle input watermark. One stalled partition can therefore hold every window open. Idleness detection needs a policy because marking a truly delayed partition idle can advance the watermark and make its later records late.</p>
+<h2 id="retention-clocks-and-replay-horizons">Retention clocks and replay horizons<a class="headerlink" href="#retention-clocks-and-replay-horizons" title="Permanent link">¶</a></h2>
+<p>Expiration is part of correctness. A processing-time time-to-live (TTL) limits storage according to a runtime clock; an event-time timer expresses when a window may finalize. They are not interchangeable. The <a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/fault-tolerance/state/">Apache Flink state documentation</a>, inspected September 24, 2026, describes state TTL as processing-time based. Check the actual engine/version rather than assuming that a TTL follows watermarks.</p>
+<p>Consider a five-minute window ending at 12:05 with 20 minutes of allowed lateness. An outage pauses event-time progress while wall-clock time advances to 12:40. Deleting its state solely because 25 wall-clock minutes elapsed can destroy the state needed to accept a replayed 12:04 event. Restore the watermark and source positions with the state; either retain the window until its declared event-time finalization or mark the result incomplete and rebuild from a retained source.</p>
+<p>Deduplication needs its own horizon. If operators may replay seven days of input but event-ID receipts expire after one day, a two-day-old event can count twice. Longer receipts cost storage; rebuilding a historical window in a separate output epoch can be cheaper. Bind output identity to that epoch and do not let an old worker overwrite a repaired result merely because its local revision counter is larger. A monotonically ordered epoch, or a fenced writer lease, must be checked at the sink.</p>
+<p><strong>Worked check:</strong> a watermark remains at 12:03 while the runtime clock reaches 12:40. Is the 12:00-12:05 window final? No. Its progress contract has not reached the window end, much less the lateness boundary. A storage cap can force an incomplete result, but cannot turn missing evidence into completeness.</p>
+<h2 id="check-your-design-exact-queries">Check your design: exact queries<a class="headerlink" href="#check-your-design-exact-queries" title="Permanent link">¶</a></h2>
+<p>Before moving on, explain why local top-k can be merged for immutable records but not by simply summing local frequency ranks. Then specify what a late event changes in an already emitted time window. A complete answer names a total order for records, retained candidate evidence for frequencies, and a revision-aware sink for windows. The cumulative exercises later in this part give worked solutions.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><small>← Previous</small>Building and Evaluating a Bounded Agent Loop</a><a href="51-online-statistics-and-sampling.html"><small>Next →</small>Online Statistics and Sampling</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

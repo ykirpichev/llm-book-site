@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request Lifecycle, Metrics, and Workload Models · Engineering Large Language Models</title><meta name="description" content="Request Lifecycle, Metrics, and Workload Models. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/18-request-lifecycle-metrics-and-workload-models.html">
+<meta property="og:title" content="Request Lifecycle, Metrics, and Workload Models"><meta property="og:description" content="Request Lifecycle, Metrics, and Workload Models. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details open><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html" aria-current="page"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part III - LLM Inference Systems</div><article><header class="chapter-header"><p class="eyebrow">Chapter 18</p><h1>Request Lifecycle, Metrics, and Workload Models</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#the-request-path">The request path</a></li>
+<li><a href="#latency-definitions">Latency definitions</a></li>
+<li><a href="#throughput-goodput-and-capacity">Throughput, goodput, and capacity</a></li>
+<li><a href="#open-loop-and-closed-loop-load">Open-loop and closed-loop load</a></li>
+<li><a href="#a-workload-is-a-joint-distribution">A workload is a joint distribution</a></li>
+<li><a href="#trace-decomposition">Trace decomposition</a></li>
+<li><a href="#benchmark-protocol">Benchmark protocol</a></li>
+<li><a href="#diagnose-a-misleading-load-report">Diagnose a misleading load report</a></li>
+<li><a href="#worked-diagnosis">Worked diagnosis</a></li>
+<li><a href="#an-executed-open-loop-streaming-measurement">An executed open-loop streaming measurement</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>An LLM request is a long-lived operation whose state spans several components. Once a token reaches the user, it cannot be rolled back like an uncommitted database write. Measure queueing, model work, and delivery separately to locate delays and define safe retries.</p></div>
+
+<p>The map starts here because every optimization in this part is judged against these measurements. For the running service the contract is concrete: p99 time to first token is at most 1.5 seconds, and p99 visible inter-token gap is at most 100 milliseconds. These percentile targets allow a tail beyond the thresholds; a hard maximum-gap guarantee would be a stronger contract.</p>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/request_lifecycle.svg" width="430" height="286" alt="Client-observed time to first token ends at receipt, not at the first GPU result. Inter-token gaps are measured between successive receipts. The processing path is schematic; decode and delivery repeat after the first token, and cleanup follows completion or cancellation." loading="lazy"></div><a class="figure-open" href="assets/request_lifecycle.svg">Open full diagram ↗</a><figcaption><p>Client-observed time to first token ends at receipt, not at the first GPU result. Inter-token gaps are measured between successive receipts. The processing path is schematic; decode and delivery repeat after the first token, and cleanup follows completion or cancellation.</p></figcaption></figure>
+
+<h2 id="the-request-path">The request path<a class="headerlink" href="#the-request-path" title="Permanent link">¶</a></h2>
+<p>A production request usually crosses these stages:</p>
+<ol>
+<li>authenticate, rate-limit, and validate the request;</li>
+<li>normalize the prompt, apply the chat template, and tokenize;</li>
+<li>route by model, adapter, tenant, locality, and capacity;</li>
+<li>wait in an admission or execution queue;</li>
+<li>allocate or reuse KV state and run prefill;</li>
+<li>sample and stream the first token;</li>
+<li>repeat scheduling, decode, postprocessing, and streaming;</li>
+<li>stop on an end token, length limit, constraint, cancellation, or error;</li>
+<li>release pages, adapter references, graph slots, and accounting state.</li>
+</ol>
+<p>Each boundary needs an owner and a timestamp. Without this, a regression in tokenization, routing, queueing, networking, or client backpressure may be misdiagnosed as a slow GPU.</p>
+<p>The request contract includes more than input text. It includes model and tokenizer versions, chat template, adapter, maximum context and output, stop rules, logits processors, random seed, sampling parameters, structured-output grammar, priority, deadline, streaming mode, and any approximation policy. These fields affect both semantics and execution shape.</p>
+<h2 id="latency-definitions">Latency definitions<a class="headerlink" href="#latency-definitions" title="Permanent link">¶</a></h2>
+<p>Let <code>a</code> be arrival at the service boundary, <code>s</code> the first model-service start, <code>f</code> the first token visible at that boundary, and <code>o_i</code> the visible time of output token <code>i</code>.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+<th>What it reveals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre-model delay</td>
+<td><code>s - a</code></td>
+<td>Preprocessing, routing, admission, and waiting before model execution</td>
+</tr>
+<tr>
+<td>Time to first token</td>
+<td><code>f - a</code></td>
+<td>Queueing, preprocessing, prefill, first sampling, and transport</td>
+</tr>
+<tr>
+<td>Inter-token latency</td>
+<td><code>o_i - o_(i-1)</code></td>
+<td>Per-step cadence and stalls</td>
+</tr>
+<tr>
+<td>Time per output token</td>
+<td>Usually <code>(o_last - f) / (N - 1)</code></td>
+<td>Average generation speed after the first token</td>
+</tr>
+<tr>
+<td>End-to-end latency</td>
+<td><code>o_last - a</code></td>
+<td>Total user wait for a completed response</td>
+</tr>
+</tbody>
+</table></div>
+<p>Measure queue delay from explicit queue-entry and queue-exit spans; <code>s-a</code> also includes preprocessing and routing. Time per output token is defined only for <code>N&gt;1</code> and is an average: it can hide a one-second generation stall among many fast tokens. Report an inter-token latency distribution or a maximum-gap metric for interactive products. Distinguish final-token latency from terminal-response latency if cleanup or a final event follows. Also define whether the first token means sampled on the GPU, serialized by the server, received by the gateway, or observed by the client. A metric without a boundary is ambiguous.</p>
+<p>For non-streaming clients, end-to-end latency matters most, but internal first-token and cadence metrics still locate faults. For streaming clients, a reasonable SLO often has separate thresholds for time to first token and inter-token latency.</p>
+<p>Decompose the running service's budget before optimizing anything. An illustrative allocation might assign tens of milliseconds to transport and tokenization and tens to low hundreds to a 2,000-token prefill, leaving substantial allowance for queueing and scheduling. Those times are hypotheses to measure, not benchmark results. Component p99 values do not generally add to end-to-end p99, so validate the joint request trace. That measurement determines how much effort belongs in admission, batching, cache reuse, or prefill kernels.</p>
+<h2 id="throughput-goodput-and-capacity">Throughput, goodput, and capacity<a class="headerlink" href="#throughput-goodput-and-capacity" title="Permanent link">¶</a></h2>
+<p>Report input tokens per second and output tokens per second separately. They exercise different phases and cannot be added without context. Requests per second is meaningful only with a declared prompt/output distribution. Per-GPU token throughput is useful for efficiency, while per-user output rate describes interactivity.</p>
+<p><strong>Goodput</strong> is work that satisfies the product contract. One useful definition is:</p>
+<p><code>goodput = requests meeting declared per-request acceptance limits / measurement interval</code></p>
+<p>A request that eventually completes but violates its time-to-first-token or token-cadence requirement consumes capacity without contributing to goodput. This makes goodput a better autoscaling and architecture objective than raw throughput under strict latency objectives.</p>
+<p>A percentile SLO belongs to a population and interval, not to one request. Define the request-level limits used for goodput separately. For cadence, state whether the population contains all token gaps, one summary per request, or one summary per session. Pooling gaps weights long answers more heavily. A p99 over all gaps below 100 ms does not mean 99 percent of requests avoid a gap above 100 ms: even under independent one-percent per-gap violations, a 300-token answer has about <code>1-0.99^299 = 95 percent</code> probability of at least one violation. Real gaps are correlated, so measure the request/session experience directly rather than using that toy calculation as a predictor.</p>
+<p>Capacity is not the peak point on a throughput curve. It is the highest sustained arrival process for which tail latency, error rate, memory reserve, quality, and fairness remain within contract. State the percentile and duration: for example, 99th-percentile first-token latency under a thirty-minute replay with a specified burst model.</p>
+<h2 id="open-loop-and-closed-loop-load">Open-loop and closed-loop load<a class="headerlink" href="#open-loop-and-closed-loop-load" title="Permanent link">¶</a></h2>
+<p>In a <strong>closed-loop</strong> test, each simulated client waits for completion before sending another request. When the service slows, offered load falls. This is useful for user-session modeling but can hide overload.</p>
+<p>In an <strong>open-loop</strong> test, arrivals follow a process independent of completions. Queueing is visible because offered load does not retreat when latency rises. Use open-loop tests to find sustainable capacity, but choose realistic burstiness rather than only a smooth Poisson stream.</p>
+<p>Avoid coordinated omission: a load generator that pauses arrivals while the server is slow fails to count requests that would have arrived during the stall. Record intended arrival time separately from actual send time, and include client-side queue delay if the generator cannot keep up.</p>
+<h2 id="a-workload-is-a-joint-distribution">A workload is a joint distribution<a class="headerlink" href="#a-workload-is-a-joint-distribution" title="Permanent link">¶</a></h2>
+<p>Average prompt length and average output length are insufficient. The service cost depends on their joint distribution and correlations with:</p>
+<ul>
+<li>arrival time and burst size;</li>
+<li>model, adapter, and tenant;</li>
+<li>sampling or structured-output policy;</li>
+<li>prefix-reuse probability and shared-prefix length;</li>
+<li>cancellation point and client backpressure;</li>
+<li>speculative acceptance;</li>
+<li>multimodal input size;</li>
+<li>priority and deadline.</li>
+</ul>
+<p>Long prompts and long outputs create different pressure. A long prompt is a large prefill event; a long output holds KV memory and a decode slot for many iterations. A few long-tail requests can control memory reserve and tail latency even when token-weighted averages look benign.</p>
+<p>Build at least three workload views: a stable production replay, a stress distribution that magnifies tails, and synthetic shape sweeps for causal explanation. Preserve request correlations in replay. Independently sampling each feature can create combinations that never occur or remove the bursts that matter.</p>
+<h2 id="trace-decomposition">Trace decomposition<a class="headerlink" href="#trace-decomposition" title="Permanent link">¶</a></h2>
+<p>Use a request identifier across gateway, scheduler, worker, and stream transport. A useful span model includes:</p>
+<p><code>gateway -&gt; tokenize -&gt; route -&gt; queue -&gt; prefill -&gt; first sample -&gt; decode iterations -&gt; stream flush -&gt; cleanup</code></p>
+<p>Within the worker, attach phase, batch composition, input/output token counts, allocated and reused KV tokens, model/adapter version, graph or engine variant, device group, and termination reason. Sample detailed traces if volume is high, but retain aggregate histograms for every request class.</p>
+<p>Tail diagnosis should compare a slow request with the batch and node state around it. Per-request latency alone cannot reveal that a short decode waited behind a long prefill, a cache eviction triggered recomputation, or a peer stalled a tensor-parallel collective.</p>
+<h2 id="benchmark-protocol">Benchmark protocol<a class="headerlink" href="#benchmark-protocol" title="Permanent link">¶</a></h2>
+<p>A defensible benchmark declares:</p>
+<ul>
+<li>exact model, tokenizer, precision, engine, kernels, drivers, and hardware topology;</li>
+<li>prompt/output distributions, sampling policy, and dataset transformations;</li>
+<li>concurrency or arrival process, duration, warmup, and random seeds;</li>
+<li>inclusion boundaries for tokenization, network, queueing, and detokenization;</li>
+<li>cold-start and warm steady-state results;</li>
+<li>latency percentiles, inter-token gaps, throughput, goodput, errors, and memory;</li>
+<li>output correctness or quality checks.</li>
+</ul>
+<p>Run both a component benchmark and an end-to-end replay. Component results explain a mechanism; the replay proves that scheduling, transport, memory pressure, and application features do not erase the gain.</p>
+<aside class="callout pitfall"><p class="callout-title">Tokens per second can be manufactured</p><p>Changing prompt/output mix, ignoring queue time, omitting rejected requests, reducing sampling work, or reporting a saturated batch with no latency constraint can raise tokens per second without improving a real service.</p></aside>
+
+<h2 id="diagnose-a-misleading-load-report">Diagnose a misleading load report<a class="headerlink" href="#diagnose-a-misleading-load-report" title="Permanent link">¶</a></h2>
+<p>A report claims 100 ms median TTFT and 90% success from the following one-second replay. The intended arrivals are fixed before execution. All times below use the client monotonic clock, and completion includes receiving the terminal response.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th style="text-align: right;">Intended arrival, ms</th>
+<th style="text-align: right;">Actual dispatch, ms</th>
+<th style="text-align: right;">First token, ms</th>
+<th style="text-align: right;">Completion, ms</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">400</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">700</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">900</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">none</td>
+<td style="text-align: right;">950</td>
+<td>Rejected</td>
+</tr>
+</tbody>
+</table></div>
+<p>Calculate intended-arrival TTFT, dispatch-relative TTFT, generator lag and useful completions per measurement interval. Use a 350 ms first-token threshold, a one-second end-to-end threshold, and a fixed <code>[0,1000]</code> ms window. Then decide whether increasing the worker's batch size is justified by this evidence.</p>
+<h2 id="worked-diagnosis">Worked diagnosis<a class="headerlink" href="#worked-diagnosis" title="Permanent link">¶</a></h2>
+<p>All three completed requests have dispatch-relative TTFT of 100 ms, which explains the attractive reported median. Their intended-arrival TTFT values are 100, 300 and 500 ms. Dispatch lag is 0, 200, 400 and 600 ms. The load generator is falling behind; subtracting its delay manufactures a service result for a different arrival process. Reporting the dispatch-relative metric is legitimate only if it is labeled and accompanied by the intended-arrival population.</p>
+<p>Three of four requests complete, so completion success is 75%, not 90%. Only A and B meet the declared first-token and completion thresholds: useful output is two requests in one second, or 2 requests/s, with 50% offered-workload success. Request D remains in the denominator. There are too few samples to estimate p99; assigning a p99 label to the slowest of three completions would not establish the production target.</p>
+<p>The trace does not locate the generator bottleneck. An independent dispatch worker, client CPU/connection measurements and server-receipt timestamps can separate client serialization from network delay and admission queueing. Increasing server batch size before checking those boundaries may leave the original problem untouched. If the generator caused the lag, repeat the test after fixing it while retaining the same intended arrivals and joint prompt/output distribution.</p>
+<p><strong>Transfer exercise:</strong> B's first token arrives at 400 ms but its second at 650 ms and third at 660 ms. Its two visible gaps are 250 and 10 ms. An average of 130 ms obscures the 250 ms stall; worker-side token timestamps can determine whether generation or output flushing created it. Do not combine unsynchronized client and worker clocks by direct subtraction.</p>
+<h2 id="an-executed-open-loop-streaming-measurement">An executed open-loop streaming measurement<a class="headerlink" href="#an-executed-open-loop-streaming-measurement" title="Permanent link">¶</a></h2>
+<p><code>examples/benchmarks/streaming_http.py</code> launches a loopback SSE fixture with two concurrent response slots and independently scheduled arrivals every 10 ms. The fixture emits four synthetic tokens per admitted response; it is not a model server. The client records scheduled arrival, actual dispatch, each token event, completion, and HTTP status. First-token latency is measured from the intended arrival, so client dispatch delay remains visible.</p>
+<p>In the recorded 16-request run, four requests completed and twelve received overload rejection; no request failed partially. Median TTFT among the four completions was about 28.7 ms. That number describes Python/HTTP scheduling on the local machine and cannot establish a GPU latency floor. The important result is the complete population: reporting only those four latencies would hide 75% rejection.</p>
+<p>The JSON trace retains inter-token gaps separately from total completion time. Apply the same event schema to an actual engine's streaming endpoint, with its tokenizer and protocol identity recorded. The older closed-loop, non-streaming HTTP harness remains useful for completion throughput, but it cannot reconstruct TTFT or token gaps from one final response.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="part-03.html"><small>← Previous</small>Part III - LLM Inference Systems</a><a href="19-prefill-decode-and-performance-modeling.html"><small>Next →</small>Prefill, Decode, and Performance Modeling</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

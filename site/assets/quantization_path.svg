@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="256" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 256" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="256"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-256)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="256" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="205" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="243" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,486) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="224" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,448) scale(1,-1)">LOW-BIT STORAGE MUST MATCH THE EXECUTION PATH</text>
+			<rect x="18" y="212" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="142" width="104" height="44" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="52.88984375" y="167.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,334) scale(1,-1)">Weights</text>
+			<text x="45.544335937499994" y="155.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,310) scale(1,-1)">full precision</text>
+			<rect x="159" y="142" width="112" height="44" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="184.324609375" y="167.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,334) scale(1,-1)">Group + round</text>
+			<text x="181.737890625" y="155.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,310) scale(1,-1)">scale / zero point</text>
+			<rect x="308" y="142" width="104" height="44" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="329.668359375" y="167.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,334) scale(1,-1)">Packed values</text>
+			<text x="337.8625" y="155.0" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,310) scale(1,-1)">+ metadata</text>
+			<path d="M 122,164 L 159,164 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="159 164, 154.6121 166.3971, 154.6121 161.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 271,164 L 308,164 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="308 164, 303.6121 166.3971, 303.6121 161.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="159" y="55" width="253" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="247.356640625" y="79.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,159) scale(1,-1)">Compatible kernel</text>
+			<text x="196.232421875" y="67.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,135) scale(1,-1)">load, unpack or directly consume, accumulate</text>
+			<rect x="18" y="55" width="104" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="46.2833984375" y="79.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,159) scale(1,-1)">Activations</text>
+			<text x="43.825585937499994" y="67.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,135) scale(1,-1)">chosen dtype</text>
+			<path d="M 360,142 L 360,98 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="360 98, 362.3971 102.3879, 357.6029 102.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<path d="M 122,76 L 159,76 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="159 76, 154.6121 78.39713, 154.6121 73.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Packed bytes, scale traffic, conversion, and arithmetic all enter the budget.</text>
+		</g>
+	</g>
+</svg>

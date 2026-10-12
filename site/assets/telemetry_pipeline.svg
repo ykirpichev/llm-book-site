@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="306" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 306" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="306"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-306)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="306" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="255" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="293" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,586) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="274" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,548) scale(1,-1)">TELEMETRY: EVENTS BECOME RECOVERABLE WINDOW STATE</text>
+			<rect x="18" y="262" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="189" width="110" height="45" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="46.7095703125" y="214.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,429) scale(1,-1)">Events + IDs</text>
+			<text x="36.803124999999994" y="202.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,405) scale(1,-1)">tenant, time, offset</text>
+			<rect x="160" y="189" width="110" height="45" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="180.58173828125" y="214.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,429) scale(1,-1)">Partition + dedup</text>
+			<text x="187.45390625" y="202.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,405) scale(1,-1)">replay contract</text>
+			<rect x="302" y="189" width="110" height="45" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="328.644921875" y="214.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,429) scale(1,-1)">Window state</text>
+			<text x="326.921875" y="202.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,405) scale(1,-1)">per-key partials</text>
+			<path d="M 128,211 L 160,211 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="160 211, 155.6121 213.3971, 155.6121 208.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 270,211 L 302,211 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="302 211, 297.6121 213.3971, 297.6121 208.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="302" y="74" width="110" height="45" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="329.1197265625" y="99.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,199) scale(1,-1)">Merge by key</text>
+			<text x="338.6544921875" y="87.5" style="font-family: Arial; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,175) scale(1,-1)">then rank</text>
+			<rect x="160" y="74" width="110" height="45" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="182.0890625" y="99.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,199) scale(1,-1)">Versioned result</text>
+			<text x="183.48974609375" y="87.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,175) scale(1,-1)">corrections / sink</text>
+			<rect x="18" y="74" width="110" height="45" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="34.25253906249999" y="99.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,199) scale(1,-1)">Recovery snapshot</text>
+			<text x="46.735644531249996" y="87.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,175) scale(1,-1)">state + offsets</text>
+			<path d="M 357,189 L 357,119 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="357 119, 359.3971 123.3879, 354.6029 123.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<path d="M 302,96 L 270,96 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="270 96, 274.3879 93.60287, 274.3879 98.39713" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<text x="18" y="156" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,312) scale(1,-1)">Coordinated snapshot</text>
+			<path d="M 73,145 L 342,145 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 215,189 L 215,145 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 215,119 L 215,145 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 342,189 L 342,145 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 342,119 L 342,145 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 73,145 L 73,119 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="73 119, 75.39713 123.3879, 70.60287 123.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">Summaries merge only under compatible keys, windows, hashes, and versions.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Late data can revise results; recovery must align state with consumed offsets.</text>
+		</g>
+	</g>
+</svg>

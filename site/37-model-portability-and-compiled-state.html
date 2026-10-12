@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Portability and Compiled State · Engineering Large Language Models</title><meta name="description" content="Model Portability and Compiled State. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/37-model-portability-and-compiled-state.html">
+<meta property="og:title" content="Model Portability and Compiled State"><meta property="og:description" content="Model Portability and Compiled State. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details open><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html" aria-current="page"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part IV - CUDA and Accelerator Programming</div><article><header class="chapter-header"><p class="eyebrow">Chapter 37</p><h1>Model Portability and Compiled State</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#port-the-running-model-before-comparing-devices">Port the running model before comparing devices</a><ul>
+<li><a href="#more-ranks-can-replicate-state">More ranks can replicate state</a></li>
+<li><a href="#treat-compiled-variants-as-deployment-artifacts">Treat compiled variants as deployment artifacts</a></li>
+</ul>
+</li>
+<li><a href="#specify-the-cache-abi-as-a-tensor-contract">Specify the cache ABI as a tensor contract</a></li>
+<li><a href="#training-prefill-and-decode-need-different-acceptance-evidence">Training, prefill, and decode need different acceptance evidence</a></li>
+<li><a href="#decide-with-a-bounded-experiment">Decide with a bounded experiment</a></li>
+<li><a href="#design-exercises">Design Exercises</a></li>
+<li><a href="#worked-solutions">Worked Solutions</a><ul>
+<li><a href="#1-a-passing-interpreter-is-the-first-gate">1. A passing interpreter is the first gate</a></li>
+<li><a href="#2-cold-start-attribution">2. Cold-start attribution</a></li>
+<li><a href="#3-memory-is-necessary-not-sufficient">3. Memory is necessary, not sufficient</a></li>
+<li><a href="#4-a-small-margin-and-an-unproven-cache-contract">4. A small margin and an unproven cache contract</a></li>
+<li><a href="#5-a-tile-is-not-the-row-and-inactive-work-still-synchronizes">5. A tile is not the row, and inactive work still synchronizes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>Operator correctness is only one boundary. Model state, compiled variants, and serving behavior determine whether a platform can run the actual workload.</p></div>
+
+<h2 id="port-the-running-model-before-comparing-devices">Port the running model before comparing devices<a class="headerlink" href="#port-the-running-model-before-comparing-devices" title="Permanent link">¶</a></h2>
+<p>Keep the service's checkpoint, tokenizer, GQA geometry, and quality evaluation fixed. With 32 layers, eight KV heads, head dimension 128, and two-byte cached elements, one token's K and V require <code>2 * 32 * 8 * 128 * 2 = 131,072</code> bytes across the model. Eight sequences at context 4096 therefore occupy 4 GiB of logical KV state. This is independent of vendor; physical allocation can be larger because of padding, replication, alignment, and reserved pools.</p>
+<p>The earlier model's roughly 14 GB of weights and 4.3 GB of logical KV reads give a useful first decode ledger under the stated full-read assumptions. Replace the illustrative GPU bandwidth with the target's measured sustainable bandwidth; do not reuse the earlier 3 TB/s number as a TPU, AMD, or Trainium specification. Likewise, aggregate memory across devices is not freely pooled memory. Weight shards and KV shards must fit where the executable places them.</p>
+<p>Before applying the 4 GiB ledger, ask which precision changed: the weight artifact's packing and scales, the compute dtype, or KV storage and its scale layout. In the checked <a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/vllm-neuron/docs/guides/features-guide.html#kv-cache-fp8-quantization">vLLM Neuron feature guide</a>, FP8 KV is dequantized to BF16 for attention; weight loading is a separate path with its own checkpoint and target restrictions.</p>
+<p>Changing weights alone leaves this model's two-byte KV payload at 4 GiB. A supported one-byte KV format stores 2 GiB of elements before scales, padding, replication, and reservations. Measure the full allocation and latency. Treat a requantized checkpoint as a new artifact, preserve the original baseline, and rerun the quality gate.</p>
+<h3 id="more-ranks-can-replicate-state">More ranks can replicate state<a class="headerlink" href="#more-ranks-can-replicate-state" title="Permanent link">¶</a></h3>
+<p>Assume uniform full-history GQA, no pipeline partition, and tensor parallelism that partitions whole KV heads when possible. With eight KV heads and TP=4, each rank owns two heads: the 4 GiB logical cache becomes 1 GiB per rank. At TP=16, suppose the implementation instead replicates each KV head across two ranks. Each rank holds 512 MiB, but aggregate physical KV becomes 8 GiB. Lower per-rank memory and greater aggregate memory are compatible outcomes.</p>
+<p>Now combine TP=4 with an abstract independent context axis, CP=2: the groups partition heads and token positions independently. Each of eight ranks stores two heads for half the history, giving 512 MiB per rank and 4 GiB aggregate. This capacity model is neither an engine flag nor a schedule. Part V distinguishes phase-specific prefill PCP from decode DCP. Uneven context partitions add padding; pipeline partitions, sliding windows, latent caches, and other replication policies require different arithmetic.</p>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/kv_port_placement.svg" width="430" height="314" alt="The same 4 GiB logical cache has different physical layouts. Counts describe ranks, not interchangeable devices. The example isolates KV state; weights, activations, workspace, and reserved pools are additional allocations." loading="lazy"></div><a class="figure-open" href="assets/kv_port_placement.svg">Open full diagram ↗</a><figcaption><p>The same 4 GiB logical cache has different physical layouts. Counts describe ranks, not interchangeable devices. The example isolates KV state; weights, activations, workspace, and reserved pools are additional allocations.</p></figcaption></figure>
+
+<p>Example status: Runnable Python; self-contained KV arithmetic for the three stated layouts.</p>
+<pre><code class="language-python">layers, batch, context = 32, 8, 4096
+kv_heads, head_dim, element_bytes = 8, 128, 2
+logical_kv = (2 * layers * batch * context
+              * kv_heads * head_dim * element_bytes)
+results = []
+for tp, cp in [(4, 1), (16, 1), (4, 2)]:
+    # Whole heads partition; beyond 8 TP ranks, each head is replicated.
+    heads_per_rank = max(1, kv_heads // tp)
+    tokens_per_rank = (context + cp - 1) // cp
+    local_kv = (2 * layers * batch * tokens_per_rank
+                * heads_per_rank * head_dim * element_bytes)
+    modeled_total = local_kv * tp * cp
+    results.append((local_kv // 2**20, modeled_total // 2**20))
+assert logical_kv == 4 * 2**30
+one_byte_kv = logical_kv // element_bytes
+assert one_byte_kv == 2 * 2**30  # excludes scale metadata
+assert results == [(1024, 4096), (512, 8192), (512, 4096)]
+</code></pre>
+<p>Each result is <code>(MiB per rank, aggregate modeled KV MiB)</code>. The general helper in <code>examples/accelerator_portability.py</code> validates integer and head-divisibility assumptions; the printed calculation intentionally evaluates only the three named configurations.</p>
+<p>The preceding CP example adds ranks; with prefill context parallelism disabled, <a href="https://docs.vllm.ai/en/latest/serving/context_parallel_deployment/">vLLM DCP</a> reuses them within TP. In the <a href="https://awsdocs-neuron.readthedocs-hosted.com/en/v2.32.0/vllm-neuron/docs/design/parallelism/dcp.html">Neuron SDK 2.32 decode mapping</a>, TP=16 and DCP=2 form pairs of ranks that would otherwise replicate a KV head. Each rank owns interleaved blocks covering half that head's history. For the service's 32 query heads and eight KV heads, the modeled payload becomes <code>512 / 2 = 256 MiB</code> per rank and <code>16 * 256 MiB = 4 GiB</code> aggregate. There are 16 ranks, not 32.</p>
+<p>This mapping requires TP greater than the KV-head count, DCP no greater than TP/KV-heads, and DCP to divide both TP and the query-to-KV-head ratio; attention data parallelism is excluded. Our geometry passes these checks. Prefill groups and whole-model support need their own validation. Record group membership and keep the independent-CP helper separate from this nested-DCP calculation.</p>
+<p>For admission, use the most constrained rank's peak live allocation, not the average across the cluster. A useful per-rank ledger is <code>weights + live KV + peak workspace/activations + runtime reservations + safety margin</code>. If one rank cannot fit its largest supported prefill chunk while retaining admitted decode state, spare bytes elsewhere do not rescue that executable. Reducing TP can remove collectives but increase per-rank weight traffic; adding CP reduces local history while introducing partial-attention communication. Measure both phases after each placement change.</p>
+<h3 id="treat-compiled-variants-as-deployment-artifacts">Treat compiled variants as deployment artifacts<a class="headerlink" href="#treat-compiled-variants-as-deployment-artifacts" title="Permanent link">¶</a></h3>
+<p>Compilation adds another budget. Suppose a serving implementation buckets prompt lengths 2048 and 4096, and pads a 2300-token prompt to 4096. A fully padded linear operation processes about <code>4096 / 2300 = 1.78</code> times as many positions. A dense quadratic operation would process about <code>1.78^2 = 3.17</code> times as many position pairs. These are padding ratios, not measured latency multipliers: masked tile skipping, ragged kernels, chunked prefill, and other operators change the result. Smaller buckets reduce waste but add executable variants, compilation work, and warm-up cost.</p>
+<p>Capture cold compilation separately from warm execution. Then test a rolling deployment where new workers must become ready while old workers still serve traffic. A fast warm benchmark is insufficient if compiling or loading the required variants prevents timely recovery.</p>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/compile_lifecycle.svg" width="430" height="342" alt="A warm request uses a compatible compiled variant; a miss needs an explicit policy. Prewarming and persistent artifacts reduce repeated work but do not make an unsupported shape legal. The cache key is a compatibility identity, not merely a prompt length." loading="lazy"></div><a class="figure-open" href="assets/compile_lifecycle.svg">Open full diagram ↗</a><figcaption><p>A warm request uses a compatible compiled variant; a miss needs an explicit policy. Prewarming and persistent artifacts reduce repeated work but do not make an unsupported shape legal. The cache key is a compatibility identity, not merely a prompt length.</p></figcaption></figure>
+
+<p>Concrete tensor shapes, dtypes, static configuration, and target/compiler choices can affect specialization. The exact key belongs to the integration. For JAX, <a href="https://docs.jax.dev/en/latest/jit-compilation.html">JIT compilation</a> and the <a href="https://docs.jax.dev/en/latest/persistent_compilation_cache.html">persistent compilation cache</a> explain the distinction. Shape-polymorphic export can reuse tracing/lowering work without promising a single device executable for every concrete shape. For NKI, the SDK's specialization rules similarly distinguish tensor metadata from runtime values. A bounded valid length inside allocated storage is not an unbounded dynamic allocation.</p>
+<p>Use a small cost calculation to decide which variants deserve prewarming. Suppose one variant costs 60 seconds to compile, a baseline call takes 125 milliseconds, and the candidate takes 62.5 milliseconds. At a fixed serial workload, it repays compilation after <code>60 / (0.125 - 0.0625) = 960</code> calls. These deliberately simple numbers are illustrative, not a vendor measurement. A rare shape used twenty times per worker may never repay its own compile cost. Sharing a trusted compatible artifact changes that calculation; so do overlap, throughput-oriented batching, and worker lifetime.</p>
+<p>The CPU helper tests the padding and repayment arithmetic. To plan deployment, also count which configurations need separate artifacts. Assume a hypothetical integration specializes on two storage-length buckets, two dtypes, and two supported static layouts: that creates eight possible combinations. Its runtime valid-length value only changes a mask within the selected storage bucket. The actual integration defines the key; these choices are an example.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Storage length / valid length</th>
+<th>Dtype / static layout</th>
+<th>Artifact decision in this example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>4096 / 2300</td>
+<td>BF16 / layout 1</td>
+<td>Select the matching variant</td>
+</tr>
+<tr>
+<td>B</td>
+<td>4096 / 3000</td>
+<td>BF16 / layout 1</td>
+<td>Reuse A's variant; change the runtime mask</td>
+</tr>
+<tr>
+<td>C</td>
+<td>4096 / 2300</td>
+<td>FP16 / layout 1</td>
+<td>Different dtype variant</td>
+</tr>
+<tr>
+<td>D</td>
+<td>4096 / 2300</td>
+<td>BF16 / layout 2</td>
+<td>Different static-layout variant</td>
+</tr>
+</tbody>
+</table></div>
+<p>Same prompt length therefore need not mean the same executable. A prewarm manifest records the required variants with model revision, target/compiler compatibility, and trusted artifact identity. Economics and readiness can also disagree: a rare required variant may deserve prewarming to meet cold-start SLOs even when that worker never repays its compilation cost through faster calls.</p>
+<p>The serving decision is not “always add more buckets.” Choose a bounded set from the workload, warm the important variants before declaring readiness, and specify the miss policy: queue within a deadline, use a supported fallback, or reject. Do not assume an eager fallback exists on every integration. Count misses and compile time separately from prompt execution. A shared executable cache is also a trust boundary: accept artifacts only from trusted writers, with version/target compatibility and integrity checks.</p>
+<h2 id="specify-the-cache-abi-as-a-tensor-contract">Specify the cache ABI as a tensor contract<a class="headerlink" href="#specify-the-cache-abi-as-a-tensor-contract" title="Permanent link">¶</a></h2>
+<p>Represent a cache allocation by <code>(dtype, shape, byte_strides, alignment, page_table_format, position_convention, quantization_metadata)</code>. Equality of logical shapes is insufficient for sharing it across compiled implementations. A different head grouping or quantization scale axis can produce plausible values at wrong logical positions without causing an out-of-bounds access.</p>
+<p>Construct a diagnostic cache in which every <code>(layer,head,token,channel)</code> has a distinct, exactly representable identifier at the test scale. Verify append, gather, page permutation, and export/import against that identifier map before comparing full-model logits. For a quantized cache, separately check dequantized values and scale ownership; bitwise identity is not an appropriate cross-format requirement.</p>
+<p>A compiled variant key must include every property that specializes the generated address calculation or numerical path. Dynamic sequence length may be an argument, a bounded bucket, or a compilation constant; document which. Reusing an executable compiled for a different stride or head grouping is an ABI violation even when its input allocation is large enough.</p>
+<h2 id="training-prefill-and-decode-need-different-acceptance-evidence">Training, prefill, and decode need different acceptance evidence<a class="headerlink" href="#training-prefill-and-decode-need-different-acceptance-evidence" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What must work</th>
+<th>What to measure on the target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training</td>
+<td>Backward kernels, optimizer state, precision, checkpoint restore</td>
+<td>Time to agreed quality; step tails; communication and recovery</td>
+</tr>
+<tr>
+<td>Prefill</td>
+<td>Prompt masks, ragged lengths, KV writes, chunk scheduling</td>
+<td>TTFT by length; useful tokens/s; padding and compile misses</td>
+</tr>
+<tr>
+<td>Decode</td>
+<td>Paged state, sampling, cancellation, cache reuse</td>
+<td>Token-gap tails; admitted concurrency; KV traffic and collectives</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compare serving candidates on the service's request distribution and p99 targets. Check logits against a trusted reference with justified tolerances, then run task-level quality evaluation. Different reduction orders can change generated tokens without implying a bug; convincing-looking output can also hide one.</p>
+<p>Replay eight active decodes while a long prompt arrives. Does the installed scheduler put prompt chunks and decode work in one batch, or alternate phase-specific batches? Which interval creates the worst visible token gap? The checked <a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/vllm-neuron/docs/guides/features-guide.html#segmented-prefill">vLLM Neuron feature guide</a> describes segmented prefill and continuous batching with separate prefill and decode batches. Separate batches still permit request interleaving; they change how to interpret the trace.</p>
+<p>For that replay, record the prefill and decode rank groups, KV ownership, and reductions, including which collectives cross hosts. Identical payload arithmetic can travel over very different communication paths. Judge the configuration by TTFT and token-gap tails under the existing load and quality gate. Part V's <em>Distributed Inference and Stateful Placement</em>, after its collective foundations, derives those decompositions; here the scheduler trace connects those choices to a user's wait.</p>
+<p>For disaggregated serving, apply the backend, connector, and representation gates above even when both pools use the same vendor. Then budget repacking and transport. A shared checkpoint is a useful starting point, not a shared cache ABI.</p>
+<p>Name the handoff unit before calculating its cost: one request, a microbatch, or a pool migration. The earlier 4 GiB represents the whole batch of eight sequences with 4096 committed tokens each. One 2000-token request instead has 250 MiB of logical KV under the same full-history, uncompressed geometry. Transfer bytes also depend on physical representation and which shards move.</p>
+<p>Suppose that whole-batch 4 GiB handoff uses an illustrative effective link rate of 50 GiB/s. Its payload-only time is 80 milliseconds. If packing and unpacking each take 15 milliseconds and the operations are serialized, the handoff already costs 110 milliseconds before queueing, protocol overhead, and attention work. A separate 100-millisecond transfer budget fails even though the link-only estimate passed. Overlap requires a measured schedule and correct buffer lifetimes. This is planning arithmetic, not measured cross-vendor interoperability; the transfer budget is distinct from the service's visible token-gap SLO.</p>
+<h2 id="decide-with-a-bounded-experiment">Decide with a bounded experiment<a class="headerlink" href="#decide-with-a-bounded-experiment" title="Permanent link">¶</a></h2>
+<p>Begin with one supported model and a replay containing short and long prompts, warm and cold prefixes, cancellation, and overload. Establish correctness, then profile the largest end-to-end gap. Only then decide whether it warrants a custom HIP, Triton, Pallas, or NKI kernel. Keep a known-good backend and versioned artifacts for rollback; do not attempt to recover an in-flight request by copying opaque device memory between ecosystems.</p>
+<p>Compare cost per successful request that meets the SLO, including idle capacity, host resources, networking, compilation, and recovery. Add the engineering cost of maintaining another backend over an explicit planning horizon. For training, use time and cost to an agreed quality threshold, not merely examples per second. These denominators make a capacity-driven or cost-driven choice explainable without claiming that one vendor is universally faster.</p>
+<p>For this workload, retain the existing p99 first-token target of 1.5 seconds and p99 visible token-gap target of 100 milliseconds. Report them by prompt/output-length cohort at the same arrival process, including rejected and failed requests in the accounting. Do not claim a win by quietly admitting less traffic or shortening outputs. Report the final quality gate, sustained offered load, accepted concurrency, cold-worker readiness, peak per-rank memory, and SLO-qualified cost together. The best kernel result is a diagnostic; the deployment result is the decision.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Evidence stage</th>
+<th>Smallest useful artifact</th>
+<th>What it still does not prove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU semantics</td>
+<td>Oracle tests; simulator or interpreter results where available</td>
+<td>Device compilation, hardware numerics, or speed</td>
+</tr>
+<tr>
+<td>Device operator</td>
+<td>Pinned versions, shape/dtype sweep, numerical comparison</td>
+<td>Model integration and request behavior</td>
+</tr>
+<tr>
+<td>Integrated engine</td>
+<td>Same model/features, quality gate, warm replay</td>
+<td>Cold recovery, overload, sustained operating cost</td>
+</tr>
+<tr>
+<td>Deployment trial</td>
+<td>Arrival replay, SLO tails, failure/recovery, total cost</td>
+<td>Universal superiority on other workloads</td>
+</tr>
+</tbody>
+</table></div>
+<p>The repository validates CPU planning and oracle tests. Accelerator listings remain source-only unless explicitly marked device-tested; no accelerator compilation or benchmark is recorded for this chapter. The companion examples carry target-validation checklists, and <code>docs/accelerator-acceptance-template.md</code> supplies a baseline/candidate report with unmeasured fields left explicit.</p>
+<h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
+<ol>
+<li>A custom RMSNorm passes a CPU interpreter or simulator at widths 4096 and 4097. What must happen before reporting a device speedup?</li>
+<li>A TPU or Neuron serving port has fast warm decode but poor TTFT after scaling out. Once warm, a long prompt also interrupts eight active decodes. Which traces separate the two problems?</li>
+<li>Why does the independent TP=4, CP=2 example use eight ranks, while the nested TP=16, DCP=2 example uses sixteen? Could a larger-memory target safely reduce TP?</li>
+<li>A 2000-token request uses this chapter's cache geometry. A proposed cross-vendor handoff has a 25 GiB/s effective link, serialized pack/unpack costs of 2 ms each, and a 15 ms transfer budget. Is that enough evidence to approve it?</li>
+<li>A three-element row uses a four-element Triton tile or a 256-thread HIP block. A developer divides by four in the first kernel and adds <code>if (tid &gt;= n) return;</code> to the second. Diagnose both changes.</li>
+</ol>
+<h2 id="worked-solutions">Worked Solutions<a class="headerlink" href="#worked-solutions" title="Permanent link">¶</a></h2>
+<h3 id="1-a-passing-interpreter-is-the-first-gate">1. A passing interpreter is the first gate<a class="headerlink" href="#1-a-passing-interpreter-is-the-first-gate" title="Permanent link">¶</a></h3>
+<p>Compile for the named device and pinned stack; check supported operations, layouts, and working-memory fit. Compare device outputs across the declared dtypes and boundary shapes, then warm and synchronize the timed region. Separate compilation, copies, dispatch, and kernel work. Finally measure the operator inside the engine under the same workload and quality gate. The CPU result establishes neither device legality nor the speed of an asynchronous device execution.</p>
+<h3 id="2-cold-start-attribution">2. Cold-start attribution<a class="headerlink" href="#2-cold-start-attribution" title="Permanent link">¶</a></h3>
+<p>Trace compilation, artifact loading, allocation, warm-up, queue time, and prefill separately. Replay the same shapes on already-warm workers and count new executable variants. A cold-only regression points toward readiness and artifact distribution. For the warm interruption, inspect padded work and the scheduler's mixed or separate batches; align phase boundaries and collective intervals with visible token gaps. Require both the autoscaling test and the eight-decode replay before attributing the problem to a slow attention kernel.</p>
+<h3 id="3-memory-is-necessary-not-sufficient">3. Memory is necessary, not sufficient<a class="headerlink" href="#3-memory-is-necessary-not-sufficient" title="Permanent link">¶</a></h3>
+<p>Independent CP adds a second rank dimension: <code>4 * 2 = 8</code>. Nested DCP partitions history among the existing sixteen TP ranks, giving 256 MiB/rank for the stated geometry. Passing DCP=2 as the helper's independent CP argument would double-count ranks. To reduce TP on a larger-memory target, recompute weights, KV, workspace, activations, and replication on the constraining rank. Confirm backend support, then compare TTFT, decode tails, and admitted concurrency under the same traffic: fewer ranks can remove collectives while reducing the bandwidth available to a request.</p>
+<h3 id="4-a-small-margin-and-an-unproven-cache-contract">4. A small margin and an unproven cache contract<a class="headerlink" href="#4-a-small-margin-and-an-unproven-cache-contract" title="Permanent link">¶</a></h3>
+<p>The request's logical KV is <code>2000 * 131072 = 262144000</code> bytes, or 250 MiB. Payload transfer takes <code>250 / (25 * 1024)</code> seconds, about 9.766 ms; adding both conversions gives 13.766 ms. Only about 1.234 ms remains for the other transfer-path costs. This clears the illustrative arithmetic, not the deployment gate: establish actual wire bytes, compatible positions/head/dtype/quantization semantics, and latency under concurrent load. Test cancellation, partial transfer, ownership handoff, and failure. If that path is unsupported or misses the budget, keep homogeneous pools or route whole requests to each ecosystem.</p>
+<h3 id="5-a-tile-is-not-the-row-and-inactive-work-still-synchronizes">5. A tile is not the row, and inactive work still synchronizes<a class="headerlink" href="#5-a-tile-is-not-the-row-and-inactive-work-still-synchronizes" title="Permanent link">¶</a></h3>
+<p>The Triton squared sum must be divided by the three actual elements. The zero-filled padding lane adds no squared value and should not change the normalization. In HIP, threads with no input elements still contribute zero and reach every block barrier. Returning them early violates the block-wide synchronization contract; keep them in the reduction or design a different supported collective.</p>
+<p>The port ends with a supported deployment configuration and workload evidence, not a translated source tree. The next part adds peers to the device schedule: which rank owns a tensor, when another rank needs it, and what happens when that rank fails. Those questions survive every accelerator choice.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><small>← Previous</small>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="part-05.html"><small>Next →</small>Part V - Distributed ML Systems</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

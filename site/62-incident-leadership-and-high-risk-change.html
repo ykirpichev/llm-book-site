@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Leadership and High-Risk Change · Engineering Large Language Models</title><meta name="description" content="Incident Leadership and High-Risk Change. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/62-incident-leadership-and-high-risk-change.html">
+<meta property="og:title" content="Incident Leadership and High-Risk Change"><meta property="og:description" content="Incident Leadership and High-Risk Change. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details open><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html" aria-current="page"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part VIII - Engineering Decisions and Operations</div><article><header class="chapter-header"><p class="eyebrow">Chapter 62</p><h1>Incident Leadership and High-Risk Change</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#establish-command-and-information-flow">Establish command and information flow</a></li>
+<li><a href="#reason-under-partial-evidence">Reason under partial evidence</a></li>
+<li><a href="#write-a-useful-incident-review">Write a useful incident review</a></li>
+<li><a href="#lead-migrations-as-products">Lead migrations as products</a></li>
+<li><a href="#incident-timeline-cache-layout-migration">Incident timeline: cache layout migration</a></li>
+<li><a href="#rollback-is-a-state-transition">Rollback is a state transition</a></li>
+<li><a href="#incident-review">Incident review</a></li>
+<li><a href="#design-exercises">Design Exercises</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>During an incident, leadership creates a stable decision process under incomplete information. Afterward, it converts the failure into better system structure rather than a longer list of warnings.</p></div>
+
+<h2 id="establish-command-and-information-flow">Establish command and information flow<a class="headerlink" href="#establish-command-and-information-flow" title="Permanent link">¶</a></h2>
+<p>Separate incident command, technical investigation, operations, and communication when scale permits. The incident commander maintains priorities and the decision log; technical leads form and test hypotheses; operations executes mitigations with verification; communication gives affected users and leaders a consistent view.</p>
+<p>Start with user impact, scope, and trajectory. Freeze unrelated changes. Name the current mitigation, its owner, expected observation, and rollback condition. Time-box hypotheses. A busy channel with many unowned suggestions is not parallel investigation.</p>
+<p>Maintain two clocks:</p>
+<ul>
+<li>the <strong>mitigation clock</strong> asks how to reduce current harm safely;</li>
+<li>the <strong>diagnosis clock</strong> asks what mechanism created the failure.</li>
+</ul>
+<p>Do not block a safe rollback while seeking explanatory completeness. Conversely, do not declare the incident understood merely because traffic recovered. Preserve logs, traces, configurations, model and data versions, scheduler state, and the exact timeline before ephemeral evidence disappears.</p>
+<h2 id="reason-under-partial-evidence">Reason under partial evidence<a class="headerlink" href="#reason-under-partial-evidence" title="Permanent link">¶</a></h2>
+<p>Use an explicit hypothesis table:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Hypothesis</th>
+<th>Supporting evidence</th>
+<th>Contradicting evidence</th>
+<th>Next discriminating check</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KV exhaustion</td>
+<td>Allocation failures rise with context</td>
+<td>Some short requests also fail</td>
+<td>Replay by context bucket</td>
+<td>Serving lead</td>
+</tr>
+<tr>
+<td>Bad model release</td>
+<td>Errors begin after canary expansion</td>
+<td>Old replicas show smaller spike</td>
+<td>Route matched traffic to old version</td>
+<td>Release lead</td>
+</tr>
+<tr>
+<td>Network partition</td>
+<td>Collective timeouts cluster by rack</td>
+<td>Health probes remain green</td>
+<td>Inspect fabric counters and topology</td>
+<td>Infrastructure lead</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prefer checks that separate hypotheses over checks that merely gather more telemetry. State confidence and update it. If a mitigation increases irreversible risk—such as accepting corrupted checkpoints to restore capacity—require an explicit decision owner and containment plan.</p>
+<h2 id="write-a-useful-incident-review">Write a useful incident review<a class="headerlink" href="#write-a-useful-incident-review" title="Permanent link">¶</a></h2>
+<p>The review should explain the causal chain across technical and organizational layers. “Human error” is a stopping point, not a cause. Ask why the action was easy to take, hard to detect, or difficult to reverse.</p>
+<p>Good corrective actions change one of five surfaces: prevention, detection, containment, recovery, or organizational learning. Every action needs an owner, priority, completion test, and link to the risk it reduces. Prefer a few high-leverage changes over dozens of low-confidence tasks.</p>
+<p>Verify closure. A runbook is not complete until someone unfamiliar with the incident can execute it. An alert is not complete until replay proves it fires with useful context. A rollback is not complete until its time and state-loss behavior are measured.</p>
+<h2 id="lead-migrations-as-products">Lead migrations as products<a class="headerlink" href="#lead-migrations-as-products" title="Permanent link">¶</a></h2>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/migration_gates.svg" width="430" height="266" alt="Each stage increases commitment and needs evidence from the affected workloads. The old path is retired only after exit criteria are met; rollback must account for the state already changed during adoption." loading="lazy"></div><a class="figure-open" href="assets/migration_gates.svg">Open full diagram ↗</a><figcaption><p>Each stage increases commitment and needs evidence from the affected workloads. The old path is retired only after exit criteria are met; rollback must account for the state already changed during adoption.</p></figcaption></figure>
+
+<p>A migration can be implemented correctly and still fail at adoption. Treat it as a product with users, economics, compatibility, support, and an end state.</p>
+<p>Segment adopters by complexity and value. Start with workloads that exercise the important path without requiring every exception. Provide an automated inventory, compatibility test, cost comparison, migration tooling, and staffed escalation path. Publish known gaps rather than allowing each team to rediscover them.</p>
+<p>Track realized adoption, not announcements: eligible traffic moved, legacy capacity retired, defects by cohort, support cost, and user outcomes. Define the deprecation authority and exception process early. An indefinite dual stack doubles operational surface and drains investment from the destination.</p>
+<p>Use progressive commitments:</p>
+<ol>
+<li><strong>shadow:</strong> observe compatibility without serving results;</li>
+<li><strong>opt-in canary:</strong> prove the path with motivated users;</li>
+<li><strong>default for new workloads:</strong> stop creating more legacy debt;</li>
+<li><strong>cohort migration:</strong> move bounded groups with rollback;</li>
+<li><strong>deprecation:</strong> remove the old path after verified exit criteria.</li>
+</ol>
+<aside class="callout decision"><p class="callout-title">Rollback is a designed capability</p><p>A rollback claim must identify which state moves backward, which data remains forward-only, how compatibility is preserved, how long reversal takes, and who may initiate it. “We can redeploy the old version” answers only one of those questions.</p></aside>
+
+<h2 id="incident-timeline-cache-layout-migration">Incident timeline: cache layout migration<a class="headerlink" href="#incident-timeline-cache-layout-migration" title="Permanent link">¶</a></h2>
+<p>A hypothetical serving release changes KV page layout while leaving the compatibility identifier unchanged.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Observation</th>
+<th>Interpretation/action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10:00</td>
+<td>Candidate accepts reused prefixes from the old pool</td>
+<td>Deployment has crossed a state-format boundary</td>
+</tr>
+<tr>
+<td>10:02</td>
+<td>Long-context answers fail verification; short uncached requests pass</td>
+<td>Failure is correlated with reused state, not all generation</td>
+</tr>
+<tr>
+<td>10:04</td>
+<td>Restarting one replica temporarily removes failures</td>
+<td>Emptying the cache suppresses the trigger; it is not a root-cause fix</td>
+</tr>
+<tr>
+<td>10:06</td>
+<td>Candidate routing is disabled; old compatible replicas continue</td>
+<td>Contain exposure while preserving a failing trace</td>
+</tr>
+<tr>
+<td>10:12</td>
+<td>Old pages are decoded with new stride assumptions</td>
+<td>Earliest semantic divergence identified</td>
+</tr>
+<tr>
+<td>10:20</td>
+<td>New cache-format identity and incompatible-entry rejection pass replay</td>
+<td>Fix targets the boundary rather than answer symptoms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do not announce recovery solely from the temporary post-restart improvement. Recreate cache reuse, long contexts, prefix divergence, and cancellation under the candidate. Retain the failing artifact where access policy allows; otherwise preserve redacted shape/layout metadata and a synthetic reproducer.</p>
+<h2 id="rollback-is-a-state-transition">Rollback is a state transition<a class="headerlink" href="#rollback-is-a-state-transition" title="Permanent link">¶</a></h2>
+<p>A binary rollback cannot necessarily read state written by the newer binary. The migration plan must declare whether old/new formats coexist, whether a reader can reject incompatible state, and whether invalidation or conversion is required. Keep enough old capacity to absorb the cold-cache load when rollback discards reuse.</p>
+<p>Suppose normal traffic is 60 requests/s and warm capacity is 80/s, but cold capacity is 45/s for two minutes. A rollback without admission control accumulates roughly <code>(60-45)*120 = 1,800</code> requests during that interval. The calculation assumes constant rates and no deadline abandonment; real service limits should reject or reroute work before that backlog forms.</p>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/rollback_backlog.svg" width="430" height="298" alt="Under the stated constant rates and no abandonment, cold capacity of 45 requests/s against 60 arrivals/s accumulates 1,800 queued requests in two minutes. Once warm capacity returns to 80/s, the 20/s surplus drains that backlog in another 90 seconds. Admission limits can prevent the buildup." loading="lazy"></div><a class="figure-open" href="assets/rollback_backlog.svg">Open full diagram ↗</a><figcaption><p>Under the stated constant rates and no abandonment, cold capacity of 45 requests/s against 60 arrivals/s accumulates 1,800 queued requests in two minutes. Once warm capacity returns to 80/s, the 20/s surplus drains that backlog in another 90 seconds. Admission limits can prevent the buildup.</p></figcaption></figure>
+
+<h2 id="incident-review">Incident review<a class="headerlink" href="#incident-review" title="Permanent link">¶</a></h2>
+<p>The corrective action is versioned cache identity plus rejection tests, not “be more careful with deployments.” The contributing process defect is that the release suite exercised new allocations but never consumed old cached pages. Add the cross-version test and assign it to the component that owns the format. Separate the causal fix from mitigations such as additional reserve capacity.</p>
+<h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
+<ol>
+<li>What roles and information flows would you establish during a fleet-wide inference failure?</li>
+<li>How do mitigation and diagnosis proceed without blocking each other?</li>
+<li>Turn “operator error” into a causal investigation.</li>
+<li>Design completion tests for three incident actions.</li>
+<li>What metrics show that a platform migration has produced realized leverage?</li>
+</ol></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="61-operating-mechanisms-for-ml-systems.html"><small>← Previous</small>Operating Mechanisms for ML Systems</a><a href="63-capacity-strategy-and-migration-economics.html"><small>Next →</small>Capacity Strategy and Migration Economics</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

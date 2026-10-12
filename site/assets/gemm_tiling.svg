@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="279" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 279" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="279"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-279)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="279" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="228" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="266" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,532) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="247" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,494) scale(1,-1)">GEMM tiles meet on their shared K interval</text>
+			<rect x="18" y="235" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="213" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,426) scale(1,-1)">A [M,K]</text>
+			<text x="161" y="213" style="font-family: Arial; font-size: 8px;fill: rgb(65%,41%,6%); stroke:none;" transform="translate(0,426) scale(1,-1)">B [K,N]</text>
+			<text x="306" y="213" style="font-family: Arial; font-size: 8px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,426) scale(1,-1)">C [M,N]</text>
+			<rect x="18" y="179" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="35" y="179" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="52" y="179" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="69" y="179" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="86" y="179" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="103" y="179" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="18" y="162" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="35" y="162" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="52" y="162" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="69" y="162" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="86" y="162" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="103" y="162" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="18" y="145" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="35" y="145" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="52" y="145" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="69" y="145" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="86" y="145" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="103" y="145" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="18" y="128" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="35" y="128" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="52" y="128" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="69" y="128" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="86" y="128" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="103" y="128" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="18" y="111" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="35" y="111" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="52" y="111" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="69" y="111" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="86" y="111" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="103" y="111" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="18" y="94" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="35" y="94" width="15.600000000000001" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="52" y="94" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="69" y="94" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="86" y="94" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="103" y="94" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="161" y="179" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="178" y="179" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="195" y="179" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="212" y="179" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="229" y="179" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="246" y="179" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="161" y="162" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="178" y="162" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="195" y="162" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="212" y="162" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<rect x="229" y="162" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<rect x="246" y="162" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="161" y="145" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="178" y="145" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="195" y="145" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="212" y="145" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<rect x="229" y="145" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<rect x="246" y="145" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="161" y="128" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="178" y="128" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="195" y="128" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="212" y="128" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="229" y="128" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="246" y="128" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="161" y="111" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="178" y="111" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="195" y="111" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="212" y="111" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="229" y="111" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="246" y="111" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="161" y="94" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="178" y="94" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="195" y="94" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="212" y="94" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="229" y="94" width="15.599999999999994" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="246" y="94" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="306" y="179" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="323" y="179" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="340" y="179" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="357" y="179" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="374" y="179" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="391" y="179" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="306" y="162" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="323" y="162" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="340" y="162" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="357" y="162" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="374" y="162" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="391" y="162" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="306" y="145" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="323" y="145" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="340" y="145" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="357" y="145" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<rect x="374" y="145" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<rect x="391" y="145" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="306" y="128" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="323" y="128" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="340" y="128" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="357" y="128" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<rect x="374" y="128" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<rect x="391" y="128" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="306" y="111" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="323" y="111" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="340" y="111" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="357" y="111" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="374" y="111" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="391" y="111" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="306" y="94" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="323" y="94" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="340" y="94" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="357" y="94" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="374" y="94" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="391" y="94" width="15.600000000000023" height="15.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="135.10693359375" y="143" style="font-family: Arial; font-size: 14px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,286) scale(1,-1)">x</text>
+			<text x="280.912109375" y="143" style="font-family: Arial; font-size: 14px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,286) scale(1,-1)">=</text>
+			<text x="18" y="76" style="font-family: Arial; font-size: 7.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,152) scale(1,-1)">Reuse over output columns</text>
+			<text x="161" y="61" style="font-family: Arial; font-size: 7.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,122) scale(1,-1)">Reuse over output rows</text>
+			<text x="306" y="76" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,152) scale(1,-1)">Accumulate in registers</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">Highlighted blocks share one K interval; sum contributions over all K tiles.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Load A/B once per tile, synchronize, consume, then reuse shared storage.</text>
+		</g>
+	</g>
+</svg>

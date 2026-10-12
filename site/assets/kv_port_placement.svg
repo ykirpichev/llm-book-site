@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="314" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 314" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="314"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-314)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="314" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="263" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="301" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,602) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="282" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,564) scale(1,-1)">PER-RANK CAPACITY AND TOTAL MEMORY CAN DIVERGE</text>
+			<rect x="18" y="270" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="212" width="394" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="178.5029052734375" y="236.5" style="font-family: Arial; font-size: 8.7px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,473) scale(1,-1)">Logical KV: 4 GiB</text>
+			<text x="125.0497314453125" y="224.5" style="font-family: Arial; font-size: 8.7px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,449) scale(1,-1)">8 heads; same batch, history, layers and dtype</text>
+			<rect x="18" y="157" width="112" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="52.9703125" y="175.5" style="font-family: Arial; font-size: 8.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,351) scale(1,-1)">TP 4, CP 1</text>
+			<rect x="158" y="157" width="254" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="254.65048828125" y="181.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,363) scale(1,-1)">4 ranks x 1 GiB</text>
+			<text x="254.41259765625" y="169.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,339) scale(1,-1)">4 GiB aggregate</text>
+			<path d="M 130,178.5 L 158,178.5 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="158 178.5, 153.6121 180.8971, 153.6121 176.1029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="102" width="112" height="43" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="50.578857421875" y="120.5" style="font-family: Arial; font-size: 8.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,241) scale(1,-1)">TP 16, CP 1</text>
+			<rect x="158" y="102" width="254" height="43" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="247.41123046874998" y="126.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,253) scale(1,-1)">16 ranks x 512 MiB</text>
+			<text x="222.4306640625" y="114.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,229) scale(1,-1)">8 GiB: each head replicated twice</text>
+			<path d="M 130,123.5 L 158,123.5 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="158 123.5, 153.6121 125.8971, 153.6121 121.1029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<rect x="18" y="46" width="112" height="43" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="52.9703125" y="64.5" style="font-family: Arial; font-size: 8.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,129) scale(1,-1)">TP 4, CP 2</text>
+			<rect x="158" y="46" width="254" height="43" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="249.7470703125" y="70.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,141) scale(1,-1)">8 ranks x 512 MiB</text>
+			<text x="218.2265625" y="58.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,117) scale(1,-1)">4 GiB: heads and history partitioned</text>
+			<path d="M 130,67.5 L 158,67.5 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="158 67.5, 153.6121 69.89713, 153.6121 65.10287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">KV only; assumes the engine supports these independent TP/CP groups.</text>
+		</g>
+	</g>
+</svg>

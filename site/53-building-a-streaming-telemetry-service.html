@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a Streaming Telemetry Service · Engineering Large Language Models</title><meta name="description" content="Building a Streaming Telemetry Service. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/53-building-a-streaming-telemetry-service.html">
+<meta property="og:title" content="Building a Streaming Telemetry Service"><meta property="og:description" content="Building a Streaming Telemetry Service. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details open><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html" aria-current="page"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part VI - Application Architecture and Verification</div><article><header class="chapter-header"><p class="eyebrow">Chapter 53</p><h1>Building a Streaming Telemetry Service</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#choosing-the-correct-summary">Choosing the correct summary</a></li>
+<li><a href="#a-complete-event-time-heavy-hitter-design">A complete event-time heavy-hitter design</a><ul>
+<li><a href="#1-identity-and-ingestion">1. Identity and ingestion</a></li>
+<li><a href="#2-window-state">2. Window state</a></li>
+<li><a href="#3-watermark-and-triggers">3. Watermark and triggers</a></li>
+<li><a href="#4-merge-and-ranking">4. Merge and ranking</a></li>
+<li><a href="#5-sink-and-correction-semantics">5. Sink and correction semantics</a></li>
+<li><a href="#6-capacity-and-failure-policy">6. Capacity and failure policy</a></li>
+</ul>
+</li>
+<li><a href="#trace-contracts-for-a-generative-service">Trace contracts for a generative service</a></li>
+<li><a href="#production-readiness-checklist">Production readiness checklist</a></li>
+<li><a href="#design-exercises">Design Exercises</a></li>
+<li><a href="#worked-solutions">Worked Solutions</a><ul>
+<li><a href="#1-exact-record-top-k">1. Exact record top-k</a></li>
+<li><a href="#2-exact-and-approximate-sliding-windows">2. Exact and approximate sliding windows</a></li>
+<li><a href="#3-online-weighted-removable-and-parallel-variance">3. Online, weighted, removable, and parallel variance</a></li>
+<li><a href="#4-uniform-distributed-and-weighted-sampling">4. Uniform, distributed, and weighted sampling</a></li>
+<li><a href="#5-misra-gries-and-space-saving">5. Misra-Gries and Space-Saving</a></li>
+<li><a href="#6-count-min-sketch-and-heavy-hitters">6. Count-Min Sketch and heavy hitters</a></li>
+<li><a href="#7-hyperloglog">7. HyperLogLog</a></li>
+<li><a href="#8-bloom-filter-sizing-and-validity">8. Bloom-filter sizing and validity</a></li>
+<li><a href="#9-kll-quantiles">9. KLL quantiles</a></li>
+<li><a href="#10-a-retention-cap-cannot-advance-a-watermark">10. A retention cap cannot advance a watermark</a></li>
+</ul>
+</li>
+<li><a href="#further-study-and-primary-references">Further Study and Primary References</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>This chapter assembles the preceding summaries into a telemetry service, adding event identity, expiration, partitioning, recovery, and versioned output.</p></div>
+
+<h2 id="choosing-the-correct-summary">Choosing the correct summary<a class="headerlink" href="#choosing-the-correct-summary" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Representative state</th>
+<th>Error contract</th>
+<th>Merge operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immutable record top-k</td>
+<td>Size-<code>k</code> min-heap</td>
+<td>Exact with total order</td>
+<td>Top-k of local candidates</td>
+</tr>
+<tr>
+<td>Insertion-only heavy hitters</td>
+<td>Misra-Gries</td>
+<td>Deterministic additive count bound</td>
+<td>Merge and reduce counters carefully</td>
+</tr>
+<tr>
+<td>Point frequency</td>
+<td>Count-Min Sketch</td>
+<td>One-sided additive, probabilistic</td>
+<td>Elementwise counter addition</td>
+</tr>
+<tr>
+<td>Distinct count</td>
+<td>HyperLogLog</td>
+<td>Approximate relative error</td>
+<td>Registerwise maximum</td>
+</tr>
+<tr>
+<td>Membership</td>
+<td>Bloom filter</td>
+<td>False positives, no false negatives under valid use</td>
+<td>Bitwise OR</td>
+</tr>
+<tr>
+<td>Quantile</td>
+<td>GK, KLL, or other quantile summary</td>
+<td>Rank error</td>
+<td>Algorithm-specific merge</td>
+</tr>
+<tr>
+<td>Mean and variance</td>
+<td><code>(n, mean, M2)</code></td>
+<td>Floating-point numerical error</td>
+<td>Parallel variance formula</td>
+</tr>
+<tr>
+<td>Uniform sample</td>
+<td>Random priorities or reservoir</td>
+<td>Exact inclusion probability under model</td>
+<td>Global priority top-k</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout insight"><p class="callout-title">State the approximation contract</p><p>For every summary, say what is approximated, the unit of error, whether the error is one-sided, the probability and scope of failure, the supported update model, and the exact compatibility conditions for merging. A data-structure name is not a correctness contract.</p></aside>
+
+<h2 id="a-complete-event-time-heavy-hitter-design">A complete event-time heavy-hitter design<a class="headerlink" href="#a-complete-event-time-heavy-hitter-design" title="Permanent link">¶</a></h2>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/telemetry_pipeline.svg" width="430" height="306" alt="A streaming service carries event identity, key ownership, window state, and output versions across distinct boundaries. Split-key counts must be merged before ranking. Recovery binds the summary state to consumed offsets; late data follows a declared correction policy." loading="lazy"></div><a class="figure-open" href="assets/telemetry_pipeline.svg">Open full diagram ↗</a><figcaption><p>A streaming service carries event identity, key ownership, window state, and output versions across distinct boundaries. Split-key counts must be merged before ranking. Recovery binds the summary state to consumed offsets; late data follows a declared correction policy.</p></figcaption></figure>
+
+<p>Consider a service that reports the top <code>k</code> error signatures per tenant for each five-minute event-time window. Traffic peaks at millions of events per second, events can arrive 20 minutes late, and results should update quickly.</p>
+<p>This is a hypothetical workload for design, not a measured deployment. The cumulative exercises at the end of this chapter review all four streaming chapters.</p>
+<h3 id="1-identity-and-ingestion">1. Identity and ingestion<a class="headerlink" href="#1-identity-and-ingestion" title="Permanent link">¶</a></h3>
+<p>Each event carries <code>event_id</code>, tenant, event timestamp, signature, source partition, and source offset. Canonicalize the signature before partitioning. Deduplicate by stable <code>event_id</code> within the required replay horizon, or make the source and sink exactly-once enough that duplicate effects are bounded and documented.</p>
+<p>Partition first by tenant and then by a stable subshard to distribute hot tenants. A signature must map deterministically so its partial count can be merged. If salting splits one signature across workers, the second stage must sum its partials before final ranking.</p>
+<p>Partitioning by signature avoids split counts but sends an extremely hot signature to one worker. Salting by <code>(signature, event_id)</code> distributes its updates, at the cost of a second keyed aggregation that recombines all salts for that signature. Use measured skew to enable salting only for hot keys; salting every key multiplies shuffle and intermediate state.</p>
+<h3 id="2-window-state">2. Window state<a class="headerlink" href="#2-window-state" title="Permanent link">¶</a></h3>
+<p>Assign each event to a half-open interval <code>[start, start + 5 minutes)</code>. On every worker and window, maintain:</p>
+<ul>
+<li>a Count-Min Sketch for approximate frequency queries;</li>
+<li>a Misra-Gries table with capacity <code>r</code> for deterministic candidate recall;</li>
+<li>total accepted mass <code>F_1</code>;</li>
+<li>estimator parameters and hash seed;</li>
+<li>revision and source progress metadata.</li>
+</ul>
+<p>If the distinct-key count is affordable, exact keyed counts are simpler and may be the right answer. Approximation is justified only by a quantified state or throughput constraint.</p>
+<p>The candidate contract is explicit: every signature with frequency greater than <code>F_1/(r+1)</code> is present. To guarantee recall of all true top-k keys, the design must establish that the kth frequency exceeds this threshold, increase <code>r</code>, or use an exact fallback. Count-Min accuracy cannot repair a key that the candidate stage omitted.</p>
+<h3 id="3-watermark-and-triggers">3. Watermark and triggers<a class="headerlink" href="#3-watermark-and-triggers" title="Permanent link">¶</a></h3>
+<p>Derive per-source watermarks from source progress and observed delay, then take the minimum across non-idle inputs. Emit:</p>
+<ul>
+<li>early speculative panes every 30 seconds of processing time;</li>
+<li>an on-time pane when the watermark passes the window end;</li>
+<li>late correction panes after accepted late arrivals;</li>
+<li>a final pane when the watermark passes <code>window_end + 20 minutes</code>.</li>
+</ul>
+<p>Do not describe the on-time pane as complete. It is complete only relative to the watermark model. Records after allowed lateness go to a durable late-data stream with counts and alerts, not silent deletion.</p>
+<p>For example, suppose the on-time result is <code>A:100, B:90</code>. A late batch contributes 20 occurrences of <code>B</code>, so revision two must atomically replace the order with <code>B:110, A:100</code>. Appending a second unversioned list would leave consumers unable to determine which result is current.</p>
+<h3 id="4-merge-and-ranking">4. Merge and ranking<a class="headerlink" href="#4-merge-and-ranking" title="Permanent link">¶</a></h3>
+<p>Workers emit compatible sketch state plus candidates. The reducer adds Count-Min counters, merges Misra-Gries maps with the reduce-and-prune rule, queries merged frequency estimates, and emits the best <code>k</code> with:</p>
+<ul>
+<li>estimated count;</li>
+<li>interval <code>[max(0, f_hat - epsilon F_1), f_hat]</code> and failure parameter <code>delta</code>;</li>
+<li>window and revision;</li>
+<li>pane timing class: early, on-time, late, or final;</li>
+<li>completeness and dropped-event metrics.</li>
+</ul>
+<p>Allocate the failure budget over the complete candidate set before sorting by Count-Min estimates. Misra-Gries candidates are selected independently of Count-Min's hashes, so an upper bound of <code>Q</code> queried candidates permits <code>delta = eta/Q</code>. Allocating only across the displayed winners would ignore their selection by noisy estimates. If ranking intervals overlap, emit "order uncertain" or verify exact counts from retained/durable data. A numerical sort of estimates is not a proof of exact order.</p>
+<h3 id="5-sink-and-correction-semantics">5. Sink and correction semantics<a class="headerlink" href="#5-sink-and-correction-semantics" title="Permanent link">¶</a></h3>
+<p>Upsert the complete ranked list by <code>(tenant, window_start)</code>. Downstream consumers must not merge lists from different revisions. Include estimator schema, source frontier and completeness in the output identity: identical revision numbers cannot make different payloads equivalent.</p>
+<p>Checkpoint operator state together with source offsets or use a framework snapshot that provides the equivalent barrier. At a checkpoint barrier, each operator snapshot must represent exactly the input prefix named by the saved offsets; in-flight records belong either to the snapshot/channel state or to the replay suffix, not neither and not both. When supported, commit sink writes transactionally with that checkpoint.</p>
+<p>For a nontransactional sink, persist a monotonically increasing writer epoch separately from the worker checkpoint. Recovery acquires a new epoch and fences the old writer at the sink. The sink retains its last published result and source frontier while the replacement replays. A new epoch alone must not let a partially reconstructed pane overwrite that result: publish only after reaching the durable frontier, and preserve its completeness. With multiple source partitions, the frontier is a vector of offsets and replay must reconstruct through every required component; a maximum scalar offset cannot represent that state.</p>
+<p>Within an epoch, use increasing revisions. Bind <code>(tenant, window, epoch, revision)</code> to the exact payload, source frontier and completeness; replay returns the original receipt, while equal identity with different content is a conflict. Compare <code>(epoch, revision)</code> only after checking the active writer and catch-up condition. Reject earlier epochs even if their local revision is larger. A final pane cannot be downgraded to early by recovery. Event-ID deduplication is still needed if upstream redelivery crosses the source consistency boundary.</p>
+<p>Consider a sink holding early revision 3 at source offset 3, while the checkpoint contains revision 1 at offset 1. Replay may run faster and emit only final revision 2, because processing-time early triggers do not repeat at the same source positions. A revision-only sink rejects that final pane forever. In the repaired protocol, the new epoch first catches up through offset 3, then publishes final revision 2 under its new identity. The previous result remains visible during catch-up; a late old writer is fenced.</p>
+<p><code>examples/telemetry_sink.py</code> executes this boundary with SQLite transactions, persistent epochs and receipts, and a single-source insertion-only count. Tests reopen the sink, reject a catch-up pane behind its durable frontier, publish the reconstructed final pane, reject equal-key/different-payload replay and divergent counts at an equal frontier, fence a second connection's old writer, and reject an insertion-only count decrease. Offsets, counts and finality still come from a trusted worker: the sink cannot prove correct source replay or a valid watermark from those fields alone. This is a sink protocol reference, not a full streaming engine, authenticated lease service or power-loss experiment. Multiple sources, estimator migration and event-time reconstruction require their corresponding state and acceptance tests.</p>
+<h3 id="6-capacity-and-failure-policy">6. Capacity and failure policy<a class="headerlink" href="#6-capacity-and-failure-policy" title="Permanent link">¶</a></h3>
+<p>Estimate active windows as approximately:</p>
+<p><code>active_windows ~= ceil((window_width + allowed_lateness + watermark_lag) / window_slide)</code>,</p>
+<p>allowing another boundary window depending on trigger timing. Here watermark lag is the nonnegative gap between the newest accepted event time and the watermark; allowed lateness is the separate retention period after the watermark passes a window's end. Multiply by tenants, subshards, sketch bytes, candidate bytes, deduplication state, and checkpoint copies. A stalled watermark can increase retained windows beyond the nominal estimate, so alert on oldest open window and state bytes.</p>
+<p>The arithmetic can reject a design before implementation. Five-minute tumbling windows with 20 minutes of allowed lateness retain about five windows in steady state. If there are 50,000 active tenant-subshard pairs and each window uses the earlier <code>297.4 KiB</code> Count-Min configuration, dense sketch tables alone require:</p>
+<p><code>50,000 * 5 * 304,528 bytes ~= 70.9 GiB</code>.</p>
+<p>Candidates, hash metadata, deduplication, object overhead, snapshots, and watermark stalls add more. That budget suggests tiering: use exact sparse maps for low-volume tenants, allocate dense sketches only after a threshold, reduce unnecessary subshards, choose <code>epsilon</code> from a business-relevant count gap, and evict finalized state. Parameters belong in the capacity model, not only in a correctness proof.</p>
+<p>Under backpressure, silently dropping events biases frequency and can change ranking. Prefer source throttling and durable buffering. If controlled sampling is allowed, attach inclusion probabilities and use an estimator designed for weighted observations; do not feed sampled counts into an ordinary sketch and report them as exact.</p>
+<p>Define a hard failure policy for a watermark that never advances. Options include marking a demonstrably idle source, quarantining a damaged partition, or capping retention and marking affected windows incomplete. Any cap changes the completeness contract and must surface in output metadata and alerts.</p>
+<h2 id="trace-contracts-for-a-generative-service">Trace contracts for a generative service<a class="headerlink" href="#trace-contracts-for-a-generative-service" title="Permanent link">¶</a></h2>
+<p>Instrument the request, retrieval, generation, tool attempts, and outcome verification as related operations. Preserve a logical task ID across retries while giving each attempt its own identity. A retry should increase attempt cost without inventing another user request. For asynchronous work, retain causal links when a single parent-child span tree no longer describes execution.</p>
+<p>This schema needs versioning. <a href="https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.42.0">OpenTelemetry semantic conventions v1.42.0</a> moved GenAI conventions to a <a href="https://github.com/open-telemetry/semantic-conventions-genai">dedicated repository</a>; the old repository's GenAI definitions were deprecated. As checked September 24, 2026, integrations should pin the applicable conventions and schema URL, not assume that an old attribute spelling remains the current contract.</p>
+<p>Record model and application versions, operation type, outcome, token-accounting semantics, cache use, and phase durations. Distinguish time to first response chunk from time to first useful text token: a protocol event or reasoning-only chunk may arrive first. Likewise, do not add reasoning tokens to output totals when the provider already includes them. Missing usage is unknown, not zero. Keep task IDs and document IDs in traces with suitable access controls, not unbounded metric labels. Raw prompts and tool outputs require a separate retention and disclosure policy.</p>
+<p>The <a href="https://docs.confluent.io/platform/current/streams/concepts.html">Kafka Streams processing contract</a> can couple consumed offsets, state changes, and output records within its transaction boundary. An HTTP notification or remote model call is outside that boundary. For such effects, write an outbox intent with the committed state, dispatch using a stable operation key, and reconcile the receiver's receipt. Delivery may repeat; the externally visible effect must tolerate that repetition.</p>
+<p><strong>Worked check:</strong> a tool times out, then returns its existing receipt on retry. Count one logical effect and two attempts, and include both attempts in latency and cost. A dashboard that counts only successful spans hides the recovery overhead.</p>
+<h2 id="production-readiness-checklist">Production readiness checklist<a class="headerlink" href="#production-readiness-checklist" title="Permanent link">¶</a></h2>
+<p>Before shipping a streaming summary, verify:</p>
+<ul>
+<li><strong>semantics:</strong> query, window, update model, ordering, ties, and finalization;</li>
+<li><strong>accuracy:</strong> bound, probability, target population, and adversarial assumptions;</li>
+<li><strong>numerics:</strong> counter overflow, accumulator dtype, <code>NaN</code>, infinity, and hash width;</li>
+<li><strong>distribution:</strong> partition rule, merge compatibility, duplicate handling, and skew;</li>
+<li><strong>state:</strong> bytes per key/window, expiration, compaction, and schema version;</li>
+<li><strong>recovery:</strong> snapshot-to-offset consistency, replay determinism, and idempotent sink;</li>
+<li><strong>operations:</strong> watermark lag, state growth, false-positive or error calibration, and hot keys;</li>
+<li><strong>degradation:</strong> backpressure behavior, sampling policy, and visible completeness metadata.</li>
+</ul>
+<h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
+<ol>
+<li>Implement exact top-k for immutable records, prove the heap invariant, and prove the exact distributed merge. Give a counterexample for merging local frequency top-k.</li>
+<li>Derive both exact sliding maximum with a monotonic deque and approximate sliding one-counts with an exponential histogram. State their ordering assumptions and complexity.</li>
+<li>Derive Welford's online variance update, weighted update, removal formula, and parallel merge. Then merge <code>[4,7]</code> with <code>[13,16]</code>, accidentally deliver the first partition twice, and quantify the resulting count and mean. Which identity check prevents that error?</li>
+<li>Prove Algorithm R reservoir sampling is uniform. Then derive exact distributed uniform and weighted-without-replacement samples.</li>
+<li>Derive Misra-Gries candidate and error guarantees, show how two states merge, and contrast its bounds with Space-Saving.</li>
+<li>Derive the Count-Min Sketch point-frequency bound, then resize the chapter's width-2,719 sketch for 200 independently selected candidate queries with total failure budget <code>10^-6</code>. Calculate the changed bytes per window and explain why sizing for only ten displayed winners is insufficient.</li>
+<li>Derive the HyperLogLog update, estimator intuition, error-versus-memory tradeoff, union merge, and limitations for deletion and intersection.</li>
+<li>Derive Bloom-filter false-positive probability, optimal hash count, and memory formula. Then construct a counting-filter false negative caused by deleting a key that was never inserted. Why does a positive membership answer not authorize deletion?</li>
+<li>Explain KLL compaction from first principles, including its rank-error mechanism, query, merge, and the difference between rank and value error.</li>
+<li>Keep the service's five-minute windows, 20-minute allowed lateness, 50,000 tenant-subshard pairs, and 304,528-byte sketches. Watermark lag grows to eight minutes, but retention is capped at six windows. Using the chapter's nominal window-count model, calculate the state requirement and explain the capacity, completeness, and recovery decision.</li>
+</ol>
+<h2 id="worked-solutions">Worked Solutions<a class="headerlink" href="#worked-solutions" title="Permanent link">¶</a></h2>
+<h3 id="1-exact-record-top-k">1. Exact record top-k<a class="headerlink" href="#1-exact-record-top-k" title="Permanent link">¶</a></h3>
+<p>Maintain a min-heap ordered by <code>(score, stable_id)</code> with at most <code>k</code> records. The invariant after a prefix of length <code>i</code> is that the heap contains the best <code>min(i, k)</code> prefix records and its root is the worst retained record. If the heap is not full, insert. If it is full, a new record no better than the root has at least <code>k</code> records ahead of it and cannot qualify; a better record replaces exactly the old boundary item. That proves the update by induction.</p>
+<p>The implementation is:</p>
+<p>Example status: Illustrative Python excerpt; not standalone.</p>
+<pre><code class="language-python">from heapq import heappush, heapreplace
+
+def top_k(records, k):
+    if k &lt; 0:
+        raise ValueError(&quot;k must be nonnegative&quot;)
+    if k == 0:
+        return []
+    heap = []
+    for record in records:
+        entry = (record.score, record.stable_id, record)
+        if len(heap) &lt; k:
+            heappush(heap, entry)
+        elif entry &gt; heap[0]:
+            heapreplace(heap, entry)
+    return [x[2] for x in sorted(heap, reverse=True)]
+</code></pre>
+<p>This excerpt assumes finite scores and unique, comparable stable IDs. Reject or canonicalize non-finite scores before calling it. The worst-case update cost is <code>O(log k)</code> for <code>k &gt;= 2</code>, scan time is <code>O(n log k)</code>, state is <code>O(k)</code>, and sorted materialization is <code>O(k log k)</code>; <code>k = 1</code> is a linear scan. Also state whether the API returns exactly <code>k</code> records or all score ties at the boundary.</p>
+<p>For disjoint immutable shards <code>S_j</code>, each shard emits <code>T_k(S_j)</code>. Any record omitted locally has at least <code>k</code> same-shard records above it and therefore cannot rank globally. Thus the coordinator or reduction tree computes <code>T_k</code> over at most <code>p k</code> candidates exactly. Communication is <code>O(p k)</code> records for a flat gather.</p>
+<p>The proof depends on each immutable record having one owner and one final score. It is false for keys whose frequency is split. With <code>k = 1</code>, shard one has <code>A:6, X:5</code>, and shard two has <code>B:6, X:5</code>. Local winners contain only <code>A</code> and <code>B</code>, but global <code>X:10</code> is the true winner. Partial counts must first be aggregated by key or represented by a mergeable frequency summary. Replication also requires deduplication, and mutable scores or deletion require retained full state because a size-k heap has forgotten the next replacement.</p>
+<h3 id="2-exact-and-approximate-sliding-windows">2. Exact and approximate sliding windows<a class="headerlink" href="#2-exact-and-approximate-sliding-windows" title="Permanent link">¶</a></h3>
+<p>For a count window of width <code>w</code>, store candidate indices in increasing index order and decreasing value order. First remove front indices <code>&lt;= i - w</code> because they expired. Then remove back indices whose values are <code>&lt;= x_i</code>. Each removed value is dominated by the new value: the new one is at least as large and expires later, so the old one can never again be a maximum. Append <code>i</code>; the front is the maximum live candidate.</p>
+<p>An individual update can remove <code>O(w)</code> entries, but each index is appended once and removed at most once from either end. Across <code>n</code> inputs there are <code>O(n)</code> deque operations, so amortized update time is <code>O(1)</code> and state is <code>O(w)</code>.</p>
+<p>For counts of one-bits over the last <code>W</code> positions, an exponential histogram stores power-of-two buckets and the timestamp of each bucket's newest one. In the conservative variant above, choose <code>b = ceil(1/epsilon) + 1</code>, allow at most <code>b</code> buckets per size, and merge the two oldest when a size overflows. Return zero for no buckets and the exact sum when the oldest has size one. Otherwise sum all bucket sizes but only half of the oldest:</p>
+<p><code>count_hat = sum(bucket sizes) - oldest_size/2</code>.</p>
+<p>Only the oldest bucket can straddle the boundary, so absolute error is at most half its size <code>C/2</code>. When this bucket was formed, at least <code>b-1</code> newer buckets of size <code>C/2</code> remained; their mass cannot expire first. Consequently:</p>
+<p><code>(C/2)/(1 + newer represented ones) &lt;= 1/(b-1) &lt;= epsilon</code>,</p>
+<p>which converts this to relative error against the true live count. It stores <code>O((1/epsilon) log W)</code> buckets, uses <code>O((1/epsilon) log^2 W)</code> bits with timestamps modulo a suitable multiple of <code>W</code>, and has amortized <code>O(1)</code> update work despite occasional merge cascades when the oldest buckets of each size are directly accessible.</p>
+<p>Both algorithms assume an arrival-order count window. A late event belongs in the middle of event-time order and may revise an emitted answer. A reorder buffer, watermark, allowed-lateness policy, and revision protocol are separate system responsibilities.</p>
+<h3 id="3-online-weighted-removable-and-parallel-variance">3. Online, weighted, removable, and parallel variance<a class="headerlink" href="#3-online-weighted-removable-and-parallel-variance" title="Permanent link">¶</a></h3>
+<p>Store <code>(n, mu, M2)</code> where <code>M2 = sum_i (x_i - mu)^2</code>. For a new <code>x</code>, set <code>n' = n + 1</code> and <code>delta = x - mu</code>. Expanding the mean gives <code>mu' = mu + delta/n'</code>. Let <code>delta2 = x - mu'</code>. Re-centering the old observations makes cross terms vanish because their deviations around <code>mu</code> sum to zero. Adding the new deviation yields <code>M2' = M2 + delta * delta2</code>.</p>
+<p>Observed-population variance is <code>M2/n</code>; <code>M2/(n-1)</code> is unbiased for the generating variance for independent, identically distributed observations with finite variance and <code>n &gt;= 2</code>. This avoids the dangerous subtraction in <code>mean(x^2) - mean(x)^2</code>, though adequate accumulator precision and non-finite input policy are still required.</p>
+<p>For a positive frequency weight <code>w</code>, replace count by total weight <code>W</code>. With <code>delta = x - mu</code>:</p>
+<p><code>W' = W + w</code>,</p>
+<p><code>mu' = mu + (w/W') delta</code>,</p>
+<p><code>M2' = M2 + w delta (x - mu') = M2 + (Ww/W') delta^2</code>.</p>
+<p>If removing a previously included <code>(x,w)</code> and <code>W &gt; w</code>:</p>
+<p><code>mu' = (W mu - w x)/(W-w)</code>,</p>
+<p><code>M2' = M2 - w(x-mu)(x-mu')</code>.</p>
+<p>Removal is numerically more fragile than addition and requires exact knowledge that the observation was present. Frequency weights, reliability weights, and probability weights have different unbiased-variance denominators; do not automatically use <code>W-1</code> outside replicated-observation frequency weights.</p>
+<p>For disjoint states <code>A</code> and <code>B</code>, let <code>delta = mu_B - mu_A</code> and <code>W = W_A + W_B</code>. Re-centering both groups around the combined mean gives:</p>
+<p><code>mu = mu_A + delta W_B/W</code>,</p>
+<p><code>M2 = M2_A + M2_B + delta^2 W_A W_B/W</code>.</p>
+<p>For unweighted observations, set <code>W_A=n_A</code> and <code>W_B=n_B</code>. The extra term is the between-partition sum of squares. Handle empty partitions explicitly, use a balanced merge tree for numerical quality, and ensure each record belongs to exactly one state.</p>
+<p>For the changed exercise, the correct union has count four and mean ten. Delivering <code>[4,7]</code> twice produces count six and sum 51, hence mean 8.5. The variance-merge formula has correctly computed the wrong multiset; numerical stability cannot identify the duplicate. Bind each contribution to a partition and source-offset range, and deduplicate or replace its version before merging.</p>
+<h3 id="4-uniform-distributed-and-weighted-sampling">4. Uniform, distributed, and weighted sampling<a class="headerlink" href="#4-uniform-distributed-and-weighted-sampling" title="Permanent link">¶</a></h3>
+<p>Algorithm R stores the first <code>k</code> items. At one-based position <code>i &gt; k</code>, it selects a uniform integer in <code>[1, i]</code> and replaces that reservoir slot if the integer is at most <code>k</code>. The new item enters with probability <code>k/i</code>.</p>
+<p>Assume every earlier item is present after <code>i-1</code> positions with probability <code>k/(i-1)</code>. Conditional on being present, its particular slot is replaced with probability <code>1/i</code>, so it survives with probability <code>(i-1)/i</code>. Its new inclusion probability is <code>(k/(i-1))((i-1)/i) = k/i</code>. The induction proves that every item has inclusion probability <code>k/N</code> at the end.</p>
+<p>Naively combining equal-size shard reservoirs is biased if shard sizes differ. A robust distributed construction assigns each record an independent continuous priority, keeps the <code>k</code> smallest priorities locally, then keeps the <code>k</code> smallest globally. An item omitted locally already has <code>k</code> lower-priority same-shard items, so it cannot qualify globally. Independent continuous priorities produce the same exact uniform size-<code>k</code> subset as a global priority sample because ties occur with probability zero. A stable finite hash and deterministic tie-breaker make the result reproducible, but the construction is only approximately uniform when collisions are possible; use enough hash bits to make that bias negligible for the population and risk tolerance.</p>
+<p>An alternative first draws shard sample counts from:</p>
+<p><code>P(s_1,...,s_p) = product_j choose(n_j,s_j)/choose(N,k)</code>,</p>
+<p>then takes a uniform size-<code>s_j</code> subset from each shard's uniform reservoir. This is exact but requires trustworthy shard sizes and coordinated hypergeometric allocation.</p>
+<p>For positive weights and sequential probability proportional to remaining weight, draw independent <code>U_i</code> in <code>(0,1]</code>, set:</p>
+<p><code>priority_i = -ln(U_i)/w_i</code>,</p>
+<p>and keep the <code>k</code> smallest. These are independent exponential clocks of rates <code>w_i</code>; the chance clock <code>i</code> rings first is <code>w_i/sum_j w_j</code>, and memorylessness repeats the rule among remaining items. Local priority top-k then global priority top-k is exactly composable. Record the seed, priority/hash algorithm, canonical ID encoding, target population, and whether weights are supported; time decay and sampling with replacement require different laws.</p>
+<h3 id="5-misra-gries-and-space-saving">5. Misra-Gries and Space-Saving<a class="headerlink" href="#5-misra-gries-and-space-saving" title="Permanent link">¶</a></h3>
+<p>With capacity <code>r</code>, Misra-Gries increments a tracked key, inserts into a free slot, or otherwise decrements all <code>r</code> counters and discards zeros. Each decrement round cancels <code>r+1</code> distinct occurrences: the arrival plus one from every tracked key. If there are <code>g</code> rounds, then <code>g &lt;= N/(r+1)</code>. For any tracked key:</p>
+<p><code>c_hat(x) &lt;= f(x) &lt;= c_hat(x) + g</code>.</p>
+<p>An untracked key has <code>f(x) &lt;= g</code>, so every key above <code>N/(r+1)</code> must be tracked. Moreover:</p>
+<p><code>g = (N - sum_x c_hat(x))/(r+1)</code>.</p>
+<p>To merge states <code>A</code> and <code>B</code>, add their maps keywise. If more than <code>r</code> keys remain, let <code>C</code> be the <code>(r+1)</code>th-largest combined counter, subtract <code>C</code> from every counter, and discard nonpositive values. Pruning lowers any estimate by at most <code>C</code> and removes at least <code>(r+1)C</code> total counter mass. Therefore the new budget:</p>
+<p><code>Delta' = (N_A+N_B-sum c')/(r+1)</code></p>
+<p>increases by at least <code>C</code> beyond the two input budgets and still covers every key's underestimate. This proves deterministic merge validity, though the merged table may differ from serial processing order.</p>
+<p>Space-Saving replaces the minimum estimate <code>c_min</code> with a new key at estimate <code>c_min+1</code> and stored error <code>c_min</code>. A tracked key then satisfies:</p>
+<p><code>estimate-error &lt;= f &lt;= estimate</code>,</p>
+<p>and an untracked key is bounded by the current minimum. It often gives tighter practical candidates on skewed data, while Misra-Gries has the simpler cancellation merge. A Space-Saving table is not merged by adding local winners; use a proved error-aware variant. Either summary needs a second pass or separated intervals to certify exact order.</p>
+<h3 id="6-count-min-sketch-and-heavy-hitters">6. Count-Min Sketch and heavy hitters<a class="headerlink" href="#6-count-min-sketch-and-heavy-hitters" title="Permanent link">¶</a></h3>
+<p>In one row, the counter for <code>x</code> is <code>f(x)</code> plus nonnegative collision mass. Therefore every row and their minimum are at least <code>f(x)</code>. With width <code>w</code>, pairwise-independent hashing makes expected collision noise at most <code>F_1/w</code>. Set <code>w = ceil(e/epsilon)</code>; then expected noise is at most <code>epsilon F_1/e</code>. Markov's inequality bounds the chance that one row's noise exceeds <code>epsilon F_1</code> by <code>1/e</code>.</p>
+<p>With <code>d</code> independent rows, the minimum is too large only if every row has excessive noise, with probability at most <code>e^(-d)</code>. Choosing <code>d = ceil(ln(1/delta))</code> gives <code>f(x) &lt;= f_hat(x) &lt;= f(x) + epsilon F_1</code> with probability at least <code>1-delta</code> for a fixed query.</p>
+<p>For <code>epsilon=0.001</code> and <code>delta=10^(-6)</code>, choose <code>w=2,719</code> and <code>d=14</code>: <code>38,066</code> counters or about <code>297.4 KiB</code> at eight bytes each. At <code>F_1=100,000,000</code>, the allowance is 100,000 counts. This is additive, so it is meaningful only relative to the application's frequency scale.</p>
+<p>For <code>Q</code> fixed queries with overall failure budget <code>eta</code>, allocate <code>delta=eta/Q</code>, so <code>d=ceil(ln(Q/eta))</code>; this follows from the union bound. Adaptive adversarial queries need separate analysis.</p>
+<p>With 200 hash-independent candidates and <code>eta=10^-6</code>, per-query failure is <code>5*10^-9</code>, and depth rises from 14 to <code>ceil(ln(200/10^-6))=20</code>. The same width needs <code>2719*20*8=435040</code> bytes, about 424.8 KiB per window rather than 297.4 KiB. Sizing for ten displayed winners is invalid because noisy estimates select those winners from all 200 candidates. The increased state is the cost of the stronger simultaneous claim.</p>
+<p>The sketch does not store keys, so add Misra-Gries, Space-Saving, an external dictionary, or a replay pass for candidate discovery. Merge compatible standard sketches by elementwise addition, merge candidates with their proved rule, and query the merged sketch. Report <code>f(x)</code> in <code>[max(0,f_hat-epsilon F_1), f_hat]</code>. If intervals around the kth boundary overlap, the exact order is unresolved.</p>
+<p>The guarantee assumes nonnegative current frequencies, no counter overflow, independent hash rows, secret or nonadversarial hashing as appropriate, and identical width, depth, seeds, encoding, counter type, and update rule across merged states. Standard linear updates also support valid strict-turnstile deletions. Arbitrary signed frequencies, duplicates relative to the intended population, and conservative-update variants require separate treatment.</p>
+<h3 id="7-hyperloglog">7. HyperLogLog<a class="headerlink" href="#7-hyperloglog" title="Permanent link">¶</a></h3>
+<p>Hash each canonical key uniformly. Use <code>p</code> prefix bits to choose one of <code>m=2^p</code> registers and let <code>rho</code> be one plus the leading-zero count in the remaining bits. Update <code>M[j]=max(M[j],rho)</code>. Since <code>P(rho&gt;r)=2^(-r)</code>, a large maximum is evidence of many distinct hashes. The harmonic-mean estimator:</p>
+<p><code>E = alpha_m m^2 / sum_j 2^(-M[j])</code></p>
+<p>has normal-range relative standard error about <code>1.04/sqrt(m)</code>. With <code>p=14</code>, <code>m=16,384</code>, the RSE is about <code>0.8125%</code> and byte registers occupy <code>16 KiB</code>. If <code>V</code> registers are zero in the small range, linear counting uses <code>m ln(m/V)</code>; production libraries also apply calibrated bias and large-range corrections.</p>
+<p>Duplicate keys are idempotent because the same register maximum is repeated. Compatible states merge by registerwise maximum, exactly representing the register state of set union. Precision, hash seed/width, canonical encoding, and estimator version must match.</p>
+<p>HLL does not estimate per-key frequency or membership. It cannot delete because a register does not retain the second-largest <code>rho</code>. Inclusion-exclusion for intersection subtracts three noisy estimates and is unstable for small intersections. Use per-window HLLs or a purpose-built set-expression sketch when those are core queries.</p>
+<h3 id="8-bloom-filter-sizing-and-validity">8. Bloom-filter sizing and validity<a class="headerlink" href="#8-bloom-filter-sizing-and-validity" title="Permanent link">¶</a></h3>
+<p>After <code>h n</code> uniform bit placements in <code>m</code> bits, a bit remains zero with probability <code>(1 - 1/m)^(h n)</code>, approximately <code>exp(-h n/m)</code>. A key not in the set becomes a false positive when all <code>h</code> queried positions are one, so:</p>
+<p><code>p_fp ~= (1 - exp(-h n/m))^h</code>.</p>
+<p>Let <code>a=m/n</code> and <code>y=exp(-h/a)</code>. Then:</p>
+<p><code>d[ln p_fp]/dh = ln(1-y) + h y/(a(1-y))</code>.</p>
+<p>Setting <code>y=1/2</code> and <code>h=a ln 2</code> makes the derivative zero. Therefore:</p>
+<p><code>h_opt = (m/n) ln 2</code>,</p>
+<p><code>p_min ~= exp(-(m/n)(ln 2)^2)</code>,</p>
+<p><code>m ~= -n ln p/(ln 2)^2</code>,</p>
+<p><code>h ~= -ln p/ln 2</code>.</p>
+<p>For ten million distinct keys and <code>p=0.001</code>, this is about <code>143,775,876</code> bits, <code>17.1 MiB</code>, and ten hash probes. Round <code>h</code>, then recompute <code>p_fp</code> and consider CPU cost. Double hashing can derive <code>g_i=h_1+i h_2 mod m</code>, provided the construction and modulus avoid short cycles.</p>
+<p>"No false negatives" assumes append-only valid use, no lost or corrupted bits, identical encoding/seeds at insert and query, and correct concurrent writes. An ordinary filter cannot delete. A counting filter can decrement only if every insertion and deletion is balanced; deleting an absent key can clear shared counters and create false negatives. Overfilling raises false positives, so monitor bit occupancy and rotate or rebuild.</p>
+<p>For the changed deletion case, use one hash and two different keys that share a counter. Insert A once: the counter is one. Never insert B, but observe that its membership query is a false positive. Decrementing for B sets the counter to zero and creates a false negative for A. A positive membership answer supplies no proof that the exact key was inserted. Authoritative multiplicity or balanced event receipts must authorize deletion.</p>
+<h3 id="9-kll-quantiles">9. KLL quantiles<a class="headerlink" href="#9-kll-quantiles" title="Permanent link">¶</a></h3>
+<p>KLL stores a hierarchy. A level-<code>ell</code> item has weight <code>2^ell</code>. Items enter level zero. When a level exceeds capacity, sort it, flip a fair coin to retain odd or even positions, discard the rest, and promote survivors one level with doubled weight. For <code>2s</code> compacted items, represented mass is preserved.</p>
+<p>For any fixed threshold <code>v</code>, the compacted sorted prefix differs from its original represented rank by at most one level item, or <code>2^ell</code>. The random parity makes this a conditionally zero-mean signed error. The level capacities limit high-weight compactions; concentration over their errors gives the probabilistic rank bound. Preserve an unpaired item at its current level when a buffer has odd length.</p>
+<p>To query rank <code>r</code>, attach each retained item its level weight, sort all retained items by value, and return the value where cumulative weight reaches <code>r</code>. To merge compatible states, concatenate each level and compact overflows. Merge order can change retained samples but preserves the library's contract.</p>
+<p>Rank error is not value error. With 500 zeros and 500 values equal to one billion, their occupied rank intervals are 1–500 and 501–1000. Both intersect the allowed range 490–510 around target rank 500; using only each value's inclusive upper rank would misstate this returned-quantile criterion. State whether the guarantee is pointwise or simultaneous, the failure probability, handling of duplicates and weights, and the exact quantile convention. KLL does not support arbitrary subtraction; sliding-window deletion needs pane decomposition, an expiration-aware sketch, or retained data.</p>
+<h3 id="10-a-retention-cap-cannot-advance-a-watermark">10. A retention cap cannot advance a watermark<a class="headerlink" href="#10-a-retention-cap-cannot-advance-a-watermark" title="Permanent link">¶</a></h3>
+<p>The nominal requirement becomes <code>ceil((5 + 20 + 8) / 5) = 7</code> windows. Dense sketch tables alone need <code>50,000 * 7 * 304,528 / 2^30</code>, about 99.3 GiB. Six windows consume about 85.1 GiB, leaving a 14.2 GiB shortfall before candidates, deduplication, snapshots, and object overhead. Trigger alignment can require another boundary window; this estimate is a planning floor under the stated model, not an exact peak allocation.</p>
+<p>The seventh window still accepts legitimate corrections. Increase or tier capacity, or use declared backpressure and durable buffering while recovering source progress; buffering alone cannot free already retained state. If the hard cap forces eviction, mark the affected result incomplete and preserve the late-data/reconstruction policy. Memory pressure cannot justify labeling an unfinished window final.</p>
+<p>Checkpoint completeness flags and output revisions with their source-offset boundary. Otherwise a restore can resurrect an evicted window as apparently complete, lose an accepted correction, or publish a stale revision. The changed workload therefore needs both a larger state budget and a tested degraded-result contract.</p>
+<p>The telemetry track completes Part VI. Return to the earlier retrieval and agent cases to choose which measurements their acceptance decisions require, or continue to Part VII for recent mechanisms and adoption experiments. The separate classical ML companion is an optional refresher, not the next core chapter.</p>
+<h2 id="further-study-and-primary-references">Further Study and Primary References<a class="headerlink" href="#further-study-and-primary-references" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://www.cs.umd.edu/~samir/498/vitter.pdf">Vitter, Random Sampling with a Reservoir</a> - uniform one-pass sampling and skip-based improvements.</li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S002001900500298X/pdf">Efraimidis and Spirakis, Weighted Random Sampling with a Reservoir</a> - exponential-key weighted sampling without replacement.</li>
+<li><a href="https://perso.ens-lyon.fr/bruno.salvy/INF431/Projet-hyperloglog/INF431_-_Projet_Informatique_files/DatarGionisIndykMotwani2002.pdf">Datar et al., Maintaining Stream Statistics over Sliding Windows</a> - exponential histograms and sliding-window approximation.</li>
+<li><a href="https://www.cs.helsinki.fi/u/jilu/paper/countMin.pdf">Cormode and Muthukrishnan, Count-Min Sketch</a> - the sketch construction and additive error analysis.</li>
+<li><a href="https://khoury.northeastern.edu/home/pandey/courses/cs7800/spring26/papers/mg.pdf">Misra and Gries, Finding Repeated Elements</a> - deterministic heavy-hitter candidates.</li>
+<li><a href="https://www.cs.ucsb.edu/sites/default/files/documents/2005-23.pdf">Metwally, Agrawal, and El Abbadi, Efficient Computation of Frequent and Top-k Elements</a> - the Space-Saving algorithm and its frequency bounds.</li>
+<li><a href="https://doi.org/10.1145/2500128">Agarwal et al., Mergeable Summaries</a> - merge models and deterministic summary reductions.</li>
+<li><a href="https://dmtcs.episciences.org/3545">Flajolet et al., HyperLogLog</a> - cardinality estimator analysis.</li>
+<li><a href="https://www.cs.princeton.edu/courses/archive/spr05/cos598E/bib/p422-bloom.pdf">Bloom, Space/Time Trade-offs in Hash Coding with Allowable Errors</a> - approximate membership origins.</li>
+<li><a href="https://doi.org/10.1080/00031305.1983.10483115">Chan, Golub, and LeVeque, Algorithms for Computing the Sample Variance</a> - numerical and pairwise variance algorithms.</li>
+<li><a href="https://www.cs.dartmouth.edu/~ac/Teach/CS49-Fall11/Papers/greenwald-quantiles.pdf">Greenwald and Khanna, Space-Efficient Online Computation of Quantile Summaries</a> - deterministic rank-error summaries.</li>
+<li>KLL: <a href="https://arxiv.org/abs/1603.05346">Karnin, Lang, and Liberty</a> for compaction analysis; <a href="https://datasketches.apache.org/docs/KLL/KLLSketch.html">DataSketches</a> for parameters and merge behavior.</li>
+<li><a href="https://beam.apache.org/documentation/programming-guide/">Apache Beam Programming Guide</a> - event time, watermarks, triggers, and allowed lateness.</li>
+</ul></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="52-heavy-hitters-and-probabilistic-sketches.html"><small>← Previous</small>Heavy Hitters and Probabilistic Sketches</a><a href="part-07.html"><small>Next →</small>Part VII - Architectural Alternatives and Adoption</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

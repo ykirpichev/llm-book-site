@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="298" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 298" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="298"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-298)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="298" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="247" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="285" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,570) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="266" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,532) scale(1,-1)">Roofline: a numerical teaching model</text>
+			<rect x="18" y="254" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 66,65 L 66,220 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="63.775390625" y="48" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,96) scale(1,-1)">1</text>
+			<path d="M 166,65 L 166,220 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="161.55078125" y="48" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,96) scale(1,-1)">10</text>
+			<path d="M 266,65 L 266,220 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="259.326171875" y="48" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,96) scale(1,-1)">100</text>
+			<path d="M 366,65 L 366,220 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="357.1015625" y="48" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,96) scale(1,-1)">1000</text>
+			<path d="M 66,65 L 390,65 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="49.55078125" y="62.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,124) scale(1,-1)">1</text>
+			<path d="M 66,133 L 390,133 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="45.1015625" y="130.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,260) scale(1,-1)">10</text>
+			<path d="M 66,201 L 390,201 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="40.65234375" y="198.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,396) scale(1,-1)">100</text>
+			<path d="M 66,65 L 390,65 Z" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 66,65 L 66,220 Z" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 66,65 L 266,201 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 266,201 L 366,201 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<circle cx="156.30899869919435" cy="126.41011911545216" r="4" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="165.30899869919435" y="117.41011911545216" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,234) scale(1,-1)">I = 8: ceiling 8 TFLOP/s</text>
+			<text x="76" y="231" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,462) scale(1,-1)">Throughput ceiling (TFLOP/s)</text>
+			<text x="281" y="212" style="font-family: Arial; font-size: 8px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,424) scale(1,-1)">compute ceiling</text>
+			<text x="151.0859375" y="31" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,62) scale(1,-1)">Intensity (FLOP/byte), logarithmic axes</text>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Teaching model: min(100 TFLOP/s, 1 TB/s x intensity); no measured points.</text>
+		</g>
+	</g>
+</svg>

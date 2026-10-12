@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production Architecture, Capacity, and Reliability · Engineering Large Language Models</title><meta name="description" content="Production Architecture, Capacity, and Reliability. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/25-production-architecture-capacity-and-reliability.html">
+<meta property="og:title" content="Production Architecture, Capacity, and Reliability"><meta property="og:description" content="Production Architecture, Capacity, and Reliability. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details open><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html" aria-current="page"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part III - LLM Inference Systems</div><article><header class="chapter-header"><p class="eyebrow">Chapter 25</p><h1>Production Architecture, Capacity, and Reliability</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#data-plane-and-control-plane">Data plane and control plane</a></li>
+<li><a href="#artifact-build-and-compatibility">Artifact build and compatibility</a></li>
+<li><a href="#startup-warmup-and-readiness">Startup, warmup, and readiness</a></li>
+<li><a href="#capacity-planning">Capacity planning</a></li>
+<li><a href="#autoscaling-signals">Autoscaling signals</a></li>
+<li><a href="#observability">Observability</a></li>
+<li><a href="#failure-taxonomy">Failure taxonomy</a></li>
+<li><a href="#graceful-degradation">Graceful degradation</a></li>
+<li><a href="#rollout-and-rollback">Rollout and rollback</a></li>
+<li><a href="#security-and-abuse-resistance">Security and abuse resistance</a></li>
+<li><a href="#cost-and-energy">Cost and energy</a></li>
+<li><a href="#production-readiness-checklist">Production readiness checklist</a></li>
+<li><a href="#design-exercises">Design Exercises</a></li>
+<li><a href="#worked-solutions">Worked Solutions</a><ul>
+<li><a href="#1-capacity-plan">1. Capacity plan</a></li>
+<li><a href="#2-autoscaling-signals">2. Autoscaling signals</a></li>
+<li><a href="#3-stateful-worker-lifecycle">3. Stateful worker lifecycle</a></li>
+<li><a href="#4-failure-after-streaming">4. Failure after streaming</a></li>
+<li><a href="#5-observability-diagnosis">5. Observability diagnosis</a></li>
+<li><a href="#6-overload-and-rollback">6. Overload and rollback</a></li>
+</ul>
+</li>
+<li><a href="#further-study-and-primary-references">Further Study and Primary References</a></li>
+<li><a href="#final-inference-principle">Final Inference Principle</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>A fast engine becomes a dependable service only when artifacts, control planes, observability, overload, failure recovery, security, and rollout are designed around its stateful streaming behavior.</p></div>
+
+<p>The earlier chapters examined request phases, individual mechanisms, and fleet layouts. Now the service must meet its two SLOs through bursts, failures, and rollouts. Use the lifecycle's timestamps to assign ownership and reserve capacity at each boundary. The following engine chapter then shows where these responsibilities appear in real implementations.</p>
+<h2 id="data-plane-and-control-plane">Data plane and control plane<a class="headerlink" href="#data-plane-and-control-plane" title="Permanent link">¶</a></h2>
+<p>The <strong>data plane</strong> handles live requests: gateway, tokenizer, router, scheduler, model workers, KV transfer, sampling, and stream transport. The <strong>control plane</strong> manages model and adapter artifacts, placement, configuration, health, rollout, autoscaling, quotas, and policy.</p>
+<p>Keep routine placement and rollout management off the synchronous hot path. Workers can consume versioned configuration snapshots during a temporary management-plane outage. This does not permit stale authorization: a revocation-sensitive service still needs the authoritative check or fail-closed mechanism defined by its disclosure contract. The control plane, in turn, needs enough data-plane telemetry to stop routing to unhealthy or incompatible workers.</p>
+<p>Define ownership at boundaries. The gateway owns authentication and client semantics; the router owns eligible placement; the scheduler owns local admission and execution order; the worker owns model state and token commit; the allocator owns KV lifetime. Ambiguous ownership produces double admission, leaked pages, or duplicate streaming during retries.</p>
+<h2 id="artifact-build-and-compatibility">Artifact build and compatibility<a class="headerlink" href="#artifact-build-and-compatibility" title="Permanent link">¶</a></h2>
+<p>A deployable model is a bundle, not one weight file. It may include:</p>
+<ul>
+<li>model and tokenizer with immutable digests;</li>
+<li>chat templates and special-token configuration;</li>
+<li>quantization scales and packing layout;</li>
+<li>compiled engines or kernels by hardware capability and shape;</li>
+<li>parallelism and placement metadata;</li>
+<li>adapter compatibility schema;</li>
+<li>sampling and grammar versions;</li>
+<li>quality, performance, and security attestations.</li>
+</ul>
+<p>Build artifacts reproducibly, sign or verify them, and publish atomically. A worker should reject a partial or incompatible bundle before serving traffic. Engine caches and CUDA graphs are derived artifacts and must be invalidated when their relevant inputs change.</p>
+<p>Deserialization is a security boundary. <a href="https://huggingface.co/docs/safetensors/index">Safetensors</a> stores tensor data without pickle's arbitrary-object execution model; it does not certify the model, surrounding Python code, or custom kernels. PyTorch's <a href="https://docs.pytorch.org/docs/2.14/notes/serialization.html">serialization guidance</a> explains that <code>weights_only=True</code> restricts unpickling but is not a complete defense against malicious files. Do not disable a loader restriction or allowlist an unknown class simply to make an imported checkpoint open.</p>
+<p>Fetch and inspect artifacts in a restricted build environment without production credentials. Verify a digest against an authenticated release manifest, not a checksum supplied by the same untrusted download alone. Review any required model code separately, pin dependencies, bound memory and file sizes, and promote the verified bundle. A signature identifies the signing authority; it does not establish task quality or freedom from defects.</p>
+<h2 id="startup-warmup-and-readiness">Startup, warmup, and readiness<a class="headerlink" href="#startup-warmup-and-readiness" title="Permanent link">¶</a></h2>
+<p>Startup includes artifact fetch, deserialization, memory allocation, weight placement, communicator creation, compilation or autotuning, graph capture, cache initialization, and warmup. Readiness should require representative model execution, not only a listening socket.</p>
+<p>Warm the important precision, batch, context, adapter, and graph variants without trying to enumerate an unbounded shape space. Keep a fallback path for a cold shape. Record cold-start stages so autoscaling knows whether a new replica will arrive in seconds or minutes.</p>
+<p>A rolling restart temporarily removes capacity and cache locality. Drain admissions, let bounded in-flight work finish, migrate or recompute state by policy, and maintain enough reserve that the remaining fleet does not enter overload.</p>
+<h2 id="capacity-planning">Capacity planning<a class="headerlink" href="#capacity-planning" title="Permanent link">¶</a></h2>
+<p>Start from the workload and SLO, not peak hardware FLOPs. For each request class estimate:</p>
+<ul>
+<li>uncached input and encoder work;</li>
+<li>output tokens and decode context trajectory;</li>
+<li>KV bytes and lifetime;</li>
+<li>prefix and adapter locality;</li>
+<li>phase service curves by batch and topology;</li>
+<li>arrival rate, bursts, and target percentiles.</li>
+</ul>
+<p>At a stable high level, Little's Law relates average in-system concurrency <code>N</code>, arrival rate <code>lambda</code>, and average time in system <code>T</code>:</p>
+<p><code>N = lambda T</code></p>
+<p>It is an accounting identity, not a tail-latency guarantee. Use it to cross-check concurrency and memory, then use replay or a queueing model for variability and percentiles.</p>
+<p>For an illustrative capacity check, suppose a representative replay measures a <strong>mean</strong> time in system of 25 seconds. If the replica could maintain a mean of 200 in-system requests under the SLOs, Little's Law would give <code>lambda = N / T = 8</code> requests per second. The roughly 200-conversation KV estimate alone does not establish that rate: it is a resident-state limit based on a median-sized example, whereas Little's Law uses averages over the same population, including queued work. Measure mean residence, KV lifetime, and compute capacity before using the result as a plan.</p>
+<p>For a worker, enforce:</p>
+<p><code>weights + adapters + active KV + reusable KV + workspaces + reserve &lt;= usable memory</code></p>
+<p>Use usable memory after runtime and fragmentation measurements, not device nameplate capacity. For the fleet, include at least one relevant failure or maintenance scenario and the startup delay of replacement capacity.</p>
+<aside class="callout insight"><p class="callout-title">Capacity is a memory claim as much as a compute claim</p><p>On the running replica, the illustrative KV budget holds roughly 200 median-sized conversations. Compute or latency can limit admission sooner. State autoscaling, drain, and failure reserve in cached tokens and replicas alongside the measured service curves, not in GPU utilization percentages alone.</p></aside>
+
+<h2 id="autoscaling-signals">Autoscaling signals<a class="headerlink" href="#autoscaling-signals" title="Permanent link">¶</a></h2>
+<p>GPU utilization is a lagging and ambiguous signal. Combine:</p>
+<ul>
+<li>queued predicted prefill and decode work;</li>
+<li>first-token and token-cadence SLO risk;</li>
+<li>active and reserved KV occupancy;</li>
+<li>arrival forecasts and tenant quotas;</li>
+<li>adapter/cache locality pressure;</li>
+<li>replica warmup time and failure reserve.</li>
+</ul>
+<p>Scale early enough to cover startup. Scale down by draining workers and accounting for cache coldness that remaining replicas will experience. Hysteresis and minimum residency avoid oscillation when traffic hovers near a threshold.</p>
+<p>In disaggregated fleets, scale stages separately but coordinate the handoff queue and destination memory. In model-parallel groups, add or remove complete compatible groups rather than individual ranks.</p>
+<h2 id="observability">Observability<a class="headerlink" href="#observability" title="Permanent link">¶</a></h2>
+<p>The minimum operational view includes:</p>
+<ul>
+<li>arrival, admission, rejection, cancellation, and completion by class;</li>
+<li>queue delay, first-token, inter-token, and end-to-end distributions;</li>
+<li>input/output tokens, goodput, and batch/iteration shape;</li>
+<li>active, reserved, reusable, fragmented, and offloaded KV bytes;</li>
+<li>prefix hit tokens and actual time saved;</li>
+<li>adapter load, hit, eviction, and mixed-batch behavior;</li>
+<li>speculative proposal, acceptance, committed progress, and cycle cost;</li>
+<li>per-phase device time, collective skew, transfer time, and host gaps;</li>
+<li>errors by stage, model version, worker group, and termination reason.</li>
+</ul>
+<p>Control metric cardinality. Put request IDs and exact shapes in sampled traces, not unbounded metric labels. Histograms need buckets that resolve the SLO region; averages are insufficient.</p>
+<h2 id="failure-taxonomy">Failure taxonomy<a class="headerlink" href="#failure-taxonomy" title="Permanent link">¶</a></h2>
+<p>Separate failures by recoverability and commit point:</p>
+<ul>
+<li><strong>before admission:</strong> reject or route elsewhere;</li>
+<li><strong>queued:</strong> retry safely if deadline permits;</li>
+<li><strong>during prefill before output:</strong> retry on a compatible replica, perhaps using cached prefix;</li>
+<li><strong>after streaming begins:</strong> resume only with exact committed state and transport protocol, otherwise terminate clearly;</li>
+<li><strong>allocator or OOM pressure:</strong> stop admissions, reclaim, and protect active reservations;</li>
+<li><strong>rank or link failure:</strong> fail the whole synchronized group and replace it;</li>
+<li><strong>control-plane isolation:</strong> continue from a safe snapshot for a bounded interval;</li>
+<li><strong>semantic corruption:</strong> quarantine the artifact and roll back, not merely restart.</li>
+</ul>
+<p>Test fault injection at token-commit, KV handoff, cancellation, adapter eviction, and rollout boundaries. Many leaks and duplicates require a rare race, not a steady benchmark.</p>
+<h2 id="graceful-degradation">Graceful degradation<a class="headerlink" href="#graceful-degradation" title="Permanent link">¶</a></h2>
+<p>Overload actions that preserve admitted requests' generation semantics include rejecting new work, queueing within a bound, routing to a compatible replica, shedding queued batch traffic, lowering exact speculative effort, and evicting reusable caches. Disabling best-of changes candidate selection and therefore requires an authorized degradation policy, as do changes to model, precision, context, safety filters, or sampling. Record the selected mode in response metadata.</p>
+<p>Protect already admitted requests according to the published contract, but do not let an unbounded generation monopolize the service. Enforce declared maximum output and context, tenant budgets, stream idle timeouts, and cancellation.</p>
+<h2 id="rollout-and-rollback">Rollout and rollback<a class="headerlink" href="#rollout-and-rollback" title="Permanent link">¶</a></h2>
+<p>Version model, tokenizer, templates, quantization, engine, sampling, and scheduler configuration independently but deploy them as tested compatibility sets. A rollout sequence can be:</p>
+<ol>
+<li>offline semantic and performance validation;</li>
+<li>shadow execution on representative traffic without user impact;</li>
+<li>canary by tenant or request slice with separate cache namespace;</li>
+<li>gradual traffic increase under automated guardrails;</li>
+<li>drain old state only after rollback risk falls;</li>
+<li>retain a tested rollback artifact and capacity path.</li>
+</ol>
+<p>Compare SLOs, goodput, error slices, output distributions, safety, cache behavior, and cost. A scheduler change can alter batching and therefore RNG traces even when the model is unchanged; use the correct equivalence criterion.</p>
+<p>Rollback is harder with state. New-version KV and adapters may be incompatible with old workers. Either keep version-sticky requests until completion, reconstruct state from tokens on rollback, or maintain an explicitly compatible format. Never reinterpret state across versions by assumption.</p>
+<h2 id="security-and-abuse-resistance">Security and abuse resistance<a class="headerlink" href="#security-and-abuse-resistance" title="Permanent link">¶</a></h2>
+<p>Enforce authentication, quotas, maximum context/output, media limits, grammar complexity limits, adapter authorization, and bounded streaming buffers before scarce accelerator work is committed. Tokenization and grammar compilation can themselves be denial-of-service targets.</p>
+<p>Isolate tenant cache keys and adapter state. Scrub or overwrite memory according to the threat model before reallocation, avoid logging prompts or reversible low-entropy hashes, and propagate deletion across prefix caches, offload, traces, and backups.</p>
+<p>Side channels include timing differences from cache hits, model or adapter residency, and co-tenant load. Reduce observable detail, namespace reuse, and offer dedicated capacity where stronger isolation is required.</p>
+<h2 id="cost-and-energy">Cost and energy<a class="headerlink" href="#cost-and-energy" title="Permanent link">¶</a></h2>
+<p>Useful cost metrics include accelerator-hours per good request, dollars per million accepted output tokens under an SLO, and energy per completed request. Include idle reserve, failed and rejected work, draft computation, cache transfer, and host/network resources. A higher-throughput configuration can cost more per good request if it misses latency or needs a larger failure reserve.</p>
+<p>Optimize total service cost after semantic and reliability constraints. The cheapest kernel is irrelevant if its artifact takes too long to roll out safely or its shape specialization multiplies operational burden.</p>
+<h2 id="production-readiness-checklist">Production readiness checklist<a class="headerlink" href="#production-readiness-checklist" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semantics</td>
+<td>Reference logits/sampling/stop/constraint tests and declared approximation</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Open-loop replay, SLO-goodput curve, cold and warm behavior</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Capacity model, allocator invariants, cancellation and OOM tests</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Topology plan, collective/transfer profiling, group-failure recovery</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>Metrics, traces, alerts, runbooks, load shedding, autoscaling</td>
+</tr>
+<tr>
+<td>Rollout</td>
+<td>Versioned artifacts, cache isolation, canary guardrails, tested rollback</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Auth, quotas, tenant isolation, deletion, abuse limits, audit trail</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
+<ol>
+<li>Produce a capacity plan for a new LLM endpoint from workload traces and SLOs.</li>
+<li>Why is GPU utilization insufficient for autoscaling?</li>
+<li>Design readiness, draining, and rollout for stateful model workers.</li>
+<li>How should the service respond to failure after some tokens have streamed?</li>
+<li>What observability distinguishes a scheduler regression from a kernel or network regression?</li>
+<li>Design an overload and rollback policy that preserves explicit semantics.</li>
+</ol>
+<h2 id="worked-solutions">Worked Solutions<a class="headerlink" href="#worked-solutions" title="Permanent link">¶</a></h2>
+<h3 id="1-capacity-plan">1. Capacity plan<a class="headerlink" href="#1-capacity-plan" title="Permanent link">¶</a></h3>
+<p>Segment traces by prompt, output, context, model, adapter, feature, locality, and burst. Benchmark phase service curves and memory per live token on candidate group layouts. Replay open-loop arrivals to find the highest rate meeting first-token, cadence, error, fairness, and quality SLOs with KV and failure reserve. Convert this to complete replica/group count, add startup and maintenance headroom, validate one-group loss, and report cost per good request with assumptions and sensitivity ranges.</p>
+<h3 id="2-autoscaling-signals">2. Autoscaling signals<a class="headerlink" href="#2-autoscaling-signals" title="Permanent link">¶</a></h3>
+<p>Utilization says a device is busy, not whether useful deadlines are met or how much queued work and state is arriving. It can be high during inefficient kernels or doomed overload, and low while memory is full of paused requests. Scale from predicted queued phase work, SLO risk, KV reservations, arrival forecast, locality, warmup delay, and failure reserve, using utilization as supporting evidence rather than the control objective.</p>
+<h3 id="3-stateful-worker-lifecycle">3. Stateful worker lifecycle<a class="headerlink" href="#3-stateful-worker-lifecycle" title="Permanent link">¶</a></h3>
+<p>Readiness requires verified artifact identity, memory/communicator setup, representative warm execution, and registration with compatible capacity. Draining stops new admissions, preserves or transfers committed state by policy, completes bounded in-flight work, and releases cache ownership before termination. Rollout uses separate version/cache namespaces, shadow and canary stages, automatic semantic/performance guardrails, enough old capacity for rollback, and explicit treatment of in-flight KV compatibility.</p>
+<h3 id="4-failure-after-streaming">4. Failure after streaming<a class="headerlink" href="#4-failure-after-streaming" title="Permanent link">¶</a></h3>
+<p>Track the last logically committed and acknowledged token. Resume only if a compatible worker can reconstruct exactly the model, sampling/RNG, constraint, and KV state and the transport can suppress duplicate output. Otherwise terminate with a clear partial-response error and stable request identifier; blindly restarting could duplicate or contradict visible text. Release state idempotently and record the commit point for diagnosis and billing.</p>
+<h3 id="5-observability-diagnosis">5. Observability diagnosis<a class="headerlink" href="#5-observability-diagnosis" title="Permanent link">¶</a></h3>
+<p>Scheduler regressions change queue delay, batch composition, phase mixing, iteration gaps, reservation failures, and fairness while per-shape kernels may remain stable. Kernel regressions raise device time or reduce achieved bandwidth/compute for the same shape. Network regressions raise collective or KV-transfer time, skew ranks, and correlate with links or paths. Join per-request spans with scheduler decisions, shape-tagged phase timing, per-rank collectives, host gaps, and version/config identity.</p>
+<h3 id="6-overload-and-rollback">6. Overload and rollback<a class="headerlink" href="#6-overload-and-rollback" title="Permanent link">¶</a></h3>
+<p>Bound queues and memory reservations, reject early with retry guidance, protect admitted interactive work, shed queued batch work, reduce exact speculative effort, and enforce tenant quotas. Disabling best-of or changing model, precision, context, sampling, or safety requires an authorized degradation mode and response metadata. Rollout isolates versions and caches, preserves a warm rollback path, drains incompatible in-flight state or reconstructs from tokens, and triggers on goodput, semantic, quality, error, and memory guardrails rather than utilization alone.</p>
+<h2 id="further-study-and-primary-references">Further Study and Primary References<a class="headerlink" href="#further-study-and-primary-references" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca: A Distributed Serving System for Transformer-Based Generative Models</a> - iteration-level scheduling and selective batching.</li>
+<li><a href="https://doi.org/10.1145/3600006.3613165">Efficient Memory Management for Large Language Model Serving with PagedAttention</a> - paged KV memory and serving throughput.</li>
+<li><a href="https://arxiv.org/abs/2403.02310">Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve</a> - chunked prefill and stall-free scheduling.</li>
+<li><a href="https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin">DistServe</a> - phase disaggregation and goodput-oriented placement.</li>
+<li><a href="https://proceedings.mlr.press/v202/leviathan23a.html">Fast Inference from Transformers via Speculative Decoding</a> - exact speculative sampling.</li>
+<li><a href="https://papers.nips.cc/paper_files/paper/2024/file/724be4472168f31ba1c9ac630f15dec8-Paper-Conference.pdf">SGLang: Efficient Execution of Structured Language Model Programs</a> - radix prefix reuse and structured execution.</li>
+<li><a href="https://proceedings.mlr.press/v202/xiao23c.html">SmoothQuant</a> and <a href="https://proceedings.mlsys.org/paper_files/paper/2024/file/42a452cbafa9dd64e9ba4aa95cc1ef21-Paper-Conference.pdf">AWQ</a> - activation-aware quantization methods.</li>
+<li><a href="https://proceedings.mlsys.org/paper_files/paper/2024/hash/054de805fcceb78a201f5e9d53c85908-Abstract-Conference.html">Punica: Multi-Tenant LoRA Serving</a> - shared-base multi-adapter serving.</li>
+<li><a href="https://nvidia.github.io/TensorRT-LLM/latest/index.html">TensorRT-LLM Documentation</a> - maintained engine features, KV reuse, quantization, and deployment guidance.</li>
+<li><a href="https://github.com/ai-dynamo/dynamo">NVIDIA Dynamo</a>, <a href="https://github.com/LMCache/LMCache">LMCache</a>, <a href="https://github.com/llm-d/llm-d">llm-d</a>, and <a href="https://github.com/kvcache-ai/Mooncake">Mooncake</a> - maintained reference implementations for KV-aware routing, tiered cache storage, and prefill-decode disaggregation.</li>
+<li><a href="https://docs.mlcommons.org/inference/submission/">MLPerf Inference Documentation</a> - benchmark scenarios and reproducibility requirements.</li>
+</ul>
+<h2 id="final-inference-principle">Final Inference Principle<a class="headerlink" href="#final-inference-principle" title="Permanent link">¶</a></h2>
+<p>The next chapter applies the running service's KV and latency estimates to vLLM, SGLang, TensorRT LLM, and cache backends. It distinguishes implementation changes from workload changes when comparing engines.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="24-quantization-compression-and-adapter-serving.html"><small>← Previous</small>Quantization, Compression, and Adapter Serving</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><small>Next →</small>Serving Engines and Cache Backends in Practice</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

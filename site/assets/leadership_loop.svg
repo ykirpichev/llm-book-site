@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="273" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 273" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="273"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-273)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="273" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="222" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="260" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,520) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="241" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,482) scale(1,-1)">A decision binds evidence to constraints</text>
+			<rect x="18" y="229" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="141" width="113" height="62" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="55.82177734375" y="181.0" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,362) scale(1,-1)">Workload</text>
+			<text x="37.688085937500006" y="169.0" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,338) scale(1,-1)">version + population</text>
+			<text x="45.09731445312501" y="157.0" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,314) scale(1,-1)">quality definition</text>
+			<rect x="159" y="141" width="112" height="62" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="196.996435546875" y="181.0" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,362) scale(1,-1)">Evidence</text>
+			<text x="184.688427734375" y="169.0" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,338) scale(1,-1)">paired outcomes</text>
+			<text x="186.173876953125" y="157.0" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,314) scale(1,-1)">time + total cost</text>
+			<rect x="299" y="141" width="113" height="62" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="332.719775390625" y="181.0" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,362) scale(1,-1)">Constraints</text>
+			<text x="325.985205078125" y="169.0" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,338) scale(1,-1)">quality + latency</text>
+			<text x="319.38076171875" y="157.0" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,314) scale(1,-1)">authority + recovery</text>
+			<path d="M 131,172 L 159,172 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="159 172, 154.6121 174.3971, 154.6121 169.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 271,172 L 299,172 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="299 172, 294.6121 174.3971, 294.6121 169.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="159" y="53" width="253" height="45" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="211.00263671875" y="78.5" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,157) scale(1,-1)">Decision + scope + reversal condition</text>
+			<text x="201.7563232421875" y="66.5" style="font-family: Arial; font-size: 8.3px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,133) scale(1,-1)">Accept only candidates inside the feasible set</text>
+			<path d="M 355,141 L 355,98 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="355 98, 357.3971 102.3879, 352.6029 102.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<path d="M 159,75 L 74,75 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 74,75 L 74,141 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="74 141, 71.60287 136.6121, 76.39713 136.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="111" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,222) scale(1,-1)">new evidence</text>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Keep the full record reproducible even when the executive summary is short.</text>
+		</g>
+	</g>
+</svg>

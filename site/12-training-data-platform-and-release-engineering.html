@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Data Platform and Release Engineering · Engineering Large Language Models</title><meta name="description" content="Training Data Platform and Release Engineering. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/12-training-data-platform-and-release-engineering.html">
+<meta property="og:title" content="Training Data Platform and Release Engineering"><meta property="og:description" content="Training Data Platform and Release Engineering. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details open><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html" aria-current="page"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part II - Training Systems, Data, and Adaptation</div><article><header class="chapter-header"><p class="eyebrow">Chapter 12</p><h1>Training Data Platform and Release Engineering</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#data-pipeline-system-design">Data pipeline system design</a><ul>
+<li><a href="#logical-architecture">Logical architecture</a><ul>
+<li><a href="#1-acquisition-gateway">1. Acquisition gateway</a></li>
+<li><a href="#2-metadata-and-lineage-catalog">2. Metadata and lineage catalog</a></li>
+<li><a href="#3-distributed-transformation-plane">3. Distributed transformation plane</a></li>
+<li><a href="#4-index-and-feature-plane">4. Index and feature plane</a></li>
+<li><a href="#5-selection-and-mixture-plane">5. Selection and mixture plane</a></li>
+<li><a href="#6-tokenization-and-packing-plane">6. Tokenization and packing plane</a></li>
+<li><a href="#7-release-registry">7. Release registry</a></li>
+<li><a href="#8-consumption-and-feedback">8. Consumption and feedback</a></li>
+</ul>
+</li>
+<li><a href="#immutable-layers-and-materialization">Immutable layers and materialization</a></li>
+<li><a href="#idempotence-and-partial-reruns">Idempotence and partial reruns</a></li>
+<li><a href="#capacity-and-yield-example">Capacity and yield example</a></li>
+<li><a href="#shuffles-skew-and-backpressure">Shuffles, skew, and backpressure</a></li>
+<li><a href="#release-validation">Release validation</a></li>
+<li><a href="#deletion-incident-response-and-model-impact">Deletion, incident response, and model impact</a></li>
+<li><a href="#observability">Observability</a></li>
+</ul>
+</li>
+<li><a href="#end-to-end-design-speculative-decoding-data">End-to-end design: speculative-decoding data</a><ul>
+<li><a href="#1-contract">1. Contract</a></li>
+<li><a href="#2-acquisition-and-privacy">2. Acquisition and privacy</a></li>
+<li><a href="#3-generation">3. Generation</a></li>
+<li><a href="#4-verification">4. Verification</a></li>
+<li><a href="#5-balance-and-publish">5. Balance and publish</a></li>
+<li><a href="#6-feedback-loop">6. Feedback loop</a></li>
+</ul>
+</li>
+<li><a href="#production-readiness-checklist">Production readiness checklist</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>A data pipeline becomes a training platform when it can reproduce releases, absorb partial failure, enforce policy, explain examples, and connect every selected sequence to the models and evaluations that consumed it.</p></div>
+
+<h2 id="data-pipeline-system-design">Data pipeline system design<a class="headerlink" href="#data-pipeline-system-design" title="Permanent link">¶</a></h2>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/data_release.svg" width="430" height="310" alt="Immutable objects carry payloads; a lineage catalog records how they were acquired and transformed. Selection combines versioned features with policy and mixture rules, then publishes a manifest that identifies the training inputs." loading="lazy"></div><a class="figure-open" href="assets/data_release.svg">Open full diagram ↗</a><figcaption><p>Immutable objects carry payloads; a lineage catalog records how they were acquired and transformed. Selection combines versioned features with policy and mixture rules, then publishes a manifest that identifies the training inputs.</p></figcaption></figure>
+
+<p>At large scale, the architecture should make the correct path reproducible and the incorrect path visible. Separate immutable payloads, metadata and lineage, distributed transforms, indexes, scores, release manifests, and policy decisions.</p>
+<h3 id="logical-architecture">Logical architecture<a class="headerlink" href="#logical-architecture" title="Permanent link">¶</a></h3>
+<h4 id="1-acquisition-gateway">1. Acquisition gateway<a class="headerlink" href="#1-acquisition-gateway" title="Permanent link">¶</a></h4>
+<ul>
+<li>authenticates sources and records source contracts;</li>
+<li>assigns source-revision and raw-content IDs;</li>
+<li>applies size, media, malware, and decompression limits;</li>
+<li>writes immutable raw objects and acquisition envelopes.</li>
+</ul>
+<h4 id="2-metadata-and-lineage-catalog">2. Metadata and lineage catalog<a class="headerlink" href="#2-metadata-and-lineage-catalog" title="Permanent link">¶</a></h4>
+<ul>
+<li>stores source, rights, policy, schema, transform, and parent-child edges;</li>
+<li>supports forward and reverse impact queries;</li>
+<li>separates factual metadata from mutable review decisions.</li>
+</ul>
+<h4 id="3-distributed-transformation-plane">3. Distributed transformation plane<a class="headerlink" href="#3-distributed-transformation-plane" title="Permanent link">¶</a></h4>
+<ul>
+<li>parses, normalizes, segments, detects language, and extracts structure;</li>
+<li>uses idempotency key <code>(input_id, transform_version, config_hash)</code>;</li>
+<li>writes new immutable outputs rather than overwriting inputs.</li>
+</ul>
+<h4 id="4-index-and-feature-plane">4. Index and feature plane<a class="headerlink" href="#4-index-and-feature-plane" title="Permanent link">¶</a></h4>
+<ul>
+<li>exact-hash tables, MinHash/LSH indexes, evaluation fingerprints, embeddings, and model-based scores;</li>
+<li>versions every model, seed, tokenizer, and threshold;</li>
+<li>keeps expensive features reusable across release candidates.</li>
+</ul>
+<h4 id="5-selection-and-mixture-plane">5. Selection and mixture plane<a class="headerlink" href="#5-selection-and-mixture-plane" title="Permanent link">¶</a></h4>
+<ul>
+<li>applies policy eligibility, duplicate representative rules, quality weights, quotas, and deterministic sampling;</li>
+<li>produces a release manifest without copying payload bytes unnecessarily.</li>
+</ul>
+<h4 id="6-tokenization-and-packing-plane">6. Tokenization and packing plane<a class="headerlink" href="#6-tokenization-and-packing-plane" title="Permanent link">¶</a></h4>
+<ul>
+<li>pins tokenizer and packing policy;</li>
+<li>records example-to-sequence spans and loss masks;</li>
+<li>prevents protected boundaries or access classes from merging.</li>
+</ul>
+<h4 id="7-release-registry">7. Release registry<a class="headerlink" href="#7-release-registry" title="Permanent link">¶</a></h4>
+<ul>
+<li>stores manifest digest, shard digests, row and token statistics, lineage root, approvals, validation results, and supersession history;</li>
+<li>makes aliases such as <code>production-current</code> pointers to immutable versions, never mutable datasets.</li>
+</ul>
+<h4 id="8-consumption-and-feedback">8. Consumption and feedback<a class="headerlink" href="#8-consumption-and-feedback" title="Permanent link">¶</a></h4>
+<ul>
+<li>training jobs resolve a manifest digest and emit consumed-shard receipts;</li>
+<li>evaluations, incidents, and serving failures create new metadata or candidate records rather than modifying the old release.</li>
+</ul>
+<h3 id="immutable-layers-and-materialization">Immutable layers and materialization<a class="headerlink" href="#immutable-layers-and-materialization" title="Permanent link">¶</a></h3>
+<p>A useful organization is:</p>
+<ul>
+<li><strong>raw:</strong> source-faithful bytes and acquisition metadata;</li>
+<li><strong>parsed:</strong> structured documents with recoverable boundaries;</li>
+<li><strong>eligible:</strong> policy-approved, normalized records plus features;</li>
+<li><strong>candidate release:</strong> selected IDs, scores, weights, and split assignments;</li>
+<li><strong>published release:</strong> frozen manifest, tokenization, and validation report.</li>
+</ul>
+<p>Not every layer needs a full physical copy. Content-addressed objects and manifests can share unchanged payloads. But logical immutability matters: rerunning a parser must create a new version even if most output bytes match.</p>
+<h3 id="idempotence-and-partial-reruns">Idempotence and partial reruns<a class="headerlink" href="#idempotence-and-partial-reruns" title="Permanent link">¶</a></h3>
+<p>For transform <code>F_v</code>:</p>
+<p><code>output_id = H(input_id || F_v || config_hash || deterministic_seed)</code>.</p>
+<p>Encode this tuple unambiguously with a transform-identity type tag, as in the source-identity contract in Chapter 9; raw string concatenation is insufficient.</p>
+<p>A retry first checks whether that output already exists and verifies its digest. Generation identity includes generator checkpoint, decoding configuration, and per-record seed, but a seed alone does not guarantee identical outputs across execution backends. For nondeterministic transforms, use this identity as an idempotency key: publish one completed artifact atomically and retain its actual content digest. Retries reuse that artifact rather than silently replacing it with another sample.</p>
+<p>Partition work by stable input IDs rather than worker count so changing cluster size does not reshuffle identity. Store per-partition completion manifests. A failed 10,000-partition job should rerun failed partitions, not rewrite successful output.</p>
+<p>Idempotence does not imply semantic correctness. A broken normalizer can reproducibly corrupt every record; validation and version rollback are still required.</p>
+<h3 id="capacity-and-yield-example">Capacity and yield example<a class="headerlink" href="#capacity-and-yield-example" title="Permanent link">¶</a></h3>
+<p>Suppose acquisition begins with 100 million documents averaging 2 KiB of normalized text. Normalized payload alone is about 190.7 GiB. A 128-by-64-bit MinHash adds about 95.4 GiB before indexing.</p>
+<p>Assume stage yields:</p>
+<ul>
+<li>parse success: <code>0.95</code>;</li>
+<li>policy eligibility: <code>0.98</code>;</li>
+<li>quality selection: <code>0.60</code>;</li>
+<li>exact-dedup representatives: <code>0.90</code>;</li>
+<li>near-dedup representatives: <code>0.80</code>.</li>
+</ul>
+<p>Expected retained documents:</p>
+<p><code>100M * 0.95 * 0.98 * 0.60 * 0.90 * 0.80 ~= 40.2M</code>.</p>
+<p>This estimate sizes downstream scoring and tokenization. It is not a quality target: surprising yield changes should trigger investigation, not threshold adjustment to force the forecast.</p>
+<p>If parsing sustains 100,000 documents per second, ideal compute time is 1,000 seconds, but end-to-end time also includes object reads, skew, shuffle, index writes, retries, and stragglers. Quote both compute throughput and wall-clock critical path.</p>
+<h3 id="shuffles-skew-and-backpressure">Shuffles, skew, and backpressure<a class="headerlink" href="#shuffles-skew-and-backpressure" title="Permanent link">¶</a></h3>
+<p>Exact deduplication groups by content hash; LSH groups by band key; balancing groups by domains. Each creates a shuffle. Hot keys from empty documents, boilerplate, or one enormous source can overload reducers.</p>
+<p>Mitigations include:</p>
+<ul>
+<li>early quarantine of empty and low-information records;</li>
+<li>key salting with a second merge stage for hot buckets;</li>
+<li>size-aware partitioning;</li>
+<li>capped candidate postings and a separately audited overflow path;</li>
+<li>spillable external sorting;</li>
+<li>backpressure into acquisition rather than dropping records silently.</li>
+</ul>
+<p>Dropping failed or slow partitions biases the dataset toward easy-to-parse sources. Completeness metrics must include missing source partitions and retry exhaustion.</p>
+<h3 id="release-validation">Release validation<a class="headerlink" href="#release-validation" title="Permanent link">¶</a></h3>
+<p>Every release candidate should pass gates:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integrity</td>
+<td>Shard digests, schema validation, no missing partitions, deterministic sample replay</td>
+</tr>
+<tr>
+<td>Rights and policy</td>
+<td>Eligible source coverage, decision versions, unresolved-policy count</td>
+</tr>
+<tr>
+<td>Composition</td>
+<td>Documents, unique tokens, domains, languages, sources, time, lengths, and weights</td>
+</tr>
+<tr>
+<td>Deduplication</td>
+<td>Exact and near-duplicate rates, candidate recall audit, cluster-size tails</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>Score distributions, threshold precision, slice false-rejection audit</td>
+</tr>
+<tr>
+<td>Leakage</td>
+<td>Evaluation overlap by severity, source-family checks, private-registry scan</td>
+</tr>
+<tr>
+<td>Safety and privacy</td>
+<td>Classifier and sampled-review results, PII or secret handling</td>
+</tr>
+<tr>
+<td>Training behavior</td>
+<td>Small-pilot loss, capabilities, memorization, safety, and regressions</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>Manifest reconstruction, transform versions, seeds, tokenizer, and packing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compare every metric to the previous release with explicit tolerances. A row-count drop of 20 percent, disappearance of a language, or sudden rise in average quality score can all indicate a pipeline bug.</p>
+<h3 id="deletion-incident-response-and-model-impact">Deletion, incident response, and model impact<a class="headerlink" href="#deletion-incident-response-and-model-impact" title="Permanent link">¶</a></h3>
+<p>Deletion is a state transition, not an object-store command:</p>
+<ol>
+<li>receive and authenticate a source or subject request;</li>
+<li>resolve matching raw and logical identities;</li>
+<li>mark future-use eligibility false;</li>
+<li>traverse descendants and release memberships;</li>
+<li>invalidate indexes, caches, pending jobs, and derived manifests;</li>
+<li>publish replacement releases;</li>
+<li>identify affected checkpoints and downstream artifacts;</li>
+<li>apply the model governance policy and record completion.</li>
+</ol>
+<p>Removing data from future releases does not remove its influence from an existing model. Keep the model impact record separate: retraining, machine unlearning, access restriction, or documented residual exposure may be required by the applicable policy.</p>
+<p>For a quality or leakage incident, preserve the faulty release for forensics, revoke its production alias, and roll consumers back to the last approved immutable manifest. Overwriting the bad version destroys evidence.</p>
+<h3 id="observability">Observability<a class="headerlink" href="#observability" title="Permanent link">¶</a></h3>
+<p>Monitor:</p>
+<ul>
+<li>documents, bytes, and tokens entering and leaving every stage;</li>
+<li>yield and error code by source, language, parser, and worker version;</li>
+<li>duplicate cluster sizes and hot LSH buckets;</li>
+<li>quality-score drift and slice retention;</li>
+<li>contamination matches and evaluation-registry access;</li>
+<li>synthetic generation yield, verifier disagreement, and cost;</li>
+<li>mixture weights, expected epochs, and effective sample size;</li>
+<li>lineage edge completeness and deletion service-level objective;</li>
+<li>release-to-checkpoint consumption.</li>
+</ul>
+<p>Data bugs are often silent because a training job still receives valid tensors. Alert on distribution and lineage invariants, not only job failure.</p>
+<h2 id="end-to-end-design-speculative-decoding-data">End-to-end design: speculative-decoding data<a class="headerlink" href="#end-to-end-design-speculative-decoding-data" title="Permanent link">¶</a></h2>
+<p>Consider generating training data for a draft model used in speculative decoding. The draft should approximate the target model on the serving prompt distribution while being much cheaper to execute.</p>
+<h3 id="1-contract">1. Contract<a class="headerlink" href="#1-contract" title="Permanent link">¶</a></h3>
+<p>Each example contains:</p>
+<ul>
+<li>production-like prompt prefix and optional conversation state;</li>
+<li>target-model token distribution or sampled continuation under a pinned tokenizer;</li>
+<li>decoding configuration and target checkpoint;</li>
+<li>draft context limit and serving policy;</li>
+<li>provenance, privacy classification, and retention limit.</li>
+</ul>
+<p>The goal is not to imitate arbitrary teacher prose. It is to improve target-token agreement and downstream acceptance under the exact speculative algorithm.</p>
+<h3 id="2-acquisition-and-privacy">2. Acquisition and privacy<a class="headerlink" href="#2-acquisition-and-privacy" title="Permanent link">¶</a></h3>
+<p>Sample consented or otherwise permitted prompt traffic with stable event IDs and bounded retention. Remove secrets and disallowed content through explicit policy gates. Add curated rare shapes: long prefixes, code, multilingual text, tool syntax, and safety-sensitive prompts.</p>
+<p>Separate train, calibration, and final evaluation by user or conversation family and time. Do not let online acceptance metrics from the final holdout drive prompt generation repeatedly.</p>
+<h3 id="3-generation">3. Generation<a class="headerlink" href="#3-generation" title="Permanent link">¶</a></h3>
+<p>Run the pinned target model and store logits only when the training objective requires them; full-vocabulary logits are expensive. Alternatives include top-<code>m</code> logits plus residual mass, sampled target tokens, or online teacher inference. Record temperature and truncation because they change the target distribution.</p>
+<p>Generate counterfactual prompt variants only when privacy and semantic-validity checks pass. Synthetic prompts receive generator-family IDs and separate mixture accounting.</p>
+<h3 id="4-verification">4. Verification<a class="headerlink" href="#4-verification" title="Permanent link">¶</a></h3>
+<p>Verify tokenizer identity, finite logits, probability mass, sequence alignment, stop-token handling, and reproducibility. Replay a sample through the target checkpoint. Deduplicate prompt families and scan against private evaluations.</p>
+<p>The strongest downstream verifier is an offline speculative-decoding simulation that measures:</p>
+<ul>
+<li>target acceptance rate by proposed position;</li>
+<li>accepted tokens per target call;</li>
+<li>draft and target latency;</li>
+<li>distributional correctness of the final sampler;</li>
+<li>slice regressions and worst-case tails.</li>
+</ul>
+<h3 id="5-balance-and-publish">5. Balance and publish<a class="headerlink" href="#5-balance-and-publish" title="Permanent link">¶</a></h3>
+<p>Weight examples toward the serving prompt distribution, with floors for rare high-cost failures and caps on user, template, source, and synthetic family. Report effective epochs and ESS. Publish a manifest binding prompts, target outputs, tokenizer, objective, weights, and verification results.</p>
+<h3 id="6-feedback-loop">6. Feedback loop<a class="headerlink" href="#6-feedback-loop" title="Permanent link">¶</a></h3>
+<p>After deployment, join acceptance and latency telemetry back to coarse, privacy-safe slices. Add failure examples to the next candidate release, not directly to the training set. Require a fresh holdout gate before replacing the draft.</p>
+<h2 id="production-readiness-checklist">Production readiness checklist<a class="headerlink" href="#production-readiness-checklist" title="Permanent link">¶</a></h2>
+<p>Before publishing a training dataset, verify:</p>
+<ul>
+<li><strong>contract:</strong> intended use, unit, tokenizer, rights, policy, retention, and owners;</li>
+<li><strong>identity:</strong> source revision, raw and normalized hashes, duplicate and family IDs;</li>
+<li><strong>transforms:</strong> pinned code, models, configs, random seeds, and resource limits;</li>
+<li><strong>lineage:</strong> forward and reverse impact queries across synthetic and packed descendants;</li>
+<li><strong>quality:</strong> label rubric, calibration, threshold operating point, bias and adversarial audits;</li>
+<li><strong>leakage:</strong> frozen evaluation registry, multi-layer scan, split families, and residual risk;</li>
+<li><strong>synthetic:</strong> generator/verifier independence, false-accept estimate, yield, novelty, and recursion depth;</li>
+<li><strong>mixture:</strong> token-level weights, constraints, reuse caps, expected epochs, and ESS;</li>
+<li><strong>release:</strong> immutable manifest, digests, validation report, rollback pointer, and approvals;</li>
+<li><strong>operations:</strong> partial reruns, backpressure, deletion, incident response, cost, and monitoring.</li>
+</ul>
+<p>A release platform earns trust when its artifacts support these claims through deletion, contamination, partial failure, and a changed mixture.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="11-synthetic-data-and-mixture-design.html"><small>← Previous</small>Synthetic Data and Mixture Design</a><a href="13-applied-data-system-casework.html"><small>Next →</small>Applied Data-System Casework</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

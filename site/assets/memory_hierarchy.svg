@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="310" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 310" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="310"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-310)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="310" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="259" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="297" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,594) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="278" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,556) scale(1,-1)">Memory scope determines locality and lifetime</text>
+			<rect x="18" y="266" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="244" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,488) scale(1,-1)">Storage</text>
+			<text x="165" y="244" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,488) scale(1,-1)">Sharing scope</text>
+			<text x="292" y="244" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,488) scale(1,-1)">Typical contents</text>
+			<rect x="18" y="199" width="394" height="28" rx="3" ry="3" style="stroke: rgb(98%,92%,90%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<rect x="18" y="199" width="3" height="28" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<text x="27" y="209" style="font-family: Arial; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,418) scale(1,-1)">REGISTERS</text>
+			<text x="165" y="209" style="font-family: Arial; font-size: 7.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,418) scale(1,-1)">thread</text>
+			<text x="292" y="209" style="font-family: Arial; font-size: 7.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,418) scale(1,-1)">live scalar / accumulator</text>
+			<rect x="18" y="164" width="394" height="28" rx="3" ry="3" style="stroke: rgb(98%,94%,85%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<rect x="18" y="164" width="3" height="28" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<text x="27" y="174" style="font-family: Arial; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">SHARED MEMORY</text>
+			<text x="165" y="174" style="font-family: Arial; font-size: 7.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">block / cluster contract</text>
+			<text x="292" y="174" style="font-family: Arial; font-size: 7.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">staged tiles + barriers</text>
+			<rect x="18" y="129" width="394" height="28" rx="3" ry="3" style="stroke: rgb(89%,95%,95%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="18" y="129" width="3" height="28" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="27" y="139" style="font-family: Arial; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,278) scale(1,-1)">L2 CACHE</text>
+			<text x="165" y="139" style="font-family: Arial; font-size: 7.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,278) scale(1,-1)">device</text>
+			<text x="292" y="139" style="font-family: Arial; font-size: 7.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,278) scale(1,-1)">hardware-managed reuse</text>
+			<rect x="18" y="94" width="394" height="28" rx="3" ry="3" style="stroke: rgb(89%,95%,95%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="18" y="94" width="3" height="28" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="27" y="104" style="font-family: Arial; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,208) scale(1,-1)">HBM</text>
+			<text x="165" y="104" style="font-family: Arial; font-size: 7.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,208) scale(1,-1)">device allocation</text>
+			<text x="292" y="104" style="font-family: Arial; font-size: 7.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,208) scale(1,-1)">weights + KV + workspace</text>
+			<rect x="18" y="59" width="394" height="28" rx="3" ry="3" style="stroke: rgb(98%,92%,90%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<rect x="18" y="59" width="3" height="28" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<text x="27" y="69" style="font-family: Arial; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,138) scale(1,-1)">HOST / REMOTE</text>
+			<text x="165" y="69" style="font-family: Arial; font-size: 7.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,138) scale(1,-1)">transfer boundary</text>
+			<text x="292" y="69" style="font-family: Arial; font-size: 7.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,138) scale(1,-1)">staging + offload</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">Scope bands are categorical; their widths do not encode bandwidth or capacity.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Cache/shared-memory organization and cluster support are architecture-specific.</text>
+		</g>
+	</g>
+</svg>

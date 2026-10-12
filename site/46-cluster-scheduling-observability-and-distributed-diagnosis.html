@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluster Scheduling, Observability, and Distributed Diagnosis · Engineering Large Language Models</title><meta name="description" content="Cluster Scheduling, Observability, and Distributed Diagnosis. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/46-cluster-scheduling-observability-and-distributed-diagnosis.html">
+<meta property="og:title" content="Cluster Scheduling, Observability, and Distributed Diagnosis"><meta property="og:description" content="Cluster Scheduling, Observability, and Distributed Diagnosis. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details open><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html" aria-current="page"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part V - Distributed ML Systems</div><article><header class="chapter-header"><p class="eyebrow">Chapter 46</p><h1>Cluster Scheduling, Observability, and Distributed Diagnosis</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#job-specification-and-rendezvous">Job specification and rendezvous</a></li>
+<li><a href="#gang-scheduling-and-placement">Gang scheduling and placement</a></li>
+<li><a href="#admission-and-quotas">Admission and quotas</a></li>
+<li><a href="#step-time-decomposition">Step-time decomposition</a></li>
+<li><a href="#attribute-exposed-communication-with-a-max-plus-recurrence">Attribute exposed communication with a max-plus recurrence</a></li>
+<li><a href="#rank-synchronous-observability">Rank-synchronous observability</a></li>
+<li><a href="#straggler-diagnosis">Straggler diagnosis</a></li>
+<li><a href="#hang-and-desynchronization-debugging">Hang and desynchronization debugging</a></li>
+<li><a href="#network-and-hardware-isolation">Network and hardware isolation</a></li>
+<li><a href="#reproducibility-and-semantic-identity">Reproducibility and semantic identity</a></li>
+<li><a href="#end-to-end-design-method">End-to-end design method</a></li>
+<li><a href="#production-readiness-checklist">Production readiness checklist</a></li>
+<li><a href="#design-exercises">Design Exercises</a></li>
+<li><a href="#worked-solutions">Worked Solutions</a><ul>
+<li><a href="#1-topology-aware-scheduling">1. Topology-aware scheduling</a></li>
+<li><a href="#2-network-versus-arrival-skew">2. Network versus arrival skew</a></li>
+<li><a href="#3-flight-recorder">3. Flight recorder</a></li>
+<li><a href="#4-semantic-identity">4. Semantic identity</a></li>
+<li><a href="#5-scaling-versus-valid-model">5. Scaling versus valid model</a></li>
+<li><a href="#6-regression-diagnosis">6. Regression diagnosis</a></li>
+</ul>
+</li>
+<li><a href="#diagnose-the-earliest-divergence-not-the-last-timeout">Diagnose the earliest divergence, not the last timeout</a></li>
+<li><a href="#further-study-and-primary-references">Further Study and Primary References</a></li>
+<li><a href="#final-distributed-systems-principle">Final Distributed Systems Principle</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>A distributed job is a coordinated tenant of accelerators, network, storage, CPUs, and control-plane services. Production performance depends on placement, reproducibility, and the ability to identify the first rank or resource that diverges.</p></div>
+
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/system_design.svg" width="430" height="302" alt="The distributed system has a control loop: placement and policy shape execution; telemetry, failures, and checkpoints feed the next scheduling decision." loading="lazy"></div><a class="figure-open" href="assets/system_design.svg">Open full diagram ↗</a><figcaption><p>The distributed system has a control loop: placement and policy shape execution; telemetry, failures, and checkpoints feed the next scheduling decision.</p></figcaption></figure>
+
+<h2 id="job-specification-and-rendezvous">Job specification and rendezvous<a class="headerlink" href="#job-specification-and-rendezvous" title="Permanent link">¶</a></h2>
+<p>A reproducible job specification binds:</p>
+<ul>
+<li>code and container or environment digest;</li>
+<li>model architecture, data, tokenizer, and training recipe versions;</li>
+<li>world size and every parallel degree;</li>
+<li>rank-to-device and group mapping policy;</li>
+<li>network, storage, CPU, and memory requirements;</li>
+<li>checkpoint input/output and recovery policy;</li>
+<li>retry, timeout, priority, and preemption semantics;</li>
+<li>observability and security configuration.</li>
+</ul>
+<p>Rendezvous assigns one membership epoch and rank mapping. Every process must agree before communicator creation. Reusing stale addresses or allowing two epochs to write the same checkpoint namespace can corrupt a run.</p>
+<p>The control plane should fence old workers with leases or epochs. A restarted rank is not allowed to join an existing synchronous group casually; the whole group transitions through a supported recovery protocol.</p>
+<h2 id="gang-scheduling-and-placement">Gang scheduling and placement<a class="headerlink" href="#gang-scheduling-and-placement" title="Permanent link">¶</a></h2>
+<p>Synchronous jobs need all required ranks, so gang scheduling avoids holding partial allocations that cannot progress. Large rigid gangs can wait behind fragmented free GPUs even when aggregate capacity is sufficient.</p>
+<p>Topology-aware placement chooses nodes and rails that satisfy the communication plan. Pack latency-sensitive TP groups tightly; place DP groups to exploit network bandwidth; avoid sharing oversubscribed links with another communication-heavy job when the scheduler can see that demand.</p>
+<p>Placement objectives include:</p>
+<ul>
+<li>expected step time and variance;</li>
+<li>queue delay and fragmentation;</li>
+<li>failure-domain spread or concentration;</li>
+<li>locality to data/checkpoints;</li>
+<li>power, cooling, and maintenance constraints;</li>
+<li>preemption and replacement availability.</li>
+</ul>
+<p>Packing one job into a small failure domain improves communication but a single failure loses more of its ranks. Spreading replicas improves fault isolation but may cross slower links. Make the trade explicit.</p>
+<h2 id="admission-and-quotas">Admission and quotas<a class="headerlink" href="#admission-and-quotas" title="Permanent link">¶</a></h2>
+<p>Reserve accelerators, host memory, network injection, storage bandwidth, and checkpoint capacity. GPU count alone permits too many jobs to saturate a shared filesystem or fabric.</p>
+<p>Tenant quotas can be expressed in accelerator time, priority-weighted queue share, or reserved pools. Backfilling short jobs improves utilization if it cannot delay reserved starts. Preemption needs a checkpoint or restart-cost model; killing a job just before its next durable point wastes more than its nominal GPU time.</p>
+<p>Use predicted checkpoint and startup duration in scheduling. A large job that needs thirty minutes to restore should not be repeatedly preempted for brief capacity gaps.</p>
+<h2 id="step-time-decomposition">Step-time decomposition<a class="headerlink" href="#step-time-decomposition" title="Permanent link">¶</a></h2>
+<p>Measure each step as a distributed critical path:</p>
+<p><code>input -&gt; forward -&gt; backward -&gt; optimizer -&gt; checkpoint/eval boundaries</code></p>
+<p>Within it, separate compute kernels, exposed collectives, rank arrival skew, pipeline idle, host gaps, memory stalls, and storage. The maximum rank determines synchronous step time, but the earliest divergence often occurs before the maximum event.</p>
+<p>Report tokens or samples per second, model FLOP utilization with a declared FLOP convention, scaling efficiency, and time-to-valid-model. FLOP utilization can look low because of sparse experts, recomputation, padding, or a mismatched numerator; define what counts.</p>
+<h2 id="attribute-exposed-communication-with-a-max-plus-recurrence">Attribute exposed communication with a max-plus recurrence<a class="headerlink" href="#attribute-exposed-communication-with-a-max-plus-recurrence" title="Permanent link">¶</a></h2>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/collective_readiness.svg" width="430" height="256" alt="A derived schedule for two buckets: six milliseconds of communication service expose only two milliseconds after backward. Accelerating bucket 1 cannot remove bucket 2&#x27;s readiness dependency." loading="lazy"></div><a class="figure-open" href="assets/collective_readiness.svg">Open full diagram ↗</a><figcaption><p>A derived schedule for two buckets: six milliseconds of communication service expose only two milliseconds after backward. Accelerating bucket 1 cannot remove bucket 2's readiness dependency.</p></figcaption></figure>
+
+<p>For collective bucket <code>k</code>, let <code>a_rk</code> be rank <code>r</code>'s local readiness time. With one serialized communication resource and aligned clocks, define <code>a_k=max_r a_rk</code>, <code>s_k=max(a_k,e_(k-1))</code>, and <code>e_k=s_k+c_k</code>, where <code>c_k</code> is the collective service time. If backward compute ends at <code>B</code>, the exposed tail is <code>max(0,e_last-B)</code> under this model.</p>
+<p>Consider two buckets ready globally at 2 and 7 ms, each with 3 ms service, and backward ending at 8 ms. Communication finishes at 5 and 10 ms; the exposed tail is 2 ms, although total communication service is 6 ms. Making the first bucket faster does not move the second bucket's 7 ms readiness constraint. Making a late rank ready earlier can reduce the tail without changing link bandwidth.</p>
+<p>Real implementations can pipeline chunks, overlap communicators, and contend with compute, so use this as a trace interpretation model rather than a universal NCCL timing formula. Cross-host timestamps require clock alignment or a causal reconstruction. A large duration measured from one rank's early collective entry may include arrival skew; compare per-rank readiness before labeling the interconnect slow.</p>
+<h2 id="rank-synchronous-observability">Rank-synchronous observability<a class="headerlink" href="#rank-synchronous-observability" title="Permanent link">¶</a></h2>
+<p>Useful telemetry includes:</p>
+<ul>
+<li>global step, microbatch, pipeline slot, and membership epoch;</li>
+<li>rank coordinates and host/device/link identity;</li>
+<li>collective sequence number, group, type, bytes, start, and completion;</li>
+<li>kernel and data-loader spans;</li>
+<li>allocator and activation peak memory;</li>
+<li>expert load and context/pipeline balance;</li>
+<li>checkpoint stage and storage throughput;</li>
+<li>hardware errors, throttling, and network counters.</li>
+</ul>
+<p>Align clocks or use logical sequence IDs. Wall-clock traces from unsynchronized hosts can invert causality. Aggregate percentiles without losing per-rank maxima and identities.</p>
+<p>Control cardinality: ranks and steps belong in traces or bounded debug logs, while durable metrics aggregate by job, stage, node class, and group. During an incident, promote sampled detail for the affected job.</p>
+<h2 id="straggler-diagnosis">Straggler diagnosis<a class="headerlink" href="#straggler-diagnosis" title="Permanent link">¶</a></h2>
+<p>A slow step can originate from:</p>
+<ul>
+<li>data or CPU preprocessing on one rank;</li>
+<li>a long kernel due to shape, thermal throttling, or memory fault;</li>
+<li>pipeline stage imbalance;</li>
+<li>expert routing skew;</li>
+<li>collective transport or link errors;</li>
+<li>another job contending for NIC or storage;</li>
+<li>host scheduling and progress-thread delay.</li>
+</ul>
+<p>Find the earliest event whose start or completion diverges. A late collective start indicates upstream skew; aligned starts with a late completion indicate communication or one rank failing to progress. Compare the slow rank with its physical neighbors and logical peers.</p>
+<p>Do not begin by averaging. The mean rank is not on the critical path.</p>
+<h2 id="hang-and-desynchronization-debugging">Hang and desynchronization debugging<a class="headerlink" href="#hang-and-desynchronization-debugging" title="Permanent link">¶</a></h2>
+<p>For each communicator, capture a bounded flight recorder of collective sequence, operation, tensor metadata, stream, completion state, and call stack. On timeout, gather snapshots from all reachable ranks.</p>
+<p>Look for:</p>
+<ul>
+<li>a sequence present on some ranks but absent on another;</li>
+<li>the same sequence with mismatched operation or count;</li>
+<li>ranks blocked before the communicator;</li>
+<li>a prior device error;</li>
+<li>cyclic waits across multiple communicators;</li>
+<li>stale membership or duplicate rank.</li>
+</ul>
+<p>Reproduce with synchronization checks and smaller scale if timing permits, but remember that added barriers can hide races. Preserve the original flight recorder first.</p>
+<h2 id="network-and-hardware-isolation">Network and hardware isolation<a class="headerlink" href="#network-and-hardware-isolation" title="Permanent link">¶</a></h2>
+<p>Run layered tests:</p>
+<ol>
+<li>single-device kernel and memory health;</li>
+<li>pairwise device links within a node;</li>
+<li>local collectives;</li>
+<li>GPU-to-NIC and host affinity;</li>
+<li>pairwise inter-node paths by rail;</li>
+<li>collective benchmarks on the exact group;</li>
+<li>application replay with competing traffic.</li>
+</ol>
+<p>Quarantine nodes or links that show repeated correctable errors, bandwidth cliffs, or timeouts. A retry that lands on the same bad path is not recovery.</p>
+<p>Firmware, drivers, runtime, collective library, and topology discovery form a compatibility set. Canary infrastructure changes on representative distributed jobs, not only single-GPU tests.</p>
+<h2 id="reproducibility-and-semantic-identity">Reproducibility and semantic identity<a class="headerlink" href="#reproducibility-and-semantic-identity" title="Permanent link">¶</a></h2>
+<p>Record model, tokenizer, data snapshot, packing, optimizer, precision, kernels, collective library, topology, parallel plan, checkpoint manifest, and membership history. Two jobs with the same source commit can differ because container, data order, or group layout changed.</p>
+<p>Bitwise reproducibility across rank counts is often impractical due to reduction order and random mapping. Define the promised level: exact same-plan replay, numerical tolerance, or statistical training equivalence. Deterministic modes can cost performance and still require deterministic data and kernels.</p>
+<h2 id="end-to-end-design-method">End-to-end design method<a class="headerlink" href="#end-to-end-design-method" title="Permanent link">¶</a></h2>
+<p>Use the plan-evaluation measurements from <strong>Pipeline Parallelism and Hybrid Plans</strong> to prune candidates before autotuning. Change one parallel axis at a time where possible; map each candidate's groups onto the actual topology and compare peak per-rank memory, exposed collectives, and recovery cost. The table below collects the evidence required for release.</p>
+<h2 id="production-readiness-checklist">Production readiness checklist<a class="headerlink" href="#production-readiness-checklist" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fit</td>
+<td>Peak per-rank memory with allocator and failure reserve</td>
+</tr>
+<tr>
+<td>Compute</td>
+<td>Local shapes, achieved kernels, recomputation cost</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Bytes, groups, topology paths, overlap, tail ranks</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td>Pipeline/accumulation semantics, bubble, imbalance</td>
+</tr>
+<tr>
+<td>Correctness</td>
+<td>Cross-rank invariants, numerical tests, deterministic contract</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Atomic checkpoints, resharded restore, fault drills</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>Placement, quotas, alerts, flight recorder, runbooks</td>
+</tr>
+<tr>
+<td>Economics</td>
+<td>Queue plus run time, recovery-adjusted cost, useful output</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
+<ol>
+<li>Design topology-aware scheduling for several competing large training jobs.</li>
+<li>How do you distinguish a network slowdown from rank arrival skew?</li>
+<li>Design a flight recorder for distributed collective hangs.</li>
+<li>What should be included in distributed job semantic identity?</li>
+<li>Compare strong-scaling efficiency with time-to-valid-model as objectives.</li>
+<li>Walk through the first hour of diagnosing a 5 percent intermittent step-time regression.</li>
+</ol>
+<h2 id="worked-solutions">Worked Solutions<a class="headerlink" href="#worked-solutions" title="Permanent link">¶</a></h2>
+<h3 id="1-topology-aware-scheduling">1. Topology-aware scheduling<a class="headerlink" href="#1-topology-aware-scheduling" title="Permanent link">¶</a></h3>
+<p>Collect each job's process-group graph, bandwidth/latency demand, gang size, duration, checkpoint/startup cost, and failure policy. Pack TP and other latency-sensitive groups into fast fabric domains, place cross-node groups across sufficient rails, and account for shared storage/NIC contention. Use gang admission, reservations, backfill that cannot delay starts, and preemption based on recoverable work. Balance communication locality against failure-domain and fragmentation cost.</p>
+<h3 id="2-network-versus-arrival-skew">2. Network versus arrival skew<a class="headerlink" href="#2-network-versus-arrival-skew" title="Permanent link">¶</a></h3>
+<p>Record per-rank collective enqueue/start and completion using logical sequence IDs. If one rank starts late and peers wait, inspect that rank's preceding input, kernel, pipeline, expert, or host work. If starts align but completion stretches, inspect link/NIC counters, route, contention, transport retries, and progress. Compare the same group/message size across healthy nodes and a topology-matched microbenchmark. The collective span alone cannot separate the cases.</p>
+<h3 id="3-flight-recorder">3. Flight recorder<a class="headerlink" href="#3-flight-recorder" title="Permanent link">¶</a></h3>
+<p>Maintain a bounded per-process-group ring buffer containing membership epoch, communicator ID, sequence number, operation, tensor count/dtype, stream, enqueue/completion timestamps, and call stack. On timeout or signal, persist local buffers and aggregate reachable ranks. The analyzer finds missing sequences, mismatched operations/counts, earliest uncompleted calls, prior device errors, and cycles across communicators. Keep overhead bounded and redact data values.</p>
+<h3 id="4-semantic-identity">4. Semantic identity<a class="headerlink" href="#4-semantic-identity" title="Permanent link">¶</a></h3>
+<p>Bind code/container, model architecture, tokenizer, data snapshot and order, optimizer/scheduler, precision/loss scaling, random seeds and policy, kernels and collective runtime, complete parallel layout/topology, membership epochs, and checkpoint manifest. Add training recipe and evaluation version. A source commit or weight checksum alone cannot explain user-visible or optimization behavior.</p>
+<h3 id="5-scaling-versus-valid-model">5. Scaling versus valid model<a class="headerlink" href="#5-scaling-versus-valid-model" title="Permanent link">¶</a></h3>
+<p>Strong-scaling efficiency measures step-speed gain as devices increase at fixed work. It can reward a fragile plan with high checkpoint cost, changed batch semantics, long queue/startup, or poor recovery. Time-to-valid-model includes queueing, data, evaluation, checkpoint pause, lost work, failures, and quality convergence. Use component scaling to diagnose efficiency, but choose plans by recovery-adjusted cost and time to the accepted artifact.</p>
+<h3 id="6-regression-diagnosis">6. Regression diagnosis<a class="headerlink" href="#6-regression-diagnosis" title="Permanent link">¶</a></h3>
+<p>Confirm version, workload, topology, and measurement changes; compare the same step and shape buckets. Split the regression into input, kernels, exposed collectives, arrival skew, pipeline idle, optimizer, and checkpoint interference. Identify affected ranks/nodes/rails and earliest divergence from synchronized traces. Check hardware throttling/errors and competing jobs, run topology-matched collectives, bisect software/configuration, and mitigate by quarantining or rollback while preserving evidence.</p>
+<h2 id="diagnose-the-earliest-divergence-not-the-last-timeout">Diagnose the earliest divergence, not the last timeout<a class="headerlink" href="#diagnose-the-earliest-divergence-not-the-last-timeout" title="Permanent link">¶</a></h2>
+<p>A synthetic three-rank trace illustrates the causal order: at t=0 all ranks begin step 200; at t=12 ms rank 1 enters data decoding for an unusually large sample; at t=18 ms ranks 0 and 2 enter collective sequence 81; at t=118 ms they report a collective timeout; rank 1 has not entered sequence 81. The timeout identifies the waiting ranks, while the earliest divergence is rank 1's input path. Increasing the collective timeout may reduce alarms while retaining the throughput defect.</p>
+<p>If instead rank 1 entered collective 82 with a different tensor shape, investigate control-flow or bucket-order mismatch. Record rank, step, collective sequence, shape, and readiness timestamps together. Neither case follows from aggregate GPU utilization alone.</p>
+<h2 id="further-study-and-primary-references">Further Study and Primary References<a class="headerlink" href="#further-study-and-primary-references" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html">NCCL User Guide</a> - collective semantics, communicators, topology, and runtime behavior.</li>
+<li><a href="https://docs.pytorch.org/docs/stable/distributed.html">PyTorch Distributed Documentation</a> - process groups, collectives, and debugging controls.</li>
+<li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html">DistributedDataParallel</a> and <a href="https://docs.pytorch.org/docs/stable/fsdp.html">FullyShardedDataParallel</a> - replicated and sharded execution contracts.</li>
+<li><a href="https://doi.org/10.1109/SC41405.2020.00024">ZeRO</a> - optimizer, gradient, and parameter-state sharding.</li>
+<li><a href="https://arxiv.org/abs/1909.08053">Megatron-LM</a> and <a href="https://arxiv.org/abs/2104.04473">Efficient Large-Scale Language Model Training</a> - tensor, pipeline, and composed parallelism.</li>
+<li><a href="https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html">Megatron Core Parallelism Guide</a> and <a href="https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/features/context_parallel.html">Context Parallelism</a> - maintained parallel layouts and long-context execution.</li>
+<li><a href="https://papers.nips.cc/paper_files/paper/2019/hash/093f65e080a295f8076b1c5722a46aa2-Abstract.html">GPipe</a> - microbatch pipeline parallelism.</li>
+<li><a href="https://arxiv.org/abs/2006.16668">GShard</a> and <a href="https://www.jmlr.org/beta/papers/v23/21-0998.html">Switch Transformers</a> - sparse expert routing and scaling.</li>
+<li><a href="https://docs.pytorch.org/docs/stable/distributed.checkpoint.html">PyTorch Distributed Checkpoint</a> - parallel save/load and resharded restore.</li>
+<li><a href="https://docs.pytorch.org/tutorials/unstable/flight_recorder_tutorial.html">PyTorch Flight Recorder</a> - collective hang and desynchronization diagnosis.</li>
+<li><a href="https://docs.vllm.ai/en/v0.16.0/serving/context_parallel_deployment/">vLLM Context Parallel Deployment</a> - maintained distinction between prefill and decode context parallelism, algorithms, and deployment guidance.</li>
+<li><a href="https://github.com/vllm-project/vllm/blob/252ed876214a0a01a6d0ce93bb5bbe77685a4160/vllm/config/parallel.py">vLLM Parallel Configuration</a> and <a href="https://github.com/vllm-project/vllm/blob/252ed876214a0a01a6d0ce93bb5bbe77685a4160/vllm/distributed/parallel_state.py">Parallel-State Source</a> - revision checked September 7, 2026, including combined PCP/TP/DCP geometry; distinguish this from the older deployment guide's no-PCP examples.</li>
+</ul>
+<h2 id="final-distributed-systems-principle">Final Distributed Systems Principle<a class="headerlink" href="#final-distributed-systems-principle" title="Permanent link">¶</a></h2>
+<p>Part VI now develops application architecture, then the streaming algorithms and telemetry service used to locate divergent ranks and requests. The optional streaming companion supplies additional reference material. Across these systems, outputs, state ownership, and recovery remain explicit contracts.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><small>← Previous</small>Distributed Checkpoints, Recovery, and Elasticity</a><a href="part-06.html"><small>Next →</small>Part VI - Application Architecture and Verification</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

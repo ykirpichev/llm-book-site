@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="287" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 287" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="287"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-287)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="287" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="236" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="274" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,548) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="255" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,510) scale(1,-1)">Partition the axis that owns the bottleneck</text>
+			<rect x="18" y="243" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="224" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,448) scale(1,-1)">DATA</text>
+			<rect x="112" y="217" width="13" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="129" y="217" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="146" y="217" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="163" y="217" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="196" y="229" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,458) scale(1,-1)">batch rows</text>
+			<text x="196" y="216" style="font-family: Arial; font-size: 7.6px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,432) scale(1,-1)">gradient reduction</text>
+			<text x="18" y="189" style="font-family: Arial; font-size: 8px;fill: rgb(65%,41%,6%); stroke:none;" transform="translate(0,378) scale(1,-1)">TENSOR</text>
+			<rect x="112" y="182" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="129" y="182" width="13" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<rect x="146" y="182" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="163" y="182" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="196" y="194" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,388) scale(1,-1)">channels / weights</text>
+			<text x="196" y="181" style="font-family: Arial; font-size: 7.6px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,362) scale(1,-1)">partial-output reduction</text>
+			<text x="18" y="154" style="font-family: Arial; font-size: 8px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,308) scale(1,-1)">PIPELINE</text>
+			<rect x="112" y="147" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="129" y="147" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="146" y="147" width="13" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<rect x="163" y="147" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="196" y="159" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,318) scale(1,-1)">layer ranges</text>
+			<text x="196" y="146" style="font-family: Arial; font-size: 7.6px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,292) scale(1,-1)">activation + gradient messages</text>
+			<text x="18" y="119" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,238) scale(1,-1)">CONTEXT</text>
+			<rect x="112" y="112" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="129" y="112" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="146" y="112" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="163" y="112" width="13" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="196" y="124" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,248) scale(1,-1)">token positions</text>
+			<text x="196" y="111" style="font-family: Arial; font-size: 7.6px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,222) scale(1,-1)">K/V exchange or state merge</text>
+			<text x="18" y="84" style="font-family: Arial; font-size: 8px;fill: rgb(65%,41%,6%); stroke:none;" transform="translate(0,168) scale(1,-1)">EXPERT</text>
+			<rect x="112" y="77" width="13" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<rect x="129" y="77" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="146" y="77" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="163" y="77" width="13" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="196" y="89" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,178) scale(1,-1)">expert ownership</text>
+			<text x="196" y="76" style="font-family: Arial; font-size: 7.6px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,152) scale(1,-1)">dispatch + weighted return</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">A highlighted partition belongs to one rank; each axis changes a different tensor.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Compose groups only after accounting for communication and peak live memory.</text>
+		</g>
+	</g>
+</svg>

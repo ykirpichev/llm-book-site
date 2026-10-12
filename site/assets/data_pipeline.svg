@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="300" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 300" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="300"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-300)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="300" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="249" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="287" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,574) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="268" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,536) scale(1,-1)">One record, four versioned representations</text>
+			<rect x="18" y="256" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="207" style="font-family: Arial; font-size: 9px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,414) scale(1,-1)">01</text>
+			<rect x="62" y="197" width="155" height="32" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="118.7255859375" y="210.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,420) scale(1,-1)">Raw bytes</text>
+			<text x="239" y="208" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,416) scale(1,-1)">source + digest</text>
+			<path d="M 139,197 L 139,186 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="139 186, 141.3971 190.3879, 136.6029 190.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="164" style="font-family: Arial; font-size: 9px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,328) scale(1,-1)">02</text>
+			<rect x="62" y="154" width="155" height="32" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="113.35458984374999" y="167.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,334) scale(1,-1)">Parsed fields</text>
+			<text x="239" y="165" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,330) scale(1,-1)">offsets + schema</text>
+			<path d="M 139,154 L 139,143 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="139 143, 141.3971 147.3879, 136.6029 147.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="121" style="font-family: Arial; font-size: 9px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,242) scale(1,-1)">03</text>
+			<rect x="62" y="111" width="155" height="32" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="107.98974609375" y="124.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,248) scale(1,-1)">Eligible records</text>
+			<text x="239" y="122" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,244) scale(1,-1)">scores + weights</text>
+			<path d="M 139,111 L 139,100 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="139 100, 141.3971 104.3879, 136.6029 104.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="78" style="font-family: Arial; font-size: 9px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,156) scale(1,-1)">04</text>
+			<rect x="62" y="68" width="155" height="32" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="101.91123046874999" y="81.0" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,162) scale(1,-1)">Packed sequences</text>
+			<text x="239" y="79" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,158) scale(1,-1)">IDs + masks</text>
+			<rect x="18" y="33" width="394" height="19" rx="3" ry="3" style="stroke: rgb(98%,92%,90%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="26" y="39" style="font-family: Arial; font-size: 8.4px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,78) scale(1,-1)">Policy and lineage accompany every representation.</text>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">A transformation creates a new version; the source identity remains traceable.</text>
+		</g>
+	</g>
+</svg>

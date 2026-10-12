@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling, Structured Output, and Speculative Decoding · Engineering Large Language Models</title><meta name="description" content="Sampling, Structured Output, and Speculative Decoding. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/22-sampling-structured-output-and-speculative-decoding.html">
+<meta property="og:title" content="Sampling, Structured Output, and Speculative Decoding"><meta property="og:description" content="Sampling, Structured Output, and Speculative Decoding. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details open><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html" aria-current="page"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part III - LLM Inference Systems</div><article><header class="chapter-header"><p class="eyebrow">Chapter 22</p><h1>Sampling, Structured Output, and Speculative Decoding</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#the-token-selection-pipeline">The token-selection pipeline</a></li>
+<li><a href="#randomness-and-reproducibility">Randomness and reproducibility</a></li>
+<li><a href="#structured-and-constrained-decoding">Structured and constrained decoding</a></li>
+<li><a href="#beam-search-best-of-and-branch-state">Beam search, best-of, and branch state</a></li>
+<li><a href="#speculative-decoding">Speculative decoding</a></li>
+<li><a href="#exact-stochastic-verification">Exact stochastic verification</a></li>
+<li><a href="#expected-progress-and-break-even">Expected progress and break-even</a></li>
+<li><a href="#choosing-proposal-length">Choosing proposal length</a></li>
+<li><a href="#tree-and-multi-token-proposals">Tree and multi-token proposals</a></li>
+<li><a href="#feature-drafts-and-parallel-block-drafts">Feature drafts and parallel block drafts</a></li>
+<li><a href="#interaction-with-batching-and-kv">Interaction with batching and KV</a></li>
+<li><a href="#design-exercises">Design Exercises</a></li>
+<li><a href="#worked-solutions">Worked Solutions</a><ul>
+<li><a href="#1-processor-order">1. Processor order</a></li>
+<li><a href="#2-rng-mapping">2. RNG mapping</a></li>
+<li><a href="#3-constraints">3. Constraints</a></li>
+<li><a href="#4-exact-speculation">4. Exact speculation</a></li>
+<li><a href="#5-proposal-control">5. Proposal control</a></li>
+<li><a href="#6-proposal-designs">6. Proposal designs</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>Decoding is part of the model's externally visible semantics. Acceleration may reorganize computation, but it must preserve the declared probability distribution, constraints, random-number mapping, and termination behavior unless approximation is explicitly allowed.</p></div>
+
+<p>The running service's weight-only model gives a 4.7 ms floor per ordinary small-batch decode step. Speculative decoding tries to amortize one target-weight pass across several committed tokens. Whether it helps depends on proposal cost, acceptance, and verification work; first we need to define the distribution those tokens must follow.</p>
+<h2 id="the-token-selection-pipeline">The token-selection pipeline<a class="headerlink" href="#the-token-selection-pipeline" title="Permanent link">¶</a></h2>
+<p>A typical step transforms model logits through an ordered pipeline:</p>
+<ol>
+<li>apply vocabulary restrictions and bad-token masks;</li>
+<li>apply repetition, frequency, presence, or custom penalties;</li>
+<li>apply temperature or other score transformation;</li>
+<li>truncate with top-k, nucleus top-p, minimum probability, or a product policy;</li>
+<li>normalize and sample with a defined random stream;</li>
+<li>test stop tokens, stop strings, grammar acceptance, and length limits;</li>
+<li>commit token and KV state, detokenize incrementally, and stream.</li>
+</ol>
+<p>Order matters because these operations generally do not commute. A fused implementation must match the reference order, tie rules, NaN behavior, and dtype policy. Tokenization creates additional edge cases: a stop string may span tokens, and a token byte sequence may be incomplete until later output arrives.</p>
+<p>Greedy decoding is the special case that selects an argmax under deterministic tie policy. Sampling correctness means equality of the declared distribution, not equality of one token trace unless seeds, batching, and random-number mapping are also fixed.</p>
+<h2 id="randomness-and-reproducibility">Randomness and reproducibility<a class="headerlink" href="#randomness-and-reproducibility" title="Permanent link">¶</a></h2>
+<p>Counter-based random generators can derive values from a key such as request seed, logical output position, branch, and sampling substep. This makes randomness independent of physical thread scheduling and easier to preserve across dynamic batches.</p>
+<p>Exact reproducibility across engine versions may still be impossible if floating reductions, truncation boundaries, or probability transforms change. Define a level:</p>
+<ul>
+<li>distributional equivalence;</li>
+<li>same result for fixed seed on one engine version;</li>
+<li>same result across batch compositions;</li>
+<li>bitwise identity across versions and hardware.</li>
+</ul>
+<p>Do not promise the strongest level unless the whole logits pipeline, numeric path, and RNG mapping are controlled and regression-tested.</p>
+<h2 id="structured-and-constrained-decoding">Structured and constrained decoding<a class="headerlink" href="#structured-and-constrained-decoding" title="Permanent link">¶</a></h2>
+<p>Structured output restricts the next-token set according to a grammar, schema, regular expression, or application state. An engine compiles the constraint and maintains parser state per sequence. Regular constraints can use finite-state machinery; unbounded nesting generally requires a stack or an equivalent context-free parser. At each step the engine finds allowed tokens and masks the rest before sampling.</p>
+<p>The hard parts are often outside the model:</p>
+<ul>
+<li>tokenizer tokens may contain multiple characters or partial UTF-8 sequences;</li>
+<li>a grammar state can have a large or tiny allowed set;</li>
+<li>dynamic masks can break graph or batch compatibility;</li>
+<li>state transitions and detokenization must agree;</li>
+<li>fallback or repair changes semantics and latency.</li>
+</ul>
+<p>Local grammar masking defines a constrained sampler; it generally does not sample the original model conditioned on the event that the complete sequence is valid. For a two-step example, let first-token probabilities for A and B both be 0.5, and let the probabilities of a valid continuation be 0.9 after A and 0.1 after B. Both prefixes remain locally legal, so first-step masking preserves 0.5/0.5. Conditioning the original full-sequence distribution on validity instead assigns 0.9/0.1. State which distribution the API implements.</p>
+<p>An empty allowed set, an impossible schema, or exhaustion of the output budget before an accepting state needs an explicit failure result; token masking alone cannot guarantee completion. Precompute token-to-transition tables where possible, cache grammar artifacts by versioned identity, and batch sequences with compatible constraint work without starving rare grammars. Measure compile latency separately from per-token mask cost.</p>
+<h2 id="beam-search-best-of-and-branch-state">Beam search, best-of, and branch state<a class="headerlink" href="#beam-search-best-of-and-branch-state" title="Permanent link">¶</a></h2>
+<p>Beam search maintains multiple scored hypotheses and selects expansions under a declared sequence score, often with a length penalty or normalization. Best-of samples several candidates and returns a selected one. Both multiply KV state and scheduling work. Paged copy-on-write can share the common prefix, but diverged branches need private blocks.</p>
+<p>Define whether non-returned candidates count against token quotas and billing, how stop rules apply, and whether streaming is possible before the winner is known. Prune and release branches promptly. A scheduler that counts one API request rather than its active branches can under-reserve memory badly.</p>
+<h2 id="speculative-decoding">Speculative decoding<a class="headerlink" href="#speculative-decoding" title="Permanent link">¶</a></h2>
+<p>Speculative decoding uses a cheaper proposal process to reduce sequential target-model steps. A draft proposes <code>gamma</code> tokens. The target evaluates the proposed positions in parallel and commits an accepted prefix plus, in common formulations, one token selected from target information at the stopping point.</p>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/speculative_decoding.svg" width="430" height="282" alt="A proposal is useful only when the target can verify several positions more cheaply than performing the same number of ordinary sequential decode steps." loading="lazy"></div><a class="figure-open" href="assets/speculative_decoding.svg">Open full diagram ↗</a><figcaption><p>A proposal is useful only when the target can verify several positions more cheaply than performing the same number of ordinary sequential decode steps.</p></figcaption></figure>
+
+<p>Proposal sources include a smaller standalone model, a quantized or pruned target, early-exit layers, multiple-token prediction heads, retrieval or n-gram matches, or a tree of candidates. They differ in draft cost, acceptance, memory, training requirements, and how well they batch.</p>
+<h2 id="exact-stochastic-verification">Exact stochastic verification<a class="headerlink" href="#exact-stochastic-verification" title="Permanent link">¶</a></h2>
+<p>Let target probability be <code>p(x)</code> and proposal probability be <code>q(x)</code> for a proposed token <code>x</code>. Accept the proposed token with probability:</p>
+<p><code>a(x) = min(1, p(x) / q(x))</code></p>
+<p>If rejected, sample from the normalized positive residual:</p>
+<p><code>r(x) proportional to max(0, p(x) - q(x))</code></p>
+<p>This decomposition preserves the target distribution when probabilities are computed under matching histories and the correction is implemented exactly. Guard zero proposal probability, normalize stably, and apply identical target logits processors before constructing <code>p</code>. Vocabulary sharding may require distributed normalization or candidate exchange.</p>
+<p>Example status: Illustrative Python excerpt; not standalone.</p>
+<pre><code class="language-python">def verify_token(proposed, p, q, uniform):
+    # Validates normalized distributions and rejects q[proposed] == 0.
+    accept, residual = acceptance_and_residual(p, q, proposed)
+    if uniform &lt; accept:  # uniform is in [0, 1)
+        return proposed, True
+    assert residual is not None
+    return sample(residual), False
+</code></pre>
+<p><code>acceptance_and_residual</code> is the tested CPU helper in <code>examples/inference_mechanisms.py</code>; <code>sample</code> remains a caller-supplied categorical sampler. A proposed token with <code>q=0</code> is inconsistent with the claimed proposal distribution and should be rejected as an input error, not silently repaired by clamping its probability. When <code>p=q</code>, acceptance is one and no residual distribution is needed.</p>
+<p>Summing accepted mass gives <code>sum_x min(p(x),q(x)) = 1 - TV(p,q)</code>, where <code>TV(p,q) = 0.5*sum_x abs(p(x)-q(x))</code>. Thus one-position acceptance measures overlap with the actual postprocessed target distribution. This identity does not predict a multi-token accepted prefix without the conditional distributions at later histories. It also explains why improving a draft's standalone accuracy need not improve acceptance.</p>
+<p>For target <code>[0.5,0.3,0.2]</code> and proposal <code>[0.2,0.7,0.1]</code>, accepted probability mass is the elementwise minimum <code>[0.2,0.3,0.1]</code>, totaling <code>0.6</code>. Rejection occurs with probability <code>0.4</code>. The positive residual is <code>[0.3,0,0.1]</code>, normalized to <code>[0.75,0,0.25]</code>. Adding the rejected branch's mass back gives exactly the target. The tests enumerate this mass directly, including disjoint support, rather than relying only on a noisy histogram.</p>
+<p>Top-k, top-p, temperature, penalties, and constraints define the target distribution. Applying them differently in draft and verification can be legal if the exact acceptance/correction construction uses the resulting <code>p</code> and <code>q</code>, but it changes acceptance and implementation complexity. An approximation that skips correction must be declared and evaluated as a quality change.</p>
+<h2 id="expected-progress-and-break-even">Expected progress and break-even<a class="headerlink" href="#expected-progress-and-break-even" title="Permanent link">¶</a></h2>
+<p>If <code>A</code> is the number of accepted draft tokens, the tail-sum identity gives:</p>
+<p><code>E[A] = sum from k=1 to gamma of Pr(A &gt;= k)</code></p>
+<p>The conditional acceptance probability changes with position and context, so estimate this from traces rather than assuming independent identical trials. Useful committed tokens per cycle may include an additional target token when all or part of the proposal is accepted, depending on algorithm details.</p>
+<p>A simple break-even comparison is:</p>
+<p><code>cycle_cost / expected_committed_tokens &lt; ordinary_target_step_cost</code></p>
+<p>Cycle cost includes draft, target verification, correction sampling, branch KV work, scheduler gaps, and any lost target batch capacity. Verification latency is shape-dependent and does not usually grow linearly with <code>gamma</code>, which is why speculation can win.</p>
+<p>For the running service at small batch, an ordinary decode step is bounded near 4.7 ms by weight streaming. A 1B-class draft with about 2 GB of weights has a streaming floor near 0.7 ms per draft step, and target verification of several proposed positions still costs roughly one target-weight pass. Four draft steps plus one target verification therefore have an idealized floor near <code>4 * 0.7 + 4.7 = 7.5 ms</code>. If the cycle commits three output tokens on average, ordinary decoding would spend about <code>3 * 4.7 = 14.1 ms</code> on the same output work, so the ratio of these traffic-floor estimates is about 1.9x. A ratio of lower bounds is neither a measured speedup nor a bound on speedup: unmodeled work affects both paths. Measure complete baseline and speculative cycles, including arithmetic, correction sampling, scheduler gaps, extra KV, and changes in target batch capacity.</p>
+<h2 id="choosing-proposal-length">Choosing proposal length<a class="headerlink" href="#choosing-proposal-length" title="Permanent link">¶</a></h2>
+<p>Long proposals amortize a target call if acceptance remains high, but waste draft and verification work after early rejection and consume more temporary KV. Choose <code>gamma</code> from:</p>
+<ul>
+<li>recent acceptance and draft confidence;</li>
+<li>target/draft cycle-time curves by batch and context;</li>
+<li>queue pressure and target batch opportunity cost;</li>
+<li>memory reserve and graph variants;</li>
+<li>domain, temperature, grammar, and request class.</li>
+</ul>
+<p>Use a bounded policy or lookup table before a complex predictor. Optimize measured goodput and tail latency, not acceptance alone. The best length may be zero when the target is already efficiently batched.</p>
+<h2 id="tree-and-multi-token-proposals">Tree and multi-token proposals<a class="headerlink" href="#tree-and-multi-token-proposals" title="Permanent link">¶</a></h2>
+<p>A tree proposes alternatives at several future positions so target verification can recover useful progress even when the top draft path is wrong. Multiple-token prediction heads propose future tokens from a shared target representation. These approaches can reduce separate draft cost but require branch packing, attention masks, verification logic, and often model-specific training.</p>
+<p>The scheduler sees a variable number of verification tokens per request. Grouping incompatible trees can waste padding, while separating every shape fragments batches and graph caches. Restrict to a small family of supported tree shapes unless telemetry justifies more variants.</p>
+<h2 id="feature-drafts-and-parallel-block-drafts">Feature drafts and parallel block drafts<a class="headerlink" href="#feature-drafts-and-parallel-block-drafts" title="Permanent link">¶</a></h2>
+<p>The draft need not be a separate small autoregressive model trained only on text. <a href="https://arxiv.org/abs/2503.01840">EAGLE-3</a> uses target-model features and training-time simulation of the draft's own execution. The useful intuition is distribution matching: a drafter should learn under the states and self-generated inputs it will actually encounter, not only under ideal teacher-forced prefixes.</p>
+<p><a href="https://arxiv.org/abs/2602.06036">DFlash</a> uses a lightweight block-diffusion drafter to propose multiple positions in parallel from target context features. This removes some serial draft steps; the target still verifies the proposal. It is different from replacing the target with a standalone diffusion language model. Its published acceleration results are measurements for the reported models, workloads, and decoding setup, not a prediction for every batched service.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Proposal mechanism</th>
+<th>Main cost removed</th>
+<th>New dependency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standalone autoregressive draft</td>
+<td>Several expensive target steps</td>
+<td>Separate weights, serial draft steps, tokenizer compatibility</td>
+</tr>
+<tr>
+<td>Feature-conditioned draft</td>
+<td>Recomputing information already available in the target</td>
+<td>Feature taps, model-specific training, feature/KV lifetime</td>
+</tr>
+<tr>
+<td>Multi-token prediction heads</td>
+<td>Repeated full draft forwards</td>
+<td>Head accuracy, correlated proposals, verification packing</td>
+</tr>
+<tr>
+<td>Parallel block/diffusion draft</td>
+<td>Serial dependence inside the draft block</td>
+<td>Block shape, masks, proposal semantics, target verification</td>
+</tr>
+<tr>
+<td>N-gram/prompt lookup</td>
+<td>Learned draft computation</td>
+<td>Repeated text and a safe fallback when matches disappear</td>
+</tr>
+</tbody>
+</table></div>
+<p>For an original scheduling example, suppose a target step takes 6 ms. A serial four-token draft costs 4 ms and verification plus bookkeeping costs 7 ms. At three committed tokens per cycle, cost is <code>11/3=3.67 ms</code> per token. A parallel draft costing 1 ms with the same verification and progress yields <code>8/3=2.67 ms</code>. If its lower-quality proposals commit only 1.5 tokens, cost becomes <code>8/1.5=5.33 ms</code>. Faster drafting and better acceptance must be evaluated together.</p>
+<p>Greedy equality, stochastic distribution preservation, and same-seed output equality remain different contracts. A parallel proposal must expose whatever joint or conditional probabilities its verifier requires, or use another proven target-preserving construction. Independent per-position logits are not automatically the conditional distribution of an arbitrary tree or iterative sampler. Validate the exact deployed verification algorithm, including grammar masks and temperature, before calling it lossless.</p>
+<p>Feature extraction can extend activation lifetimes and add cross-device traffic. A method that works well on a colocated target/draft pair may become unattractive if features cross a slow boundary. Measure the full cycle with the production batch, not only an unloaded single-stream demonstration.</p>
+<h2 id="interaction-with-batching-and-kv">Interaction with batching and KV<a class="headerlink" href="#interaction-with-batching-and-kv" title="Permanent link">¶</a></h2>
+<p>Different sequences accept different prefix lengths, so they advance unevenly. Commit accepted KV, discard or recycle rejected branch state, update logical positions, and ensure random streams follow logical output rather than physical verification slots.</p>
+<p>Hybrid models add recurrent and short-convolution state to this transaction. A draft block can mutate that state beyond the accepted prefix even if attention KV is truncated correctly. Save a boundary snapshot or use a verified replay/rollback path. Test accepting zero, one, and all proposal tokens, and compare continuation logits with ordinary decode after each case. A cache-length assertion alone will miss recurrent-state corruption.</p>
+<p>At high target batch, ordinary decode may already reuse weights well. Draft compute can contend with the target or reduce its resident batch because of extra weights and KV. At low-latency batch, eliminating target synchronization steps is often more valuable. Benchmark the joint scheduler with real arrival pressure.</p>
+<aside class="callout pitfall"><p class="callout-title">Acceptance is not the objective</p><p>A proposal with excellent agreement can lose if it is expensive, reduces target batch capacity, creates awkward verification shapes, or worsens queueing. Report committed output tokens per end-to-end second under the same SLO and semantics.</p></aside>
+
+<h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
+<ol>
+<li>Why must the order of logits processors be part of the API contract?</li>
+<li>Design deterministic RNG mapping for continuous batching and cancellation.</li>
+<li>How does constrained decoding affect the serving system beyond token masking?</li>
+<li>Derive speculative acceptance and the rejection correction at a high level.</li>
+<li>How would you choose proposal length online and decide when to disable speculation?</li>
+<li>Compare standalone drafts, multi-token heads, and tree proposals.</li>
+</ol>
+<h2 id="worked-solutions">Worked Solutions<a class="headerlink" href="#worked-solutions" title="Permanent link">¶</a></h2>
+<h3 id="1-processor-order">1. Processor order<a class="headerlink" href="#1-processor-order" title="Permanent link">¶</a></h3>
+<p>Penalties, masks, temperature, and truncation generally do not commute, so reordering changes probabilities and possibly the chosen token. The contract must fix the pipeline, numeric and tie behavior, stop handling, and constraint application. A fused or distributed path is correct only if it matches that reference or the product explicitly accepts a new distribution.</p>
+<h3 id="2-rng-mapping">2. RNG mapping<a class="headerlink" href="#2-rng-mapping" title="Permanent link">¶</a></h3>
+<p>Use a counter-based generator keyed by request seed and logical output position, plus branch or subdraw indices for rejection and best-of. Do not key randomness to batch slot, CUDA thread, or scheduling iteration because regrouping would change results. Commit counters only with logical tokens, discard uncommitted branch draws by identity, and define whether retries reproduce or intentionally resample. Test across batch reshuffles, cancellation neighbors, and speculative accept/reject paths.</p>
+<h3 id="3-constraints">3. Constraints<a class="headerlink" href="#3-constraints" title="Permanent link">¶</a></h3>
+<p>Constraints require compilation and caching of grammar state, per-request state transitions, tokenizer-aware allowed-token computation, dynamic masks, and defined invalid-state behavior. They change CPU work, batch compatibility, graph shapes, sampling cost, and sometimes token-length distribution. The scheduler must account for compile latency and per-step cost, while semantic tests cover UTF-8 boundaries, stop sequences, schema completion, and cancellation.</p>
+<h3 id="4-exact-speculation">4. Exact speculation<a class="headerlink" href="#4-exact-speculation" title="Permanent link">¶</a></h3>
+<p>For a proposed token with target probability <code>p(x)</code> and draft probability <code>q(x)</code>, accept with <code>min(1, p(x)/q(x))</code>. Accepted mass is the overlap between the two distributions. If rejected, sampling from the normalized positive residual <code>max(0, p-q)</code> supplies exactly the target mass not covered by accepted proposals. Apply the construction conditionally at each matching history, handle zero and normalization stably, and use the exact target postprocessed distribution.</p>
+<h3 id="5-proposal-control">5. Proposal control<a class="headerlink" href="#5-proposal-control" title="Permanent link">¶</a></h3>
+<p>Estimate expected committed tokens and full cycle cost for a small supported set of proposal lengths by batch, context, domain, temperature, and recent acceptance. Select the length with best predicted SLO-constrained goodput subject to memory reserve. Disable when draft plus verification per committed token exceeds ordinary target decode, when target batches are already efficient, acceptance collapses, memory is tight, or unsupported sampling/grammar semantics would require approximation.</p>
+<h3 id="6-proposal-designs">6. Proposal designs<a class="headerlink" href="#6-proposal-designs" title="Permanent link">¶</a></h3>
+<p>A standalone draft is flexible and needs no target modification, but carries separate weights/KV and consumes scheduling capacity. Multi-token heads share target computation and can draft cheaply, but require architecture-specific training and may have correlated errors. Trees provide alternative future paths and recover from top-path errors, but increase verification tokens, branch state, masks, and shape complexity. Compare end-to-end cycle cost, acceptance/progress, memory, training and deployment burden, batching, and exactness.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="21-scheduling-batching-and-admission-control.html"><small>← Previous</small>Scheduling, Batching, and Admission Control</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><small>Next →</small>Parallel, Replicated, and Disaggregated Serving</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="436" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 436" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="436"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-436)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="436" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="385" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="423" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,846) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="404" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,808) scale(1,-1)">RESIDUAL ROUTING USES DIFFERENT AXES</text>
+			<rect x="18" y="392" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="374" style="font-family: Arial; font-size: 9.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,748) scale(1,-1)">AttnRes: select across earlier depths</text>
+			<rect x="18" y="316" width="58" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="42.247314453125" y="332.0" style="font-family: Arial; font-size: 9px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,664) scale(1,-1)">z0</text>
+			<path d="M 47,316 L 47,293 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<rect x="96" y="316" width="58" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="120.247314453125" y="332.0" style="font-family: Arial; font-size: 9px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,664) scale(1,-1)">z1</text>
+			<path d="M 125,316 L 125,293 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<rect x="174" y="316" width="58" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="198.247314453125" y="332.0" style="font-family: Arial; font-size: 9px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,664) scale(1,-1)">z2</text>
+			<path d="M 203,316 L 203,293 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 47,293 L 330,293 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 330,293 L 330,316 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="330 316, 327.6029 311.6121, 332.3971 311.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="248" y="316" width="164" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="285.12421875" y="338.0" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,676) scale(1,-1)">Softmax depth weights</text>
+			<text x="280.537744140625" y="326.0" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,652) scale(1,-1)">weighted source aggregate</text>
+			<text x="18" y="273" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,546) scale(1,-1)">One token position; learned query, input-dependent weights.</text>
+			<text x="18" y="258" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,516) scale(1,-1)">Block form uses embedding + completed / partial block sums.</text>
+			<path d="M 18,244 L 412,244 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="18" y="222" style="font-family: Arial; font-size: 9.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,444) scale(1,-1)">mHC: transport parallel streams at the current depth</text>
+			<rect x="18" y="139" width="96" height="53" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="32.782080078125" y="168.5" style="font-family: Arial; font-size: 8.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,337) scale(1,-1)">Current streams</text>
+			<text x="48.554345703125" y="156.5" style="font-family: Arial; font-size: 8.6px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,313) scale(1,-1)">x1, x2, ...</text>
+			<rect x="154" y="139" width="122" height="53" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="181.701416015625" y="168.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,337) scale(1,-1)">Constrained mix</text>
+			<text x="182.1641845703125" y="156.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,313) scale(1,-1)">residual transport</text>
+			<rect x="318" y="139" width="94" height="53" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="339.875" y="168.5" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,337) scale(1,-1)">Next streams</text>
+			<text x="335.19921875" y="156.5" style="font-family: Arial; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,313) scale(1,-1)">add layer update</text>
+			<path d="M 114,166 L 154,166 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="154 166, 149.6121 168.3971, 149.6121 163.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 276,166 L 318,166 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="318 166, 313.6121 168.3971, 313.6121 163.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="126" y="57" width="166" height="43" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="159.431640625" y="81.5" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,163) scale(1,-1)">Read -&gt; transform -&gt; write</text>
+			<text x="156.744140625" y="69.5" style="font-family: Arial; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,139) scale(1,-1)">separate layer-update branch</text>
+			<path d="M 66,139 L 66,78 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 66,78 L 126,78 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="126 78, 121.6121 80.39713, 121.6121 75.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<path d="M 292,78 L 365,78 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 365,78 L 365,139 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="365 139, 362.6029 134.6121, 367.3971 134.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Mechanism comparison only; not a benchmark or a token-attention map.</text>
+		</g>
+	</g>
+</svg>

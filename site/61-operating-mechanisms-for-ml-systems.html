@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating Mechanisms for ML Systems · Engineering Large Language Models</title><meta name="description" content="Operating Mechanisms for ML Systems. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/61-operating-mechanisms-for-ml-systems.html">
+<meta property="og:title" content="Operating Mechanisms for ML Systems"><meta property="og:description" content="Operating Mechanisms for ML Systems. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details open><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html" aria-current="page"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part VIII - Engineering Decisions and Operations</div><article><header class="chapter-header"><p class="eyebrow">Chapter 61</p><h1>Operating Mechanisms for ML Systems</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#turn-goals-into-control-loops">Turn goals into control loops</a></li>
+<li><a href="#turn-an-slo-into-an-error-budget-signal">Turn an SLO into an error-budget signal</a></li>
+<li><a href="#represent-a-release-as-guarded-state-transitions">Represent a release as guarded state transitions</a></li>
+<li><a href="#define-ownership-at-interfaces">Define ownership at interfaces</a></li>
+<li><a href="#govern-a-changing-model-and-agent-stack">Govern a changing model-and-agent stack</a></li>
+<li><a href="#review-architecture-without-becoming-a-gatekeeper">Review architecture without becoming a gatekeeper</a></li>
+<li><a href="#completed-release-review">Completed release review</a></li>
+<li><a href="#control-the-change-frequency">Control the change frequency</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>Operating a model service requires measurable control rules: an error-budget signal, a guarded release transition, and a recovery action. This chapter derives those rules from request counts, release state, and authority boundaries.</p></div>
+
+<h2 id="turn-goals-into-control-loops">Turn goals into control loops<a class="headerlink" href="#turn-goals-into-control-loops" title="Permanent link">¶</a></h2>
+<p>Give the serving-efficiency review an owner with authority to change capacity or schedule experiments. Bring cost per successful task, latency violations, rejection rates, and the traces explaining a regression. Record the resulting allocation, experiment, rollback, or no-action decision, then check its outcome at the next review. Part III defines the serving metrics; this review assigns responsibility for acting on them.</p>
+<h2 id="turn-an-slo-into-an-error-budget-signal">Turn an SLO into an error-budget signal<a class="headerlink" href="#turn-an-slo-into-an-error-budget-signal" title="Permanent link">¶</a></h2>
+<p>For an event-based SLO with required good fraction <code>s</code>, let <code>N</code> be eligible events and <code>E</code> bad events in the reporting period. The allowed bad-event count is <code>(1-s)N</code>. The measured error ratio is <code>E/N</code>; burn rate is that ratio divided by <code>1-s</code>. At constant traffic, burn rate <code>b</code> sustained for duration <code>t</code> consumes fraction <code>b*t/T</code> of a period-T budget. With variable traffic, use actual event counts instead of assuming time and request mass are proportional. This is the construction developed in the <a href="https://sre.google/workbook/alerting-on-slos/">Google SRE workbook's alerting chapter</a>.</p>
+<p>For an original example, a 99.9% SLO permits 30,000 bad events among 30 million requests. An interval with 1.2% bad events has burn rate 12. If traffic is constant, one hour at that rate consumes <code>12/720</code>, about 1.67% of a 30-day budget. Twelve is a severity signal, not a probability that an incident will occur. A short-window and long-window condition can distinguish ongoing impact from a historical spike; choose their thresholds from the response policy.</p>
+<p>For generation, define a bad event explicitly: timeout, unavailable service, or failure of a latency threshold may be observable immediately, while semantic correctness can require delayed adjudication. Keep separate indicators when their populations or observation delays differ. Retries are attempts inside a logical request, so count their cost without hiding the user's original failure. Missing telemetry is unknown and needs its own alert; it must not turn into an artificial run of good events.</p>
+<h2 id="represent-a-release-as-guarded-state-transitions">Represent a release as guarded state transitions<a class="headerlink" href="#represent-a-release-as-guarded-state-transitions" title="Permanent link">¶</a></h2>
+<p>A release can move through <code>staged -&gt; validated -&gt; canary -&gt; active -&gt; retired</code>, with <code>blocked</code> or <code>rolled_back</code> outcomes. Each transition binds the expected current state, immutable manifest, evidence record and actor authority. Publish the new routing generation with a compare-and-set or equivalent transaction so two controllers cannot independently promote incompatible bundles. Consumers must reject unsupported manifests and report the generation they actually execute.</p>
+<p>Promotion changes future admissions; it does not transform in-flight requests or cached state automatically. Define drain, cancellation, cache compatibility and side-effect reconciliation separately. On rollback, preserve current permissions and receipts while changing the compatible execution bundle. A controller that merely redeploys an older binary has not implemented this state machine.</p>
+<h2 id="define-ownership-at-interfaces">Define ownership at interfaces<a class="headerlink" href="#define-ownership-at-interfaces" title="Permanent link">¶</a></h2>
+<p>Cross-team failures often expose gaps between nominal owners. A model team owns a checkpoint, a serving team owns an engine, and a product team owns traffic; without an explicit release owner, nobody may own whether that exact combination is safe to release.</p>
+<p>For each critical interface, define:</p>
+<ul>
+<li>the producer and consumer;</li>
+<li>versioning and compatibility guarantees;</li>
+<li>validation performed on each side;</li>
+<li>the SLO and escalation path;</li>
+<li>who can stop a rollout;</li>
+<li>who owns migration and deprecation;</li>
+<li>the evidence required to declare completion.</li>
+</ul>
+<p>Avoid responsibility matrices that assign many “accountable” people. One role owns the decision, even when several teams own execution. Ownership must include authority and resources; assigning accountability without either is organizational fiction.</p>
+<h2 id="govern-a-changing-model-and-agent-stack">Govern a changing model-and-agent stack<a class="headerlink" href="#govern-a-changing-model-and-agent-stack" title="Permanent link">¶</a></h2>
+<p>A modern release may change the backbone architecture, low-precision kernels, retrieval index, tool permissions, and agent prompt at once. Those changes have different owners and different evidence. Keep a release manifest that binds the compatible versions; avoid making a model-name change stand in for the entire system identity.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Proposed change</th>
+<th>Minimum decision evidence</th>
+<th>Accountable boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hybrid or compressed-state model</td>
+<td>Slice-level quality, cache/state accounting, rollback compatibility</td>
+<td>Model release owner with serving signoff</td>
+</tr>
+<tr>
+<td>FP4 or a new attention kernel</td>
+<td>Numerical and convergence checks where applicable; end-to-end latency</td>
+<td>Kernel/precision owner, not benchmark author alone</td>
+</tr>
+<tr>
+<td>Asynchronous RL</td>
+<td>Quality versus time/cost, stale-sample and verifier diagnostics</td>
+<td>Training owner with rollout-platform support</td>
+</tr>
+<tr>
+<td>New agent tool</td>
+<td>Authorized effects, failure reconciliation, adversarial task tests</td>
+<td>Product capability owner and security review</td>
+</tr>
+<tr>
+<td>New retrieval representation</td>
+<td>Filtered recall, lineage, deletion/revocation behavior</td>
+<td>Data/retrieval owner</td>
+</tr>
+</tbody>
+</table></div>
+<p>Consider a hypothetical attention replacement that makes a kernel twice as fast. That kernel previously consumed 20 percent of request service time. With all else unchanged, total time becomes <code>0.8 + 0.2/2 = 0.9</code> of baseline: a 10 percent reduction, not 50 percent. If layout conversion adds 12 percent of the old total, the replacement loses overall. The decision memo should contain this resource model before the team schedules a large migration.</p>
+<p>For an agent improvement, use verified tasks per budget as the outcome. A stricter tool policy can reduce apparent completion while preventing unauthorized actions; a larger model can reduce retries enough to lower cost per success. Separate utility, policy violations, latency, and cost so the decision does not reward unsafe completion or blanket refusal. Define who can stop the rollout when one of these boundaries fails.</p>
+<p>The release owner should be able to answer: which immutable baseline did we beat, under whose workload, what changed besides the named technique, which failures remain, and what exactly can be rolled back? That is the leadership counterpart of the book's technical invariants.</p>
+<h2 id="review-architecture-without-becoming-a-gatekeeper">Review architecture without becoming a gatekeeper<a class="headerlink" href="#review-architecture-without-becoming-a-gatekeeper" title="Permanent link">¶</a></h2>
+<p>Set review depth by blast radius and reversibility. Local implementation changes can use a pull request; shared interfaces, irreversible formats, security boundaries, and fleet control planes need the affected consumers and release owner involved. The artifact table in <strong>Executive Technical Communication</strong> gives the record for each case.</p>
+<p>Publish accepted examples and reference implementations so routine choices do not wait for the senior engineer. Sample completed designs to check whether the review found real risks, and give teams a deadline for decisions and an escalation path.</p>
+<h2 id="completed-release-review">Completed release review<a class="headerlink" href="#completed-release-review" title="Permanent link">¶</a></h2>
+<p>Continue the index case. A held-out query has current permission at retrieval time, but the permission is revoked while generation runs. The release test finds that the response validator checks only the citation's index-generation ID and emits the answer. The model, index, and schema are each behaving as implemented; the system discloses content after revocation.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Owner</th>
+<th>Evidence from the test</th>
+<th>Required action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current authority</td>
+<td>Identity/data service</td>
+<td>Revocation timestamp and document revision</td>
+<td>Supply an authoritative final eligibility check</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>Search service</td>
+<td>Candidate list was eligible at initial lookup</td>
+<td>Preserve source identity through reranking and packing</td>
+</tr>
+<tr>
+<td>Generation</td>
+<td>Model service</td>
+<td>Text generated from the supplied evidence</td>
+<td>Propagate cancellation; do not interpret output as authority</td>
+</tr>
+<tr>
+<td>Response commit</td>
+<td>Application service</td>
+<td>Final check omitted current authority</td>
+<td>Suppress the response and record changed/denied status</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>Service owner</td>
+<td>End-to-end invariant failed</td>
+<td>Block expansion until the race test passes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep the candidate's routing disabled until output commit validates evidence epochs and enqueues text in one authority transaction, as specified in Part VI. Replay the race before restarting the canary; a new ownership spreadsheet cannot repair it.</p>
+<p>The selected boundary is trusted outbound enqueue. Previously committed chunks may still arrive after revocation; later commits must fail. <code>examples/output_authority.py</code> tests local ordering and regrant fencing. Production acceptance additionally requires the distributed authority transaction and its latency budget; two independent remote checks do not establish this guarantee.</p>
+<h2 id="control-the-change-frequency">Control the change frequency<a class="headerlink" href="#control-the-change-frequency" title="Permanent link">¶</a></h2>
+<p>A model, index, template, and verifier can each change independently. If all four change during a comparison, a regression may have no identifiable cause. Release compatible bundles, preserve their identities, and change one high-risk axis per experiment when feasible. Emergency fixes can require a broader change; record that loss of attribution and compensate with targeted replay.</p>
+<p>The review cadence follows exposure. An internal deterministic parser change can use local tests and a small rollout. A new policy for external writes needs reconciliation and effect-budget tests. Apply the required evidence to the boundary being changed instead of making every change pass the same large ceremony.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="60-executive-technical-communication.html"><small>← Previous</small>Executive Technical Communication</a><a href="62-incident-leadership-and-high-risk-change.html"><small>Next →</small>Incident Leadership and High-Risk Change</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

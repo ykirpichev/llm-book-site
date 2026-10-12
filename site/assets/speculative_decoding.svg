@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="282" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 282" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="282"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-282)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="282" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="231" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="269" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,538) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="250" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,500) scale(1,-1)">Speculative work stops at the first rejection</text>
+			<rect x="18" y="238" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="215" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,430) scale(1,-1)">DRAFT</text>
+			<rect x="118" y="202" width="45" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="137.5030029296875" y="210" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,420) scale(1,-1)">A</text>
+			<rect x="179" y="202" width="45" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="198.5030029296875" y="210" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,420) scale(1,-1)">B</text>
+			<rect x="240" y="202" width="45" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="259.5030029296875" y="210" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,420) scale(1,-1)">C</text>
+			<rect x="301" y="202" width="45" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="320.5030029296875" y="210" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,420) scale(1,-1)">D</text>
+			<text x="18" y="158" style="font-family: Arial; font-size: 8px;fill: rgb(65%,41%,6%); stroke:none;" transform="translate(0,316) scale(1,-1)">TARGET</text>
+			<rect x="118" y="142" width="53" height="30" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="132.45986328125" y="154.0" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,308) scale(1,-1)">accept</text>
+			<path d="M 140,202 L 140,172 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="140 172, 142.3971 176.3879, 137.6029 176.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="179" y="142" width="53" height="30" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="193.45986328125" y="154.0" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,308) scale(1,-1)">accept</text>
+			<path d="M 201,202 L 201,172 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="201 172, 203.3971 176.3879, 198.6029 176.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="240" y="142" width="53" height="30" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="256.35986328125" y="154.0" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,308) scale(1,-1)">reject</text>
+			<path d="M 262,202 L 262,172 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="262 172, 264.3971 176.3879, 259.6029 176.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="301" y="142" width="53" height="30" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="313.9884765625" y="154.0" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,308) scale(1,-1)">unused</text>
+			<path d="M 323,202 L 323,172 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="323 172, 325.3971 176.3879, 320.6029 176.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<text x="18" y="99" style="font-family: Arial; font-size: 8px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,198) scale(1,-1)">COMMIT</text>
+			<rect x="118" y="86" width="45" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="137.5030029296875" y="94" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,188) scale(1,-1)">A</text>
+			<rect x="179" y="86" width="45" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="198.5030029296875" y="94" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,188) scale(1,-1)">B</text>
+			<rect x="240" y="86" width="45" height="25" rx="4" ry="4" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="259.5030029296875" y="94" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,188) scale(1,-1)">R</text>
+			<text x="310" y="97" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,194) scale(1,-1)">R from residual</text>
+			<text x="18" y="58" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,116) scale(1,-1)">correction on rejection; target bonus if all proposals pass</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">Only the accepted prefix survives; discard later speculative state.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Stop at EOS or the output limit, including within an accepted proposal.</text>
+		</g>
+	</g>
+</svg>

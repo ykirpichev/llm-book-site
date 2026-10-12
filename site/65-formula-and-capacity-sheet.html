@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula and Capacity Sheet · Engineering Large Language Models</title><meta name="description" content="Formula and Capacity Sheet. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/65-formula-and-capacity-sheet.html">
+<meta property="og:title" content="Formula and Capacity Sheet"><meta property="og:description" content="Formula and Capacity Sheet. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details open><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html" aria-current="page"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part IX - Field Reference</div><article><header class="chapter-header"><p class="eyebrow">Chapter 65</p><h1>Formula and Capacity Sheet</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#symbols-and-unit-boundaries">Symbols and unit boundaries</a></li>
+<li><a href="#training">Training</a></li>
+<li><a href="#transformer-inference">Transformer inference</a></li>
+<li><a href="#hybrid-and-recurrent-state">Hybrid and recurrent state</a></li>
+<li><a href="#adaptation-and-reinforcement-learning">Adaptation and reinforcement learning</a></li>
+<li><a href="#speculative-decoding">Speculative decoding</a></li>
+<li><a href="#distillation">Distillation</a></li>
+<li><a href="#diffusion-transformers-and-flow-matching">Diffusion transformers and flow matching</a></li>
+<li><a href="#streaming">Streaming</a></li>
+<li><a href="#queueing-and-capacity">Queueing and capacity</a></li>
+<li><a href="#precision-and-quantization">Precision and quantization</a></li>
+<li><a href="#communication">Communication</a></li>
+</ul>
+</div>
+</details><div class="prose"><h2 id="symbols-and-unit-boundaries">Symbols and unit boundaries<a class="headerlink" href="#symbols-and-unit-boundaries" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning / units</th>
+<th>Applicability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B, S, L</td>
+<td>Sequences, retained tokens per sequence, layers</td>
+<td>Ragged batches use the sum of lengths</td>
+</tr>
+<tr>
+<td>Hkv, d, b</td>
+<td>KV heads, head width, bytes per stored value</td>
+<td>Layer-specific geometry for hybrids</td>
+</tr>
+<tr>
+<td>P, BW</td>
+<td>Useful FLOP/s, sustainable bytes/s</td>
+<td>Same device/precision/workload as the bound</td>
+</tr>
+<tr>
+<td>F, M</td>
+<td>Operation count, bytes crossing a named boundary</td>
+<td>Avoid combining different intervals</td>
+</tr>
+<tr>
+<td>lambda, W, N</td>
+<td>Arrivals/s, mean seconds, mean in-flight count</td>
+<td>Stable system and consistent boundary</td>
+</tr>
+<tr>
+<td>GB, GiB</td>
+<td>10^9 bytes, 2^30 bytes</td>
+<td>Never mix nominal device capacity and tensor units silently</td>
+</tr>
+</tbody>
+</table></div>
+<p>Part I's <strong>Estimating Memory and Runtime</strong> derives the consolidated capacity ledger. The inference chapters refine phase-specific traffic; the distributed chapters identify which tensors are replicated or sharded. These references are bounds and accounting identities, not device measurements.</p>
+<h2 id="training">Training<a class="headerlink" href="#training" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Approximation</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global batch</td>
+<td><code>microbatch * accumulation * DP</code></td>
+<td>Schedule and optimizer comparisons</td>
+</tr>
+<tr>
+<td>Dense training compute</td>
+<td>proportional to <code>parameters * tokens</code></td>
+<td>Budget and scaling estimates</td>
+</tr>
+<tr>
+<td>Adam state</td>
+<td>weights + gradients + two moments, precision dependent</td>
+<td>Device and sharding memory</td>
+</tr>
+<tr>
+<td>Pipeline bubble fraction</td>
+<td><code>(stages - 1) / (microbatches + stages - 1)</code> for balanced forward-only stages</td>
+<td>Fraction of schedule spent idle</td>
+</tr>
+<tr>
+<td>Ring all-reduce traffic</td>
+<td><code>2 (n - 1) / n * tensor_bytes</code> sent per rank; the same volume received</td>
+<td>Network estimate</td>
+</tr>
+</tbody>
+</table></div>
+<p>Always specify which bytes are sharded, replicated, offloaded, or temporarily gathered. Adam memory may also include higher-precision master weights. Activation memory depends on sequence, microbatch, hidden width, saved intermediates, and checkpointing. The pipeline expression assumes equal stage times and ignores communication; training schedules need their own backward and overlap accounting. <code>(stages - 1) / microbatches</code> is bubble overhead relative to useful work, not the idle fraction of total time.</p>
+<h2 id="transformer-inference">Transformer inference<a class="headerlink" href="#transformer-inference" title="Permanent link">¶</a></h2>
+<p><code>KV_bytes = 2 * layers * batch * sequence * kv_heads * head_dim * bytes_per_element</code></p>
+<p><code>decode_weight_lower_bound = weight_bytes / sustainable_bandwidth</code></p>
+<p><code>roofline = min(peak_compute, bandwidth * FLOPs_per_byte)</code></p>
+<p><code>attention_scores = O(sequence^2)</code> values if materialized</p>
+<p>FlashAttention preserves <code>O(sequence^2)</code> arithmetic for dense attention while reducing HBM materialization.</p>
+<p>The KV expression assumes equal sequence lengths and head dimensions, with every listed layer storing full-history K and V. For ragged batches, replace <code>batch * sequence</code> by the sum of retained sequence lengths. For heterogeneous layers, sum <code>retained_tokens * kv_heads * (key_dim * key_bytes + value_dim * value_bytes)</code> over each request and attention layer; then account for shared prefixes, block padding, replication, and sharding. The weight-streaming expression is a time bound for one pass over the listed weights, not a per-request latency prediction for a batch.</p>
+<h2 id="hybrid-and-recurrent-state">Hybrid and recurrent state<a class="headerlink" href="#hybrid-and-recurrent-state" title="Permanent link">¶</a></h2>
+<p>For a hybrid, add the KV of attention layers, recurrent state for recurrent layers, local-convolution history, and allocator/workspace overhead. Do not multiply full-attention KV by the total layer count.</p>
+<p><code>matrix_state_bytes = recurrent_layers * batch * heads * value_dim * key_dim * state_bytes_per_element</code></p>
+<p>The expression assumes one matrix state per listed head and omits model-specific auxiliary state. MLA stores a compressed representation plus required positional state; sparse selection does not necessarily reduce stored history unless the architecture or cache policy also compresses/evicts it.</p>
+<h2 id="adaptation-and-reinforcement-learning">Adaptation and reinforcement learning<a class="headerlink" href="#adaptation-and-reinforcement-learning" title="Permanent link">¶</a></h2>
+<p><code>LoRA_parameters = rank * (input_width + output_width)</code> for one adapted matrix.</p>
+<p><code>DPO_loss = softplus(-beta * (policy_preference_logratio - reference_preference_logratio))</code></p>
+<p><code>PPO_surrogate = min(ratio * advantage, clip(ratio, 1-eps, 1+eps) * advantage)</code></p>
+<p>The PPO expression is maximized; a minimized policy loss uses its negative. DPO preference log-ratios compare chosen versus rejected response probabilities conditional on the same prompt.</p>
+<p><code>group_advantage = (reward - group_mean) / group_std</code> for the stated standardized GRPO variant; zero-variance groups require a defined policy.</p>
+<p><code>ESS = sum(weights)^2 / sum(weight^2)</code> for nonnegative weights with a positive total.</p>
+<p>Reference-policy KL, behavior-policy ratios, and a learned value baseline have different roles. Clipping or low version lag does not establish on-policy equivalence.</p>
+<h2 id="speculative-decoding">Speculative decoding<a class="headerlink" href="#speculative-decoding" title="Permanent link">¶</a></h2>
+<p><code>accept(x) = min(1, p(x) / q(x))</code></p>
+<p><code>correction(x) proportional to max(0, p(x) - q(x))</code></p>
+<p><code>Pr(accept) = sum_x min(p(x), q(x)) = 1 - TV(p,q)</code> at a fixed shared history.</p>
+<p><code>Pr(accepted_prefix &gt;= k) = product of conditional acceptance through k</code></p>
+<p><code>E[accepted] = sum_(k=1..gamma) Pr(accepted_prefix &gt;= k)</code></p>
+<p><code>speedup = baseline_time_for_same_committed_tokens / speculative_time</code></p>
+<p>Here <code>p</code> is the target distribution and <code>q</code> is the actual proposal distribution at the same history, after their respective sampling transformations. Acceptance is evaluated on a sampled proposal with <code>q(x) &gt; 0</code>; the correction distribution is normalized only after rejection. Committed output also includes the correction token, or the extra target token when every proposal is accepted. Compare matched output work and include draft, verification, sampling, queueing, and scheduling in elapsed time; account for draft memory and lost target batch capacity separately.</p>
+<h2 id="distillation">Distillation<a class="headerlink" href="#distillation" title="Permanent link">¶</a></h2>
+<p><code>KL(p || q) = sum p log(p / q)</code></p>
+<p><code>H(p, q) = H(p) + KL(p || q)</code></p>
+<p><code>softmax_i(z, T) = exp(z_i / T) / sum_j exp(z_j / T)</code></p>
+<p>Classic logit distillation often uses <code>T^2 * KL(teacher_T || student_T)</code> plus a hard-label loss.</p>
+<h2 id="diffusion-transformers-and-flow-matching">Diffusion transformers and flow matching<a class="headerlink" href="#diffusion-transformers-and-flow-matching" title="Permanent link">¶</a></h2>
+<p><code>latent_tokens = (latent_height / patch_side) * (latent_width / patch_side)</code> for divisible spatial dimensions; each patch contains <code>channels * patch_side^2</code> scalars.</p>
+<p><code>x_t = (1-t)*x_0 + t*x_1</code>, <code>velocity_target = x_1-x_0</code>, with noise at time zero and data at time one.</p>
+<p><code>x_next = x + dt*v_theta(x,t,c)</code> is one Euler step. Network evaluations depend on the solver stages and any guidance calls, not only the number of outer steps. A changing bidirectional latent generally cannot reuse an append-only autoregressive KV cache.</p>
+<h2 id="streaming">Streaming<a class="headerlink" href="#streaming" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Update / query</th>
+<th>Memory</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Min-heap top-k</td>
+<td><code>O(log k)</code> update</td>
+<td><code>O(k)</code></td>
+<td>Exact for insert-only global top-k</td>
+</tr>
+<tr>
+<td>Monotonic deque</td>
+<td>amortized <code>O(1)</code></td>
+<td>window size worst case</td>
+<td>Exact sliding min/max</td>
+</tr>
+<tr>
+<td>Reservoir</td>
+<td><code>O(1)</code> expected</td>
+<td><code>O(k)</code></td>
+<td>Uniform sample of unknown-length stream</td>
+</tr>
+<tr>
+<td>Count-Min Sketch</td>
+<td><code>O(depth)</code></td>
+<td><code>O(width * depth)</code></td>
+<td>One-sided overestimate for nonnegative current frequencies under standard linear updates</td>
+</tr>
+<tr>
+<td>HyperLogLog</td>
+<td><code>O(1)</code></td>
+<td>fixed registers</td>
+<td>Probabilistic cardinality</td>
+</tr>
+<tr>
+<td>Bloom filter</td>
+<td><code>O(hashes)</code></td>
+<td>bit array</td>
+<td>False positives, no false negatives for insert-only membership</td>
+</tr>
+</tbody>
+</table></div>
+<p>For tied quantile values, distinguish cumulative rank <code>R_le(v)</code> from the occupied occurrence interval <code>[R_lt(v)+1,R_le(v)]</code>. A returned-value rank tolerance can intersect that interval even when its upper endpoint is far from the requested rank.</p>
+<h2 id="queueing-and-capacity">Queueing and capacity<a class="headerlink" href="#queueing-and-capacity" title="Permanent link">¶</a></h2>
+<p>Little's Law under stable conditions: <code>L = lambda W</code>, where <code>L</code> is average work in system, <code>lambda</code> arrival rate, and <code>W</code> average time.</p>
+<p>It does not predict tail latency or prove capacity. Use it to check dimensional consistency and connect concurrency to service time.</p>
+<p>At high utilization with variable service time, queueing rises nonlinearly. Provision headroom based on burst and failure targets, not average utilization alone.</p>
+<h2 id="precision-and-quantization">Precision and quantization<a class="headerlink" href="#precision-and-quantization" title="Permanent link">¶</a></h2>
+<p>For symmetric signed quantization with scale <code>s</code>:</p>
+<p><code>q = clip(round(x / s), q_min, q_max)</code></p>
+<p><code>x_hat = s q</code></p>
+<p>Per-group metadata cost is <code>number_of_groups * scale_bytes</code> plus optional zero points. Effective model bytes include packing, alignment, scales, outliers, and any higher-precision fallback.</p>
+<h2 id="communication">Communication<a class="headerlink" href="#communication" title="Permanent link">¶</a></h2>
+<p>Communication time is often modeled as:</p>
+<p><code>time = latency_term * messages + bytes / bandwidth</code></p>
+<p>Collective algorithms alter both. Overlap hides only communication that runs concurrently with independent useful compute; report exposed communication on the critical path.</p>
+<aside class="callout pitfall"><p class="callout-title">Every formula has a boundary</p><p>Write units. Name what is omitted. A lower bound is not a prediction, and a big-O expression is not a performance model.</p></aside></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="64-end-to-end-learning-lab-and-capstone.html"><small>← Previous</small>End-to-End Learning Lab and Capstone</a><a href="66-cuda-engineering-checklist.html"><small>Next →</small>CUDA Engineering Checklist</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

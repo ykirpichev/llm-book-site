@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="282" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 282" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="282"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-282)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="282" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="231" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="269" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,538) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="250" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,500) scale(1,-1)">Distillation compares probability mass</text>
+			<rect x="18" y="238" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="25" y="209" style="font-family: Arial; font-size: 8px;fill: rgb(65%,41%,6%); stroke:none;" transform="translate(0,418) scale(1,-1)">TEACHER p</text>
+			<rect x="25" y="122" width="28" height="60.0" rx="3" ry="3" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="33.439453125" y="187.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,374) scale(1,-1)">0.6</text>
+			<text x="36.33203125" y="108" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,216) scale(1,-1)">A</text>
+			<rect x="68" y="122" width="28" height="30.0" rx="3" ry="3" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="76.439453125" y="157.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,314) scale(1,-1)">0.3</text>
+			<text x="79.33203125" y="108" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,216) scale(1,-1)">B</text>
+			<rect x="111" y="122" width="28" height="10.0" rx="3" ry="3" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="119.439453125" y="137.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,274) scale(1,-1)">0.1</text>
+			<text x="122.111328125" y="108" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,216) scale(1,-1)">C</text>
+			<text x="254" y="209" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,418) scale(1,-1)">STUDENT q</text>
+			<rect x="254" y="122" width="28" height="60.0" rx="3" ry="3" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="262.439453125" y="187.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,374) scale(1,-1)">0.6</text>
+			<text x="265.33203125" y="108" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,216) scale(1,-1)">A</text>
+			<rect x="297" y="122" width="28" height="10.0" rx="3" ry="3" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="305.439453125" y="137.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,274) scale(1,-1)">0.1</text>
+			<text x="308.33203125" y="108" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,216) scale(1,-1)">B</text>
+			<rect x="340" y="122" width="28" height="30.0" rx="3" ry="3" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="348.439453125" y="157.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,314) scale(1,-1)">0.3</text>
+			<text x="351.111328125" y="108" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,216) scale(1,-1)">C</text>
+			<text x="208.334716796875" y="153" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,306) scale(1,-1)">KL</text>
+			<path d="M 145,141 L 184,141 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="184 141, 179.6121 143.3971, 179.6121 138.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<path d="M 244,141 L 226,141 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="226 141, 230.3879 138.6029, 230.3879 143.3971" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="57" y="46" width="316" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="162.7622802734375" y="70.5" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,141) scale(1,-1)">Loss = (1-a) CE + a T^2 KL</text>
+			<text x="109.8052001953125" y="58.5" style="font-family: Arial; font-size: 8.3px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,117) scale(1,-1)">Teacher targets are detached; student receives gradients</text>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Illustrative probabilities: full KL = 0.2 log(3); a merged tail hides this error.</text>
+		</g>
+	</g>
+</svg>

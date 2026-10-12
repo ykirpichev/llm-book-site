@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="298" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 298" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="298"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-298)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="298" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="247" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="285" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,570) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="266" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,532) scale(1,-1)">Warm capacity does not erase a cold backlog</text>
+			<rect x="18" y="254" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 62,78 L 390,78 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="48.55078125" y="75.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,150) scale(1,-1)">0</text>
+			<path d="M 62,136.5 L 390,136.5 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="39.65234375" y="133.5" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,267) scale(1,-1)">900</text>
+			<path d="M 62,195 L 390,195 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="35.203125" y="192.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,384) scale(1,-1)">1800</text>
+			<polygon points="62 78, 242 195, 377 78" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<path d="M 62,78 L 242,195 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 242,195 L 377,78 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<circle cx="242.0" cy="195.0" r="4" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<text x="62" y="232" style="font-family: Arial; font-size: 9px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,464) scale(1,-1)">Queued requests</text>
+			<text x="62" y="212" style="font-family: Arial; font-size: 8px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,424) scale(1,-1)">COLD: +15 requests/s</text>
+			<text x="245" y="212" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,424) scale(1,-1)">WARM: -20 requests/s</text>
+			<text x="59.775390625" y="60" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,120) scale(1,-1)">0</text>
+			<text x="147.55078125" y="60" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,120) scale(1,-1)">60</text>
+			<text x="235.326171875" y="60" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,120) scale(1,-1)">120</text>
+			<text x="325.326171875" y="60" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,120) scale(1,-1)">180</text>
+			<text x="370.326171875" y="60" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,120) scale(1,-1)">210</text>
+			<text x="182.0443359375" y="42" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,84) scale(1,-1)">Seconds since rollback</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">60 arrivals/s; capacity 45/s for 120 s, then 80/s. No abandonment.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">After capacity returns, draining 1,800 requests still takes 90 seconds.</text>
+		</g>
+	</g>
+</svg>

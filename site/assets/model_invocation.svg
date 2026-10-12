@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="315" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 315" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="315"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-315)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="315" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="264" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="302" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,604) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="283" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,566) scale(1,-1)">From token IDs to cached generation</text>
+			<rect x="18" y="271" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="253" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,506) scale(1,-1)">01  PREFILL</text>
+			<rect x="18" y="214" width="30" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="28.383935546875" y="222" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,444) scale(1,-1)">17</text>
+			<rect x="18" y="184" width="30" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="28.383935546875" y="192" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,384) scale(1,-1)">42</text>
+			<rect x="18" y="154" width="30" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="30.6919677734375" y="162" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,324) scale(1,-1)">9</text>
+			<text x="18" y="137" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,274) scale(1,-1)">IDs [S]</text>
+			<rect x="93" y="197" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="108" y="197" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="123" y="197" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="138" y="197" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="93" y="182" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="108" y="182" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="123" y="182" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="138" y="182" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="93" y="167" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="108" y="167" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="123" y="167" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="138" y="167" width="13.599999999999994" height="13.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="89" y="147" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,294) scale(1,-1)">Hidden [S,D]</text>
+			<path d="M 49,196 L 85,196 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="85 196, 80.61209 198.3971, 80.61209 193.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="181" y="166" width="104" height="65" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="204.2849609375" y="207.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,415) scale(1,-1)">Decoder stack</text>
+			<text x="203.5794921875" y="195.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,391) scale(1,-1)">causal attention</text>
+			<text x="201.3646484375" y="183.5" style="font-family: Arial; font-size: 8.4px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,367) scale(1,-1)">+ channel mixing</text>
+			<path d="M 153,196 L 181,196 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="181 196, 176.6121 198.3971, 176.6121 193.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 285,196 L 318,196 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="318 196, 313.6121 198.3971, 313.6121 193.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="324" y="167" width="10" height="12" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="340" y="167" width="10" height="45" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="356" y="167" width="10" height="25" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="372" y="167" width="10" height="18" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="388" y="167" width="10" height="8" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<text x="323" y="147" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,294) scale(1,-1)">Last logits [V]</text>
+			<text x="329" y="225" style="font-family: Arial; font-size: 8.2px;fill: rgb(65%,41%,6%); stroke:none;" transform="translate(0,450) scale(1,-1)">sample ID 6</text>
+			<text x="18" y="112" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,224) scale(1,-1)">02  DECODE</text>
+			<rect x="18" y="67" width="30" height="25" rx="4" ry="4" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="30.6919677734375" y="75" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,150) scale(1,-1)">6</text>
+			<path d="M 50,79 L 93,79 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="93 79, 88.61209 81.39713, 88.61209 76.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="93" y="57" width="143" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="130.332666015625" y="81.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,163) scale(1,-1)">One new position</text>
+			<text x="117.323974609375" y="69.5" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,139) scale(1,-1)">query reads cached prefix</text>
+			<path d="M 236,79 L 271,79 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="271 79, 266.6121 81.39713, 266.6121 76.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="275" y="67" width="30" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="284.9239501953125" y="75" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,150) scale(1,-1)">P0</text>
+			<rect x="309" y="67" width="30" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="318.9239501953125" y="75" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,150) scale(1,-1)">P1</text>
+			<rect x="343" y="67" width="30" height="25" rx="4" ry="4" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="352.9239501953125" y="75" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,150) scale(1,-1)">P2</text>
+			<rect x="377" y="67" width="30" height="25" rx="4" ry="4" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="387.2684326171875" y="75" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,150) scale(1,-1)">+1</text>
+			<text x="274" y="48" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,96) scale(1,-1)">KV length: S -&gt; S + 1</text>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Prefill provides token 1; N emitted tokens need N - 1 further forwards.</text>
+		</g>
+	</g>
+</svg>

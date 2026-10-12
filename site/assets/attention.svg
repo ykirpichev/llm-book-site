@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="281" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 281" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="281"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-281)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="281" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="230" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="268" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,536) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="249" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,498) scale(1,-1)">Causal attention: mask, normalize, combine</text>
+			<rect x="18" y="237" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="213" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,426) scale(1,-1)">01  SCORES</text>
+			<rect x="18" y="178" width="16.6" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="36" y="178" width="16.6" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="54" y="178" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="72" y="178" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="90" y="178" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="18" y="160" width="16.6" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="36" y="160" width="16.6" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="54" y="160" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="72" y="160" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="90" y="160" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="18" y="142" width="16.6" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="36" y="142" width="16.6" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="54" y="142" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="72" y="142" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="90" y="142" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="18" y="124" width="16.6" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="36" y="124" width="16.6" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="54" y="124" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="72" y="124" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="90" y="124" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="18" y="106" width="16.6" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="36" y="106" width="16.6" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="54" y="106" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="72" y="106" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<rect x="90" y="106" width="16.599999999999994" height="16.599999999999994" rx="1" ry="1" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="42.25" y="183" style="font-family: Arial; font-size: 7px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,366) scale(1,-1)">x</text>
+			<text x="60.25" y="183" style="font-family: Arial; font-size: 7px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,366) scale(1,-1)">x</text>
+			<text x="78.25" y="183" style="font-family: Arial; font-size: 7px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,366) scale(1,-1)">x</text>
+			<text x="96.25" y="183" style="font-family: Arial; font-size: 7px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,366) scale(1,-1)">x</text>
+			<text x="60.25" y="165" style="font-family: Arial; font-size: 7px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,330) scale(1,-1)">x</text>
+			<text x="78.25" y="165" style="font-family: Arial; font-size: 7px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,330) scale(1,-1)">x</text>
+			<text x="96.25" y="165" style="font-family: Arial; font-size: 7px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,330) scale(1,-1)">x</text>
+			<text x="78.25" y="147" style="font-family: Arial; font-size: 7px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,294) scale(1,-1)">x</text>
+			<text x="96.25" y="147" style="font-family: Arial; font-size: 7px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,294) scale(1,-1)">x</text>
+			<text x="96.25" y="129" style="font-family: Arial; font-size: 7px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,258) scale(1,-1)">x</text>
+			<text x="18" y="89" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,178) scale(1,-1)">QK^T / sqrt(d)</text>
+			<text x="18" y="74" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,148) scale(1,-1)">x = excluded future</text>
+			<path d="M 116,151 L 156,151 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="156 151, 151.6121 153.3971, 151.6121 148.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="156" y="213" style="font-family: Arial; font-size: 8px;fill: rgb(65%,41%,6%); stroke:none;" transform="translate(0,426) scale(1,-1)">02  NORMALIZE</text>
+			<rect x="163" y="111" width="29" height="23.75" rx="3" ry="3" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="168.922900390625" y="95" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,190) scale(1,-1)">0.25</text>
+			<rect x="206" y="111" width="29" height="71.25" rx="3" ry="3" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="211.922900390625" y="95" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,190) scale(1,-1)">0.75</text>
+			<text x="156" y="74" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,148) scale(1,-1)">one eligible row</text>
+			<path d="M 246,151 L 276,151 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="276 151, 271.6121 153.3971, 271.6121 148.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<text x="276" y="213" style="font-family: Arial; font-size: 8px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,426) scale(1,-1)">03  WEIGHT VALUES</text>
+			<rect x="276" y="129" width="136" height="54" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="308.435302734375" y="159.0" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,318) scale(1,-1)">0.25 x 2 + 0.75 x 6</text>
+			<text x="337.9736328125" y="147.0" style="font-family: Arial; font-size: 8.5px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,294) scale(1,-1)">= 5</text>
+			<text x="276" y="99" style="font-family: Arial; font-size: 8.1px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,198) scale(1,-1)">O = softmax(scores) V</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">The tile schedule can avoid materializing the full score matrix.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Mask before normalization; an all-masked row needs an explicit policy.</text>
+		</g>
+	</g>
+</svg>

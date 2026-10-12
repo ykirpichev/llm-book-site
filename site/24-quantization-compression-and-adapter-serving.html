@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantization, Compression, and Adapter Serving · Engineering Large Language Models</title><meta name="description" content="Quantization, Compression, and Adapter Serving. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/24-quantization-compression-and-adapter-serving.html">
+<meta property="og:title" content="Quantization, Compression, and Adapter Serving"><meta property="og:description" content="Quantization, Compression, and Adapter Serving. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details open><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html" aria-current="page"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part III - LLM Inference Systems</div><article><header class="chapter-header"><p class="eyebrow">Chapter 24</p><h1>Quantization, Compression, and Adapter Serving</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#precision-as-a-systems-choice">Precision as a systems choice</a></li>
+<li><a href="#work-one-quantization-group-by-hand">Work one quantization group by hand</a></li>
+<li><a href="#why-quantization-algorithms-look-at-activations">Why quantization algorithms look at activations</a></li>
+<li><a href="#weight-only-quantization">Weight-only quantization</a></li>
+<li><a href="#weight-activation-and-floating-formats">Weight-activation and floating formats</a></li>
+<li><a href="#mxfp8-and-nvfp4-scales-are-hardware-operands">MXFP8 and NVFP4: scales are hardware operands</a></li>
+<li><a href="#kv-cache-quantization">KV-cache quantization</a></li>
+<li><a href="#compression-shifts-the-optimum">Compression shifts the optimum</a></li>
+<li><a href="#quantization-validation-ladder">Quantization validation ladder</a></li>
+<li><a href="#multi-adapter-serving">Multi-adapter serving</a></li>
+<li><a href="#adapter-lifecycle-and-isolation">Adapter lifecycle and isolation</a></li>
+<li><a href="#capacity-accounting-with-adapters">Capacity accounting with adapters</a></li>
+<li><a href="#design-exercises">Design Exercises</a></li>
+<li><a href="#worked-solutions">Worked Solutions</a><ul>
+<li><a href="#1-quantization-targets">1. Quantization targets</a></li>
+<li><a href="#2-smaller-but-slower">2. Smaller but slower</a></li>
+<li><a href="#3-evaluation-design">3. Evaluation design</a></li>
+<li><a href="#4-re-planning-after-quantization">4. Re-planning after quantization</a></li>
+<li><a href="#5-multi-adapter-serving">5. Multi-adapter serving</a></li>
+<li><a href="#6-isolation-and-versioning">6. Isolation and versioning</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>Compression changes capacity, bandwidth, arithmetic, layouts, calibration, and quality risk at once. Adapter serving adds another layer of dynamic state and batch compatibility. Neither is merely a smaller checkpoint.</p></div>
+
+<p>The performance model exposed decode's byte traffic, and fleet placement made memory a replica-count problem. Compression changes both. In the running example, streaming 14 GB of weights accounts for a 4.7 ms lower bound, while logical KV grows by about 131 kB per token. The earlier estimate of roughly 200 conversations depends on their lengths and memory reserve; it is not a fixed concurrency limit.</p>
+<h2 id="precision-as-a-systems-choice">Precision as a systems choice<a class="headerlink" href="#precision-as-a-systems-choice" title="Permanent link">¶</a></h2>
+<p>Quantization maps values to a lower-precision representation plus scale and possibly zero-point metadata. The useful question is not "How many bits?" but:</p>
+<ul>
+<li>which tensors are quantized;</li>
+<li>which operations consume the format directly;</li>
+<li>the scale granularity and metadata layout;</li>
+<li>accumulation and output precision;</li>
+<li>calibration or optimization data;</li>
+<li>hardware and kernel support;</li>
+<li>quality and performance at production shapes.</li>
+</ul>
+<p>Common families include:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Main bandwidth/capacity effect</th>
+<th>Common challenge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weight-only</td>
+<td>Smaller model reads and footprint</td>
+<td>Unpack/dequant overhead, small-row kernels</td>
+</tr>
+<tr>
+<td>Weight-activation</td>
+<td>Smaller operands and low-precision matrix path</td>
+<td>Activation outliers and dynamic scaling</td>
+</tr>
+<tr>
+<td>Floating low precision</td>
+<td>Wider dynamic range than integers at similar bits</td>
+<td>Scale policy and hardware availability</td>
+</tr>
+<tr>
+<td>KV quantization</td>
+<td>More context or batch, fewer KV bytes</td>
+<td>Attention sensitivity and write/read conversion</td>
+</tr>
+<tr>
+<td>Mixed precision</td>
+<td>Protect selected layers or channels</td>
+<td>More variants, conversions, and analysis</td>
+</tr>
+</tbody>
+</table></div>
+<p>The format name alone does not determine speed. Group size, packing order, scale placement, padding, and fused epilogue support can decide whether the kernel reaches the intended hardware path.</p>
+<h2 id="work-one-quantization-group-by-hand">Work one quantization group by hand<a class="headerlink" href="#work-one-quantization-group-by-hand" title="Permanent link">¶</a></h2>
+<p>For signed symmetric b-bit integer quantization, choose <code>Q=2^(b-1)-1</code> and scale <code>s=max(abs(x))/Q</code> for a nonzero group. Store <code>q=round(x/s)</code> clipped to <code>[-Q,Q]</code>, and reconstruct <code>x_hat=s*q</code>. This symmetric convention leaves one signed integer code unused; asymmetric formats instead introduce a zero point and a different range. The stored format must specify which convention it uses.</p>
+<p>With four bits and group maximum 7, the step size is one. Values <code>[0.2,0.8,7]</code> become <code>[0,1,7]</code>. The maximum rounding error inside the range is half a step, but the output error of a matrix multiply also depends on the activation values multiplying those errors. A rare large outlier can enlarge the scale enough to erase many small values. Smaller groups reduce that effect while adding scale traffic.</p>
+<p>The payload is not the whole checkpoint. Four-bit values with one FP16 scale per 128 weights use <code>4+16/128=4.125</code> bits per weight before padding and other metadata. One byte of scale per 16 four-bit values gives <code>4.5</code> bits per value. On a nominal 7B weights, those idealized layouts require about 3.61 GB and 3.94 GB respectively, rather than exactly 3.5 GB. Embeddings or sensitive layers retained at higher precision add more.</p>
+<p>The runnable <code>symmetric_quantize</code> reference demonstrates rounding, the zero-group convention, and outlier damage. It is not GPTQ, AWQ, or a hardware FP4 encoder. Its tests establish the stated scalar error bound, not model quality after quantization.</p>
+<h2 id="why-quantization-algorithms-look-at-activations">Why quantization algorithms look at activations<a class="headerlink" href="#why-quantization-algorithms-look-at-activations" title="Permanent link">¶</a></h2>
+<p>A layer's useful objective is often output reconstruction, such as minimizing <code>norm(XW-XW_hat)²</code> on calibration activations <code>X</code>, rather than minimizing unweighted weight error. An error in a weight multiplying a nearly inactive feature can matter less than the same error on a frequently large feature.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Core intervention</th>
+<th>What it does not establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPTQ</td>
+<td>Use approximate second-order reconstruction information while quantizing weights and compensating remaining error</td>
+<td>A universally optimal rounding or a fast runtime for every layout</td>
+</tr>
+<tr>
+<td>AWQ</td>
+<td>Use activation statistics to choose channel scaling that protects salient weight directions</td>
+<td>Immunity to calibration or domain shift</td>
+</tr>
+<tr>
+<td>SmoothQuant</td>
+<td>Redistribute scale between activation and weight channels to make activation quantization easier</td>
+<td>Elimination of quantization error in both operands</td>
+</tr>
+<tr>
+<td>Rotation methods such as SpinQuant</td>
+<td>Change equivalent internal bases to distribute outliers before low-bit quantization</td>
+<td>Free rotations through arbitrary nonlinearities or guaranteed speedup</td>
+</tr>
+</tbody>
+</table></div>
+<p>Primary references are <a href="https://arxiv.org/abs/2210.17323">GPTQ</a>, <a href="https://arxiv.org/abs/2306.00978">AWQ</a>, <a href="https://arxiv.org/abs/2211.10438">SmoothQuant</a>, and <a href="https://arxiv.org/abs/2405.16406">SpinQuant</a>. The methods target different constraints; do not infer that a newer publication dominates all older formats and kernels.</p>
+<p>For the scale-redistribution idea, insert an invertible diagonal matrix <code>D</code>: <code>XW=(XD^-1)(DW)</code>. The full-precision product is unchanged, while the operands' quantization ranges change. This identity does not say the quantized product is unchanged. Likewise, an orthogonal rotation can preserve a compatible linear computation while changing rounding error. Nonlinear activations and normalization require a valid placement or compensation; rotate every tensor arbitrarily and the original model is lost.</p>
+<p>Calibrate on the target input distribution, then evaluate on a held-out distribution. Long reasoning, code, vision tokens, and rare languages can produce ranges missing from short generic prose. If the quantization method is tuned repeatedly on one calibration benchmark, retain an untouched quality set. Compare against a simple round-to-nearest baseline and report both quality and deployed kernel time.</p>
+<h2 id="weight-only-quantization">Weight-only quantization<a class="headerlink" href="#weight-only-quantization" title="Permanent link">¶</a></h2>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/quantization_path.svg" width="430" height="256" alt="The packed weights and their scale metadata form one artifact contract. The serving kernel must consume that exact representation; reduced storage alone does not establish faster execution." loading="lazy"></div><a class="figure-open" href="assets/quantization_path.svg">Open full diagram ↗</a><figcaption><p>The packed weights and their scale metadata form one artifact contract. The serving kernel must consume that exact representation; reduced storage alone does not establish faster execution.</p></figcaption></figure>
+
+<p>In small-batch decode, weight reads often dominate dense linear layers. Weight-only quantization stores packed low-bit weights, loads scales, reconstructs or directly consumes low-precision values, and multiplies by higher-precision activations.</p>
+<p>Smaller weights can:</p>
+<ul>
+<li>reduce step latency when bandwidth-bound;</li>
+<li>make the model fit on fewer devices;</li>
+<li>leave more memory for KV and batch;</li>
+<li>reduce model load and replica startup time.</li>
+</ul>
+<p>The path can lose if unpack and scale work is not overlapped, tensor-core instructions do not support the exact format, group metadata is large, layout conversion occurs at runtime, or the compressed model shifts the bottleneck to KV, communication, or launch overhead.</p>
+<p>Calibration-aware methods protect important weights or choose scales using representative activations. The serving team still owns format validation because a high-quality checkpoint can be paired with a poor runtime layout.</p>
+<p>On the running service, shrinking streamed weights from about 14 GB toward 4 GB reduces the weight-read contribution at 3 TB/s from about 4.7 ms to 1.3 ms. That is not a prediction of token-rate improvement. At the earlier eight-request, 4096-token context, the roughly 4.3 GB of FP16 KV reads remain: the combined ideal HBM floor moves from about 6.1 ms to 2.8 ms before unpacking, computation, collectives, or scheduling. Compression shifts the dominant term instead of accelerating every byte equally.</p>
+<h2 id="weight-activation-and-floating-formats">Weight-activation and floating formats<a class="headerlink" href="#weight-activation-and-floating-formats" title="Permanent link">¶</a></h2>
+<p>Quantizing activations can unlock lower-precision matrix instructions and reduce intermediate traffic. Activation distributions are input-dependent and often contain outliers. Strategies include per-token or per-row dynamic scales, offline transformations that move quantization difficulty between activations and weights, selective higher precision, and block-scaled floating formats.</p>
+<p>Dynamic scaling adds reductions, metadata, and synchronization. Offline scaling depends on calibration coverage. Per-tensor scales are cheap but sensitive to outliers; per-channel, row, or block scales track range better but increase metadata and may complicate kernels.</p>
+<p>Accumulate sensitive reductions in an appropriate wider type. Protect normalization, logits, embeddings, or selected layers when evidence shows they dominate error. "Everything at one dtype" is an implementation convenience, not a quality principle.</p>
+<h2 id="mxfp8-and-nvfp4-scales-are-hardware-operands">MXFP8 and NVFP4: scales are hardware operands<a class="headerlink" href="#mxfp8-and-nvfp4-scales-are-hardware-operands" title="Permanent link">¶</a></h2>
+<p>Blackwell-era low-precision paths use block scales to preserve useful local range. In the documented <a href="https://docs.nvidia.com/deeplearning/transformer-engine/examples/fp8_primer.html">Transformer Engine FP8/FP4 recipes</a>, MXFP8 groups 32 values with a power-of-two scale, while NVFP4 uses E2M1 four-bit values with finer blocks and additional scaling. Exact training recipes include operation-specific choices; consult the pinned runtime when selecting a layout rather than treating a format name as the complete recipe.</p>
+<p>The <a href="https://docs.nvidia.com/deeplearning/transformer-engine/features/low_precision_training/nvfp4/nvfp4.html">NVFP4 recipe documentation</a> describes block-scale layout requirements and safeguards such as transformations and rounding choices for training. A packed checkpoint, the matrix instruction's operand layout, and the training quantizer are separate artifacts. In particular, quantizing a matrix by rows and then transposing its codes does not generally produce the same result as transposing the original matrix and quantizing its new rows.</p>
+<p>For a small original example, imagine one row containing values <code>[1,1,1,100]</code>. A shared row scale sacrifices resolution for the three small values. After transposition into a different block grouping, those values may share scales with different neighbors. Both orientations may be required by forward and backward GEMMs. The extra representation and conversion work belongs in the memory/time ledger.</p>
+<p>Separate three experiments: post-training quantization of frozen weights, quantization-aware fine-tuning, and low-precision pretraining. Passing the first does not validate gradients in the third. Training must preserve convergence across many steps, not just one layer's output error. Keep sensitive statistics and state wider where required, test scale updates after outliers, and compare quality at equal compute as well as equal step count.</p>
+<h2 id="kv-cache-quantization">KV-cache quantization<a class="headerlink" href="#kv-cache-quantization" title="Permanent link">¶</a></h2>
+<p>KV state grows with live cached tokens, so lower precision can increase concurrency or context and reduce attention bandwidth. Keys affect attention scores; values affect the weighted sum, and their sensitivities may differ by layer, head, token position, and model.</p>
+<p>Scale choices include per-tensor, per-head, per-channel, per-token, or grouped blocks. Finer scales improve range tracking but consume metadata and append-time work. Dynamic token scales may require a reduction when KV is written. The attention kernel must dequantize without destroying locality or occupancy.</p>
+<p>Evaluate long-context retrieval, position-sensitive tasks, multi-turn conversations, rare tokens, tool-use formats, and output distributions, not only short perplexity. A format that doubles theoretical capacity but slows attention can reduce serving capacity under latency SLOs.</p>
+<p>For the running service, halving KV payload bytes moves ideal capacity toward 900,000 cached tokens - about 400 median conversations per replica - before scale metadata and reserve. Four-bit KV could halve payload again. At a fixed live-token count, each halving reduces ideal KV traffic, but increased admission can spend that saving on more state. The 107,000-token traffic crossover assumes FP16 weights and KV; it must be recomputed whenever either format changes.</p>
+<h2 id="compression-shifts-the-optimum">Compression shifts the optimum<a class="headerlink" href="#compression-shifts-the-optimum" title="Permanent link">¶</a></h2>
+<p>Suppose uncompressed weights require a four-device tensor-parallel group. A weight format that fits the model plus reserve on two devices may create twice as many replicas, reduce collective degree, and change the best batch. This fleet-level gain can exceed its isolated kernel speedup.</p>
+<p>The reverse can occur: a quantized format frees memory, the scheduler admits a larger batch, and longer iterations violate token-cadence SLOs. Re-tune group size, batch, KV budget, graph shapes, and autoscaling after changing precision.</p>
+<h2 id="quantization-validation-ladder">Quantization validation ladder<a class="headerlink" href="#quantization-validation-ladder" title="Permanent link">¶</a></h2>
+<p>Use a staged evaluation:</p>
+<ol>
+<li>tensor and layer numerical comparisons;</li>
+<li>teacher-forced token probability or perplexity by domain;</li>
+<li>generation quality, task, safety, and structured-output suites;</li>
+<li>long-context, multilingual, code, rare-slice, and adversarial tests;</li>
+<li>kernel benchmarks across batch, context, and alignment shapes;</li>
+<li>end-to-end replay with scheduling, KV pressure, and target hardware;</li>
+<li>canary with slice metrics, rollback, and version isolation.</li>
+</ol>
+<p>Measure both mean quality and regressions concentrated in specific layers, languages, adapters, or long contexts. Use the same sampling seeds or distributional test appropriate to the reproducibility contract.</p>
+<aside class="callout pitfall"><p class="callout-title">A smaller model can be a slower service</p><p>Checkpoint bytes do not reveal unpack cost, scale traffic, unsupported instructions, layout conversion, collective changes, or the batch and group size the scheduler will choose. Benchmark the deployed artifact and re-plan the fleet.</p></aside>
+
+<h2 id="multi-adapter-serving">Multi-adapter serving<a class="headerlink" href="#multi-adapter-serving" title="Permanent link">¶</a></h2>
+<p>Low-rank adapters modify selected linear layers while sharing a base model. Serving many adapters on separate full replicas wastes base weights. A multi-adapter engine keeps the base resident, loads adapter matrices dynamically, and groups adapter work across requests.</p>
+<p>For a linear layer with base output <code>x W</code>, a low-rank update has the form:</p>
+<p><code>output = x W + scale times x A B</code></p>
+<p>Requests in one batch may use different <code>A</code> and <code>B</code>. The engine can execute grouped low-rank operations, segment tokens by adapter, or fuse adapter work into a specialized path. Tiny ranks make launch and indexing overhead important; large or multiple adapters can create meaningful compute and memory pressure.</p>
+<p>Adapter batching should not require every sequence to use the same adapter, but completely unstructured mixtures can reduce locality. Track adapter ID and rank as scheduling features and limit variant explosion.</p>
+<h2 id="adapter-lifecycle-and-isolation">Adapter lifecycle and isolation<a class="headerlink" href="#adapter-lifecycle-and-isolation" title="Permanent link">¶</a></h2>
+<p>An adapter has identity, base-model compatibility, rank and target modules, dtype, tokenizer/template expectations, authorization, and version. Loading should verify a manifest and content digest before publication. Keep reference counts while requests execute; evict only when no in-flight use remains.</p>
+<p>An adapter cache trades load latency against device memory and batch capacity. Eviction value depends on request frequency, load cost, bytes, and whether the base worker can serve useful traffic while loading. Preload latency-critical adapters, but cap tenants so one customer cannot fill every worker.</p>
+<p>Adapter and prefix identities interact: KV produced with one adapter cannot generally be reused under another. A rollout of an adapter version requires cache namespace separation just like a base-model rollout.</p>
+<h2 id="capacity-accounting-with-adapters">Capacity accounting with adapters<a class="headerlink" href="#capacity-accounting-with-adapters" title="Permanent link">¶</a></h2>
+<p>A worker memory budget includes:</p>
+<p><code>base weights + resident adapters + active KV + reusable KV + workspaces + graph buffers + allocator reserve</code></p>
+<p>Adapter count alone is misleading because ranks and targeted layers differ. Account bytes and measured per-token work. For sparse popularity, maintain a warm subset and route by adapter locality. For uniformly hot adapters, replicate them. For a long tail, consider host-resident staging, but include transfer time and queue hot spots.</p>
+<h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
+<ol>
+<li>Compare weight-only, weight-activation, and KV quantization as serving interventions.</li>
+<li>Why can a four-bit checkpoint be smaller but slower than a higher-precision one?</li>
+<li>Design a quality and performance evaluation for a new quantization recipe.</li>
+<li>How can quantization change the optimal parallelism and batching plan?</li>
+<li>Design multi-adapter batching and residency management.</li>
+<li>What isolation and versioning rules connect adapters, tokenizers, and prefix caches?</li>
+</ol>
+<h2 id="worked-solutions">Worked Solutions<a class="headerlink" href="#worked-solutions" title="Permanent link">¶</a></h2>
+<h3 id="1-quantization-targets">1. Quantization targets<a class="headerlink" href="#1-quantization-targets" title="Permanent link">¶</a></h3>
+<p>Weight-only primarily reduces model footprint and decode weight bandwidth while leaving activation compute higher precision; it pays unpack and scale cost. Weight-activation can use lower-precision matrix paths and reduce operand traffic, but activation outliers, dynamic scales, and accumulation matter. KV quantization targets context capacity and attention bandwidth, adding append/read conversion and long-context quality risk. Choose the tensor whose bytes control the target phase and require a supported kernel and quality contract.</p>
+<h3 id="2-smaller-but-slower">2. Smaller but slower<a class="headerlink" href="#2-smaller-but-slower" title="Permanent link">¶</a></h3>
+<p>The runtime may unpack into a wider type, read many group scales, execute scalar conversions, use an unsupported or poorly tiled matrix path, or convert layouts at load or every step. The shape may be compute-bound already, or compression may expose KV, collective, sampling, or launch overhead. Measure achieved bandwidth/compute, instruction path, scale and conversion traffic, kernel time by layer and shape, group size, batch, and end-to-end goodput.</p>
+<h3 id="3-evaluation-design">3. Evaluation design<a class="headerlink" href="#3-evaluation-design" title="Permanent link">¶</a></h3>
+<p>Validate layers numerically, then probability/perplexity by representative domain, task and safety quality, generation behavior, long-context retrieval, code/multilingual/rare slices, and adapters. Benchmark exact deployed kernels across batch, context, alignment, and hardware. Replay production arrivals with KV pressure and measure first-token/cadence SLOs, memory, energy if relevant, and goodput. Canary by quantization version with rollback and cache isolation; do not infer production quality from one aggregate benchmark.</p>
+<h3 id="4-re-planning-after-quantization">4. Re-planning after quantization<a class="headerlink" href="#4-re-planning-after-quantization" title="Permanent link">¶</a></h3>
+<p>Smaller weights may let the model use fewer tensor-parallel devices, increasing replicas and reducing collectives. Freed memory permits more KV or adapters and a larger batch. Faster matrix work can make attention, communication, or host overhead dominant. Re-sweep group size, replica count, batch and iteration budget, KV allocation, graph variants, and autoscaling on the new artifact; the old optimum is no longer evidence.</p>
+<h3 id="5-multi-adapter-serving">5. Multi-adapter serving<a class="headerlink" href="#5-multi-adapter-serving" title="Permanent link">¶</a></h3>
+<p>Share one base model, tag tokens or sequences by adapter, and execute low-rank updates through grouped or segmented operations that support mixed adapters without padding every request to one rank. Cache adapters by expected saved load time per byte, preload latency-critical ones, route with bounded locality, and keep per-tenant quotas. Version manifests, validate base compatibility, reference-count in-flight use, and expose fallback or rejection when an adapter cannot load within SLO.</p>
+<h3 id="6-isolation-and-versioning">6. Isolation and versioning<a class="headerlink" href="#6-isolation-and-versioning" title="Permanent link">¶</a></h3>
+<p>Adapter identity includes content digest, base-model version, target modules, rank, scale, dtype, and any tokenizer/template requirements. Authenticate access before routing or loading. Prefix-cache keys include the exact adapter and tokenizer/template identity, so state never crosses incompatible versions or tenants. Rollout publishes a new namespace, drains references to the old one, and deletes adapter and cache artifacts under the same retention policy.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="23-parallel-replicated-and-disaggregated-serving.html"><small>← Previous</small>Parallel, Replicated, and Disaggregated Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><small>Next →</small>Production Architecture, Capacity, and Reliability</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

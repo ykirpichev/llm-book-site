@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="441" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 441" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="441"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-441)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="441" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="390" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="428" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,856) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="409" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,818) scale(1,-1)">Inside a DiT block: conditioning modulates both residual paths</text>
+			<rect x="18" y="397" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="378" style="font-family: Arial; font-size: 8px;fill: rgb(65%,41%,6%); stroke:none;" transform="translate(0,756) scale(1,-1)">CONDITIONING</text>
+			<rect x="18" y="329" width="157" height="36" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="41.92578125" y="350.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,700) scale(1,-1)">Timestep + class embedding</text>
+			<text x="84.498046875" y="338.0" style="font-family: Arial; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,676) scale(1,-1)">c [B,D]</text>
+			<path d="M 175,347 L 230,347 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="230 347, 225.6121 349.3971, 225.6121 344.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="230" y="329" width="182" height="36" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="281.654296875" y="350.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,700) scale(1,-1)">SiLU + linear D -&gt; 6D</text>
+			<text x="276.087890625" y="338.0" style="font-family: Arial; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,676) scale(1,-1)">2 shifts, 2 scales, 2 gates</text>
+			<text x="18" y="243" style="font-family: Arial; font-size: 10px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,486) scale(1,-1)">X</text>
+			<rect x="60" y="229" width="89" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="83.908837890625" y="251.0" style="font-family: Arial; font-size: 7.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,502) scale(1,-1)">LayerNorm</text>
+			<text x="75.12431640625" y="239.0" style="font-family: Arial; font-size: 7.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,478) scale(1,-1)">then shift + scale</text>
+			<rect x="168" y="229" width="95" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="189.9453125" y="251.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,502) scale(1,-1)">Self-attention</text>
+			<text x="183.705078125" y="239.0" style="font-family: Arial; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,478) scale(1,-1)">all N patch tokens</text>
+			<rect x="281" y="229" width="59" height="38" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="298.577197265625" y="251.0" style="font-family: Arial; font-size: 7.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,502) scale(1,-1)">Gate 1</text>
+			<text x="297.28037109375" y="239.0" style="font-family: Arial; font-size: 7.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,478) scale(1,-1)">multiply</text>
+			<rect x="373" y="232" width="27" height="32" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="383.2880859375" y="245.0" style="font-family: Arial; font-size: 11px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,490) scale(1,-1)">+</text>
+			<path d="M 31,248 L 60,248 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="60 248, 55.61209 250.3971, 55.61209 245.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 149,248 L 168,248 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="168 248, 163.6121 250.3971, 163.6121 245.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 263,248 L 281,248 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="281 248, 276.6121 250.3971, 276.6121 245.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 340,248 L 373,248 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="373 248, 368.6121 250.3971, 368.6121 245.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 31,248 L 31,282 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 31,282 L 386,282 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 386,282 L 386,264 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="386 264, 388.3971 268.3879, 383.6029 268.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<text x="168" y="298" style="font-family: Arial; font-size: 8px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,596) scale(1,-1)">identity bypass</text>
+			<text x="18" y="123" style="font-family: Arial; font-size: 10px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,246) scale(1,-1)">U</text>
+			<rect x="60" y="109" width="89" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="83.908837890625" y="131.0" style="font-family: Arial; font-size: 7.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,262) scale(1,-1)">LayerNorm</text>
+			<text x="75.12431640625" y="119.0" style="font-family: Arial; font-size: 7.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,238) scale(1,-1)">then shift + scale</text>
+			<rect x="168" y="109" width="95" height="38" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="207.056640625" y="131.0" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,262) scale(1,-1)">MLP</text>
+			<text x="183.705078125" y="119.0" style="font-family: Arial; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,238) scale(1,-1)">all N patch tokens</text>
+			<rect x="281" y="109" width="59" height="38" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="298.577197265625" y="131.0" style="font-family: Arial; font-size: 7.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,262) scale(1,-1)">Gate 2</text>
+			<text x="297.28037109375" y="119.0" style="font-family: Arial; font-size: 7.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,238) scale(1,-1)">multiply</text>
+			<rect x="373" y="112" width="27" height="32" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="383.2880859375" y="125.0" style="font-family: Arial; font-size: 11px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,250) scale(1,-1)">+</text>
+			<path d="M 31,128 L 60,128 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="60 128, 55.61209 130.3971, 55.61209 125.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 149,128 L 168,128 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="168 128, 163.6121 130.3971, 163.6121 125.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 263,128 L 281,128 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="281 128, 276.6121 130.3971, 276.6121 125.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 340,128 L 373,128 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="373 128, 368.6121 130.3971, 368.6121 125.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 31,128 L 31,162 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 31,162 L 386,162 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 386,162 L 386,144 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="386 144, 388.3971 148.3879, 383.6029 148.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<text x="168" y="178" style="font-family: Arial; font-size: 8px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,356) scale(1,-1)">identity bypass</text>
+			<path d="M 400,248 L 415,248 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 415,248 L 415,187 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 415,187 L 31,187 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 31,187 L 31,128 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="31 128, 33.39713 132.3879, 28.60287 132.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 301,329 L 301,311 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 301,311 L 104,311 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 104,311 L 104,267 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="104 267, 106.3971 271.3879, 101.6029 271.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<path d="M 301,311 L 310,311 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 310,311 L 310,267 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="310 267, 312.3971 271.3879, 307.6029 271.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<path d="M 412,347 L 425,347 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 425,347 L 425,175 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 425,175 L 104,175 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 104,175 L 104,147 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="104 147, 106.3971 151.3879, 101.6029 151.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<path d="M 310,175 L 310,147 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="310 147, 312.3971 151.3879, 307.6029 151.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<path d="M 400,128 L 410,128 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 410,128 L 410,98 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="410 98, 412.3971 102.3879, 407.6029 102.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="405" y="80" style="font-family: Arial; font-size: 10px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,160) scale(1,-1)">Y</text>
+			<text x="18" y="80" style="font-family: Arial; font-size: 8.4px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,160) scale(1,-1)">Each conditioning vector is broadcast from [B,D] to [B,N,D].</text>
+			<text x="18" y="61" style="font-family: Arial; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,122) scale(1,-1)">Attention mixes patches; the MLP acts independently at each patch.</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">adaLN-Zero: zero-initialized modulation makes both residual gates zero.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">At initialization this block is an identity map; the final output head is separate.</text>
+		</g>
+	</g>
+</svg>

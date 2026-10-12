@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefill, Decode, and Performance Modeling · Engineering Large Language Models</title><meta name="description" content="Prefill, Decode, and Performance Modeling. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/19-prefill-decode-and-performance-modeling.html">
+<meta property="og:title" content="Prefill, Decode, and Performance Modeling"><meta property="og:description" content="Prefill, Decode, and Performance Modeling. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details open><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html" aria-current="page"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part III - LLM Inference Systems</div><article><header class="chapter-header"><p class="eyebrow">Chapter 19</p><h1>Prefill, Decode, and Performance Modeling</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#phase-anatomy">Phase anatomy</a></li>
+<li><a href="#transformer-work-per-phase">Transformer work per phase</a></li>
+<li><a href="#arithmetic-intensity-and-roofline-reasoning">Arithmetic intensity and roofline reasoning</a></li>
+<li><a href="#a-lower-bound-model-for-decode">A lower-bound model for decode</a><ul>
+<li><a href="#the-running-services-step-floor">The running service's step floor</a></li>
+</ul>
+</li>
+<li><a href="#kv-cache-accounting">KV-cache accounting</a></li>
+<li><a href="#batch-as-a-reuse-and-latency-control">Batch as a reuse and latency control</a></li>
+<li><a href="#long-prompts-and-chunked-prefill">Long prompts and chunked prefill</a></li>
+<li><a href="#prefix-reuse-changes-prefill-accounting">Prefix reuse changes prefill accounting</a></li>
+<li><a href="#phase-specific-optimization">Phase-specific optimization</a></li>
+<li><a href="#design-exercises">Design Exercises</a></li>
+<li><a href="#worked-solutions">Worked Solutions</a><ul>
+<li><a href="#1-different-phase-bounds">1. Different phase bounds</a></li>
+<li><a href="#2-kv-memory">2. KV memory</a></li>
+<li><a href="#3-decode-batch">3. Decode batch</a></li>
+<li><a href="#4-long-context-decode">4. Long-context decode</a></li>
+<li><a href="#5-chunked-prefill">5. Chunked prefill</a></li>
+<li><a href="#6-multimodal-accounting">6. Multimodal accounting</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>A request moves through phases with different shapes and bottlenecks. Prefill exposes token parallelism and often high arithmetic intensity; decode is sequential across time and repeatedly reads weights and growing KV state.</p></div>
+
+<p>The lifecycle defined where time can go; this section models how much the model itself must cost. The tool is the same resource ledger used throughout the book: count the bytes each phase must move and the FLOPs it must execute, and let the running service make the quantities concrete.</p>
+<h2 id="phase-anatomy">Phase anatomy<a class="headerlink" href="#phase-anatomy" title="Permanent link">¶</a></h2>
+<p>Text-only autoregressive serving has two primary model phases:</p>
+<ul>
+<li><strong>Prefill</strong> processes all uncached prompt tokens, produces the first-token state, and materializes their KV cache.</li>
+<li><strong>Decode</strong> adds one token per active sequence per iteration, reads prior KV state, samples a token, and appends new KV.</li>
+</ul>
+<p>Multimodal models may add an encoder phase before prefill. Image, audio, or video preprocessing and encoding can dominate first-token latency, expand into many model tokens, and require a different accelerator profile. Treat encode, prefill, and decode as distinct stages even when one engine executes all three.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Prefill</th>
+<th>Decode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token parallelism</td>
+<td>Many prompt positions</td>
+<td>One new position per sequence</td>
+</tr>
+<tr>
+<td>Typical linear shape</td>
+<td>Large token dimension</td>
+<td>Small token dimension, often batch-sized</td>
+</tr>
+<tr>
+<td>Common limit</td>
+<td>Compute or attention IO</td>
+<td>Weight/KV bandwidth, collectives, launch overhead</td>
+</tr>
+<tr>
+<td>KV behavior</td>
+<td>Creates prompt state</td>
+<td>Reads history and appends one position</td>
+</tr>
+<tr>
+<td>Primary user metric</td>
+<td>Time to first token</td>
+<td>Token cadence and output rate</td>
+</tr>
+</tbody>
+</table></div>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/roofline.svg" width="430" height="298" alt="A numerical teaching roofline with 1 TB/s memory bandwidth and a 100 TFLOP/s arithmetic ceiling. The knee is at 100 FLOP/byte. The highlighted point lies on a theoretical ceiling, not a measured kernel result; actual throughput can be lower." loading="lazy"></div><a class="figure-open" href="assets/roofline.svg">Open full diagram ↗</a><figcaption><p>A numerical teaching roofline with 1 TB/s memory bandwidth and a 100 TFLOP/s arithmetic ceiling. The knee is at 100 FLOP/byte. The highlighted point lies on a theoretical ceiling, not a measured kernel result; actual throughput can be lower.</p></figcaption></figure>
+
+<h2 id="transformer-work-per-phase">Transformer work per phase<a class="headerlink" href="#transformer-work-per-phase" title="Permanent link">¶</a></h2>
+<p>Each layer performs normalization, projections for attention, attention itself, an output projection, another normalization, and an MLP, with residual paths and optional routing for mixture-of-experts models.</p>
+<p>For a dense model, most parameter FLOPs occur in linear layers. Prefill applies them to many prompt positions at once, creating GEMM shapes with substantial reuse. Decode applies them to one new position per sequence, so the effective token dimension is approximately active batch size.</p>
+<p>Attention has a different scaling. For sequence length <code>S</code> and head dimension <code>d</code>, full causal prefill performs work proportional to <code>S squared d</code> but IO-aware kernels avoid materializing the full score matrix. One decode query attends to <code>S</code> cached keys and values, so per-step attention work and KV traffic grow approximately linearly with context length. At very long context, attention can dominate a decode step even when weight reads dominate at shorter context.</p>
+<h2 id="arithmetic-intensity-and-roofline-reasoning">Arithmetic intensity and roofline reasoning<a class="headerlink" href="#arithmetic-intensity-and-roofline-reasoning" title="Permanent link">¶</a></h2>
+<p>Arithmetic intensity is useful FLOPs divided by bytes moved from the limiting memory level. A first-order roofline is:</p>
+<p><code>attainable compute rate &lt;= min(peak compute, bandwidth times arithmetic intensity)</code></p>
+<p>For an unbatched decode linear layer, a weight may be fetched for only one multiply-accumulate before the next layer. Batching sequences reuses each weight across rows, raising intensity. Weight quantization reduces bytes but adds scale reads and dequantization. A fused epilogue removes intermediate reads and writes. The correct denominator is bytes actually transferred, not tensor size on paper.</p>
+<p>Prefill matrix multiplications can become compute-bound because tiled kernels reuse weights and activations. Attention can remain IO-bound if an implementation materializes scores or makes extra HBM passes. The roofline identifies a bound, not a schedule: low achieved performance may still come from poor tiling, serialization, launch gaps, or an imbalanced distributed peer.</p>
+<h2 id="a-lower-bound-model-for-decode">A lower-bound model for decode<a class="headerlink" href="#a-lower-bound-model-for-decode" title="Permanent link">¶</a></h2>
+<p>Let <code>W</code> be active model weight bytes per replica or model-parallel group and <code>BW_w</code> sustainable bandwidth for those reads. For small-batch decode:</p>
+<p><code>t_weights &gt;= W / BW_w</code></p>
+<p>Let <code>K(S, B)</code> be KV bytes read at current context and batch. When weights and KV share one HBM interface with bandwidth ceiling <code>BW</code>, their traffic consumes the same resource. Ignoring other traffic gives:</p>
+<p><code>t_step &gt;= max((W + K(S, B)) / BW, t_compute)</code></p>
+<p>Compute may overlap memory traffic, but weight and KV bytes still count against the shared bandwidth budget. With distinct memory paths, use a separate traffic bound for each. Add collective and host overhead only to the extent that it is exposed on the critical path; summing all measured communication with the roofline term can double-count overlap. Use consistent per-device or group-wide byte and bandwidth units, and measure access-pattern efficiency rather than treating an unrelated throughput measurement as a ceiling.</p>
+<p>If latency is near the weight-read bound, optimizing scalar arithmetic cannot produce a large gain. Reduce bytes, increase batch reuse, improve placement, or change the model. If latency is far above every bound, examine kernel efficiency, launch gaps, collectives, and scheduling.</p>
+<h3 id="the-running-services-step-floor">The running service's step floor<a class="headerlink" href="#the-running-services-step-floor" title="Permanent link">¶</a></h3>
+<p>Plug in the numbers. Weights are approximately 14 GB in FP16 and the replica sustains roughly 3 TB/s from HBM, so a small-batch decode step cannot beat:</p>
+<p><code>t_weights &gt;= 14e9 / 3e12 = 4.7 ms</code></p>
+<p>That is a weight-only ceiling near 210 steps per second, shared by every sequence in the batch. At batch 8 with 4,096-token contexts, a step additionally reads about <code>8 * 4096 * 131 kB = 4.3 GB</code> of KV, raising the shared-HBM floor to about 6.1 ms before other costs. Weight and KV byte counts are equal when the batch holds about 107,000 cached tokens (<code>14 GB / 131 kB</code>) - for example, eight sequences of about 13,000 tokens each. This is a traffic crossover, not a guarantee about which kernel controls latency. It reappears in the KV, quantization, and disaggregation sections.</p>
+<h2 id="kv-cache-accounting">KV-cache accounting<a class="headerlink" href="#kv-cache-accounting" title="Permanent link">¶</a></h2>
+<p>For layers <code>L</code>, batch <code>B</code>, cached sequence length <code>S</code>, KV heads <code>H_kv</code>, head dimension <code>d</code>, and element bytes <code>b</code>:</p>
+<p><code>KV_bytes = 2 L B S H_kv d b</code></p>
+<p>The factor two represents keys and values. For heterogeneous sequence lengths, replace <code>B S</code> with the sum of cached tokens across sequences. Add page-table metadata, partial blocks, allocator reserve, prefix-cache entries, speculative branches, and temporary workspaces.</p>
+<p>This equation makes architectural effects explicit. Grouped-query or multi-query attention reduces <code>H_kv</code>. Lower KV precision reduces <code>b</code>. Sliding-window attention caps effective <code>S</code> for selected layers. None of these is free: each changes model quality, kernels, or both.</p>
+<p>For the running service the equation gives <code>2 * 32 * 8 * 128 * 2 = 131072</code> bytes per cached token. A median request holding 2,300 tokens occupies 301,465,600 bytes. Subtracting 14,000,000,000 weight bytes and the explicit 8 GiB reserve from 80,000,000,000 device bytes leaves 57,410,065,408 bytes: 438,004 cached tokens, or 106 complete 4,096-token reservations before page rounding. This is the ledger computed by <code>examples/reference_config.py</code> and used in Part I. Treating the device as 80 GiB would incorrectly add almost eleven such reservations. Every architectural lever above moves one factor of the product.</p>
+<h2 id="batch-as-a-reuse-and-latency-control">Batch as a reuse and latency control<a class="headerlink" href="#batch-as-a-reuse-and-latency-control" title="Permanent link">¶</a></h2>
+<p>Increasing active decode batch can reuse weights and amortize launches, but it also:</p>
+<ul>
+<li>increases per-iteration duration;</li>
+<li>consumes more KV capacity;</li>
+<li>may raise collective message size;</li>
+<li>delays newly arrived work until a scheduling boundary;</li>
+<li>makes one iteration include more heterogeneous states.</li>
+</ul>
+<p>Therefore the useful batch is SLO-dependent. Throughput-oriented jobs may use a large batch near saturation. Interactive traffic often needs a smaller iteration budget or a deadline-aware scheduler. Report the full throughput-latency curve rather than one maximum-throughput point.</p>
+<h2 id="long-prompts-and-chunked-prefill">Long prompts and chunked prefill<a class="headerlink" href="#long-prompts-and-chunked-prefill" title="Permanent link">¶</a></h2>
+<p>A long prefill is efficient in isolation but can monopolize an accelerator long enough to stall active decodes. Chunked prefill divides uncached prompt tokens into bounded pieces and interleaves them with decode iterations. The chunk size trades:</p>
+<ul>
+<li>smaller generation gaps versus better prefill kernel efficiency;</li>
+<li>earlier service for other requests versus later first token for the long request;</li>
+<li>stable iteration shapes versus more scheduling and state transitions.</li>
+</ul>
+<p>Chunk by a measured compute or time budget rather than assuming equal token chunks cost the same. Attention work changes with prefix length, and multimodal tokens or architecture-specific layers may have different cost.</p>
+<h2 id="prefix-reuse-changes-prefill-accounting">Prefix reuse changes prefill accounting<a class="headerlink" href="#prefix-reuse-changes-prefill-accounting" title="Permanent link">¶</a></h2>
+<p>When a request reuses cached state for <code>S_hit</code> prefix tokens and has <code>S_new</code> uncached tokens, its prefill work is determined primarily by <code>S_new</code> plus attention against the reused history. A high token hit rate can reduce compute while consuming substantial cache memory. Distinguish:</p>
+<ul>
+<li>request hit rate;</li>
+<li>reused-token fraction;</li>
+<li>prefill FLOPs avoided;</li>
+<li>first-token time saved;</li>
+<li>bytes occupied and eviction cost.</li>
+</ul>
+<p>Routing a request away from a useful prefix may cost more than waiting briefly for the node that holds it. Cache locality becomes a scheduling input rather than a storage statistic.</p>
+<h2 id="phase-specific-optimization">Phase-specific optimization<a class="headerlink" href="#phase-specific-optimization" title="Permanent link">¶</a></h2>
+<p><strong>Prefill</strong> commonly benefits from efficient attention, large matrix shapes, fused projections and epilogues, balanced long-prompt partitioning, prefix reuse, and topology that supports compute-heavy parallelism.</p>
+<p><strong>Decode</strong> commonly benefits from continuous batching, lower weight and KV bytes, efficient small-row matrix operations, paged attention, launch amortization, graph capture, and carefully chosen model parallelism. At long context, decode attention and KV placement deserve separate analysis from weight-dominated layers.</p>
+<h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
+<ol>
+<li>Why can the same model be compute-bound in prefill and bandwidth-bound in decode?</li>
+<li>Derive the KV-cache memory equation and explain every omitted overhead.</li>
+<li>How does decode batch size change arithmetic intensity and user latency?</li>
+<li>When does long-context decode stop being mainly a weight-streaming problem?</li>
+<li>Design a chunked-prefill policy for interactive and batch traffic.</li>
+<li>How should a multimodal request change phase accounting and capacity planning?</li>
+</ol>
+<h2 id="worked-solutions">Worked Solutions<a class="headerlink" href="#worked-solutions" title="Permanent link">¶</a></h2>
+<h3 id="1-different-phase-bounds">1. Different phase bounds<a class="headerlink" href="#1-different-phase-bounds" title="Permanent link">¶</a></h3>
+<p>Prefill applies weight matrices to many token rows, so tiled GEMMs reuse weights and can reach high arithmetic intensity. Decode adds one row per sequence; at small batch, weights and KV state are moved for relatively little new computation, so bandwidth and launch overhead dominate. Long prompts can make prefill attention IO-limited, and a large decode batch can move linear layers toward compute-bound. The answer must be shape-specific rather than an absolute label for the model.</p>
+<h3 id="2-kv-memory">2. KV memory<a class="headerlink" href="#2-kv-memory" title="Permanent link">¶</a></h3>
+<p>For <code>L</code> layers, <code>B</code> equal-length sequences of <code>S</code> cached tokens, <code>H_kv</code> KV heads, dimension <code>d</code>, and <code>b</code> bytes per element, keys plus values require <code>2 L B S H_kv d b</code> bytes. With variable lengths, sum cached tokens instead of multiplying by <code>B S</code>. Add partially filled pages, allocator reserve, block tables, shared-prefix reference metadata, speculative branches, quantization scales, temporary attention workspace, and replication or sharding effects.</p>
+<h3 id="3-decode-batch">3. Decode batch<a class="headerlink" href="#3-decode-batch" title="Permanent link">¶</a></h3>
+<p>More active sequences reuse each fetched weight across more rows and amortize launch and collective overhead, which raises arithmetic intensity and throughput. The iteration also becomes longer, consumes more KV memory, and may delay admission or token emission. Sweep batch under the actual latency SLO and context distribution; choose the largest budget that improves goodput rather than the batch with the highest unconstrained tokens per second.</p>
+<h3 id="4-long-context-decode">4. Long-context decode<a class="headerlink" href="#4-long-context-decode" title="Permanent link">¶</a></h3>
+<p>Weight traffic is roughly stable per step, while each query reads a KV history that grows with context. When measured KV read time or attention compute approaches and then exceeds the weight-streaming term, attention controls the step. GQA, KV precision, sliding windows, cache layout, page locality, and attention parallelism then matter more. Use per-layer profiling and a bytes model; total model bandwidth alone cannot identify the crossover.</p>
+<h3 id="5-chunked-prefill">5. Chunked prefill<a class="headerlink" href="#5-chunked-prefill" title="Permanent link">¶</a></h3>
+<p>Reserve a decode budget against the declared token-gap SLO, then spend remaining per-iteration compute or token budget on one or more prefill chunks. Adapt chunk size to decode pressure, estimated chunk time, prompt progress, priority, and pipeline shape. Age long prompts so they cannot starve, reserve KV before executing a chunk, and measure both cadence improvement for active decodes and added first-token latency for chunked requests. Validate the p99 gap over request traces; a per-iteration budget does not guarantee a hard maximum at the client.</p>
+<h3 id="6-multimodal-accounting">6. Multimodal accounting<a class="headerlink" href="#6-multimodal-accounting" title="Permanent link">¶</a></h3>
+<p>Add preprocessing and encoder time, memory, and queueing as a separate phase. Account for media-size distributions and the number of model tokens produced by the encoder, which affect later prefill and KV. The encoder may need different hardware or batching, and large media payloads affect network and host memory. Capacity tests must preserve correlations between media size, text length, output length, and model variant; text token counts alone understate cost.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="18-request-lifecycle-metrics-and-workload-models.html"><small>← Previous</small>Request Lifecycle, Metrics, and Workload Models</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><small>Next →</small>KV Cache, Paging, and Prefix Reuse</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

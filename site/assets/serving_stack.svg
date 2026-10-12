@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="336" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 336" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="336"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-336)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="336" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="285" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="323" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,646) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="304" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,608) scale(1,-1)">AN ENGINE SCHEDULES WORK AND OWNS ITS STATE</text>
+			<rect x="18" y="292" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<rect x="18" y="235" width="220" height="39" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="77.24072265625" y="257.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,515) scale(1,-1)">API and output boundary</text>
+			<text x="70.8408203125" y="245.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,491) scale(1,-1)">serialize inputs; stream results</text>
+			<rect x="18" y="163" width="220" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="107.451416015625" y="187.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,375) scale(1,-1)">Scheduler</text>
+			<text x="83.462158203125" y="175.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,351) scale(1,-1)">budgets + request state</text>
+			<rect x="18" y="93" width="220" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="101.0826416015625" y="117.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,235) scale(1,-1)">Model runner</text>
+			<text x="71.6522216796875" y="105.5" style="font-family: Arial; font-size: 8.5px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,211) scale(1,-1)">weights + execution metadata</text>
+			<rect x="18" y="39" width="220" height="30" rx="5" ry="5" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="98.229248046875" y="51.0" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,102) scale(1,-1)">Device kernels</text>
+			<path d="M 128,235 L 128,206 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="128 206, 130.3971 210.3879, 125.6029 210.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 128,163 L 128,136 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="128 136, 130.3971 140.3879, 125.6029 140.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 128,93 L 128,69 Z" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="128 69, 130.3971 73.38791, 125.6029 73.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(65%,41%,6%); fill-rule: evenodd;"/>
+			<rect x="268" y="163" width="144" height="43" rx="5" ry="5" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="315.7828857421875" y="187.5" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,375) scale(1,-1)">KV manager</text>
+			<text x="304.356201171875" y="175.5" style="font-family: Arial; font-size: 8.3px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,351) scale(1,-1)">pages + references</text>
+			<rect x="268" y="93" width="144" height="43" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="301.956982421875" y="117.5" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,235) scale(1,-1)">Optional connector</text>
+			<text x="304.7087890625" y="105.5" style="font-family: Arial; font-size: 8.3px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,211) scale(1,-1)">transfer completion</text>
+			<rect x="268" y="39" width="144" height="30" rx="5" ry="5" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="307.94287109375" y="51.0" style="font-family: Arial; font-size: 8.3px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,102) scale(1,-1)">Remote KV tiers</text>
+			<path d="M 238,190 L 268,190 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="268 190, 263.6121 192.3971, 263.6121 187.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 268,179 L 238,179 Z" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="238 179, 242.3879 176.6029, 242.3879 181.3971" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 334,163 L 334,136 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="334 136, 336.3971 140.3879, 331.6029 140.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<path d="M 346,136 L 346,163 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="346 163, 343.6029 158.6121, 348.3971 158.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<path d="M 334,93 L 334,69 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="334 69, 336.3971 73.38791, 331.6029 73.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<path d="M 346,69 L 346,93 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="346 93, 343.6029 88.61209, 348.3971 88.61209" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,30%,23%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Connectors move state; they do not admit requests.</text>
+		</g>
+	</g>
+</svg>

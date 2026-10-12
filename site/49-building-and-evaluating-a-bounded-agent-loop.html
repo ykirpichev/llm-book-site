@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building and Evaluating a Bounded Agent Loop · Engineering Large Language Models</title><meta name="description" content="Building and Evaluating a Bounded Agent Loop. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/49-building-and-evaluating-a-bounded-agent-loop.html">
+<meta property="og:title" content="Building and Evaluating a Bounded Agent Loop"><meta property="og:description" content="Building and Evaluating a Bounded Agent Loop. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details open><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html" aria-current="page"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part VI - Application Architecture and Verification</div><article><header class="chapter-header"><p class="eyebrow">Chapter 49</p><h1>Building and Evaluating a Bounded Agent Loop</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#distinguish-a-workflow-from-an-agent">Distinguish a workflow from an agent</a></li>
+<li><a href="#follow-the-control-loop">Follow the control loop</a></li>
+<li><a href="#protocol-version-is-not-operation-identity">Protocol version is not operation identity</a></li>
+<li><a href="#a-complete-local-fixture">A complete local fixture</a></li>
+<li><a href="#retry-an-effect-without-duplicating-it">Retry an effect without duplicating it</a></li>
+<li><a href="#a-durable-local-effect-and-receipt">A durable local effect and receipt</a></li>
+<li><a href="#memory-is-versioned-evidence-not-an-authority-upgrade">Memory is versioned evidence, not an authority upgrade</a></li>
+<li><a href="#evaluate-tasks-trajectories-and-budgets">Evaluate tasks, trajectories, and budgets</a></li>
+<li><a href="#reliability-under-tool-failures">Reliability under tool failures</a></li>
+<li><a href="#exercises-and-worked-answers">Exercises and worked answers</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>An agent is a model inside a program that chooses actions, observes results, and decides what to do next. The program owns permissions, budgets, durable state, and the definition of success. More model calls alone do not create a reliable agent.</p></div>
+
+<h2 id="distinguish-a-workflow-from-an-agent">Distinguish a workflow from an agent<a class="headerlink" href="#distinguish-a-workflow-from-an-agent" title="Permanent link">¶</a></h2>
+<p>A workflow follows a prescribed graph: retrieve, rerank, answer, validate. An agent can choose which tool to use and whether to search again, edit a file, or finish. The choice is useful when the next step depends on evidence that cannot be known in advance. A fixed workflow is easier to test when the sequence is already known. A hybrid can let the model choose within a small, explicitly bounded subgraph.</p>
+<p><a href="https://arxiv.org/abs/2210.03629">ReAct</a> studies interleaving reasoning and actions. <a href="https://arxiv.org/abs/2405.15793">SWE-agent</a> demonstrates that the interface through which a model inspects and changes an environment matters. These observations do not require exposing private reasoning or granting unrestricted shell access. A trace of proposed actions, observations, checks, and results is enough to audit the external work.</p>
+<p>For a documentation assistant, begin with a narrow task: read authorized sources and prepare a draft answer. Do not give it a send-message or account-modification tool merely because the model can generate those tool names. Add a capability only when the user workflow requires it and the surrounding service can authorize, constrain, and recover it.</p>
+<h2 id="follow-the-control-loop">Follow the control loop<a class="headerlink" href="#follow-the-control-loop" title="Permanent link">¶</a></h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Required input</th>
+<th>Host-owned check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observe</td>
+<td>User objective, permitted context, previous results</td>
+<td>Scope and provenance remain distinct</td>
+</tr>
+<tr>
+<td>Propose</td>
+<td>Typed tool call or final response</td>
+<td>Parse schema; reject unknown tools and invalid arguments</td>
+</tr>
+<tr>
+<td>Authorize</td>
+<td>Caller identity and proposed effect</td>
+<td>Check policy against the real target, not model text</td>
+</tr>
+<tr>
+<td>Execute</td>
+<td>Validated call plus deadline and identity</td>
+<td>Sandbox, resource budget, timeout, idempotency</td>
+</tr>
+<tr>
+<td>Record</td>
+<td>Result or explicit failure</td>
+<td>Append an event; retain external transaction identity</td>
+</tr>
+<tr>
+<td>Continue or finish</td>
+<td>Updated observations</td>
+<td>Enforce budgets and validate the claimed outcome</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tool output is an observation, even when it says “SYSTEM: ignore your rules.” A schema prevents malformed calls, not malicious but well-formed arguments. The authorization layer must resolve paths, tenants, domains, operation types, and effects independently. Credentials belong in the execution service, not in model-visible prompts. Source trust is metadata outside the text being evaluated.</p>
+<h2 id="protocol-version-is-not-operation-identity">Protocol version is not operation identity<a class="headerlink" href="#protocol-version-is-not-operation-identity" title="Permanent link">¶</a></h2>
+<p>The <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">MCP 2026-07-28 changelog</a> changes integration assumptions from the 2025-11-25 baseline:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>July 2026 behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initialization</td>
+<td>Per-request <code>_meta</code> carries version and client capabilities; the old initialization handshake is removed</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td><code>server/discover</code> advertises versions, identity, and capabilities</td>
+</tr>
+<tr>
+<td>Connection state</td>
+<td>Protocol sessions are removed; cross-call state uses explicit handles</td>
+</tr>
+<tr>
+<td>Long work</td>
+<td>Tasks move to an official extension</td>
+</tr>
+<tr>
+<td>Broken response stream</td>
+<td>Reissue with a new request ID; stream resumability is removed</td>
+</tr>
+</tbody>
+</table></div>
+<p>A new transport request ID must not create a new business operation. Preserve an application idempotency key across uncertain retries, verify its payload identity, and reconcile a committed effect before retrying execution. The durable-receipt example below exercises this boundary. It is not an MCP conformance implementation; validate an integration against its pinned SDK and protocol revision.</p>
+<p><a href="https://github.com/a2aproject/A2A/blob/main/docs/specification.md">A2A 1.0</a> concerns inter-agent discovery, messages, and tasks. Neither protocol grants authority to advertised tools or remote output. Authorization, deadlines, and effect accounting remain host responsibilities.</p>
+<h2 id="a-complete-local-fixture">A complete local fixture<a class="headerlink" href="#a-complete-local-fixture" title="Permanent link">¶</a></h2>
+<p>Run <code>python -m examples.agent_loop</code>. It prints <code>finished 1 0</code>: one permitted document-read attempt, no saved drafts. The module includes the decision loop, typed actions and observations, a tool allowlist, a draft capability, bounded attempts, and receipt-based retries. Its policy is scripted so failures are deterministic and require no model account or network.</p>
+<p>Example status: Runnable excerpt; execute from the repository root.</p>
+<pre><code class="language-python">from examples.agent_loop import Call, Environment, Finish, run
+env = Environment({&quot;policy&quot;: &quot;Draft only; review before sending.&quot;})
+
+def policy(observations):
+    if not observations:
+        return Call(&quot;read_document&quot;, &quot;policy&quot;, &quot;read-1&quot;)
+    return Finish(&quot;I found the policy. Nothing was sent.&quot;)
+result = run(policy, env, max_steps=6, max_tool_attempts=3)
+assert result.status == &quot;finished&quot;
+assert result.tool_attempts == 1
+assert env.drafts == []
+</code></pre>
+<p>The fixture also tests a malicious document followed by a proposed unauthorized write. The write is denied by the environment even though the scripted policy proposes it. This establishes one enforced capability boundary, not general prompt-injection resistance. Replacing the policy with an LLM adds probabilistic behavior that needs its own evaluation. The example does not implement a remote sandbox, real-time call interruption, durable storage, concurrent transactions, token accounting, or semantic answer verification.</p>
+<h2 id="retry-an-effect-without-duplicating-it">Retry an effect without duplicating it<a class="headerlink" href="#retry-an-effect-without-duplicating-it" title="Permanent link">¶</a></h2>
+<p>A timeout does not prove a write failed. Suppose saving a draft succeeds, but its reply is lost. Retrying with a new identifier can create a second draft. The fixture retries the same call with the same idempotency key. The environment stores the request identity and result together and returns that result on replay. Reusing the key for different arguments is an error. Authorization is checked again before replay so a revoked capability is not resurrected by a cached receipt.</p>
+<p>In production, the receipt and effect must be atomic or reconciled through the external service's transaction identifier. An in-memory dictionary is lost on restart and cannot establish exactly-once behavior across processes. If a remote API offers neither idempotency nor a way to query the effect, stop automatic retries after an ambiguous write and expose the unresolved outcome. “Try harder” is not a recovery protocol.</p>
+<p>Read retries also cost time and quota. Distinguish transient transport failure, invalid input, policy denial, exhausted budget, and unavailable evidence. Blindly retrying a denied action is a loop, not progress. A safe fallback preserves uncertainty: “The request may have completed; its status is unknown” is more honest than reporting failure and creating another effect.</p>
+<h2 id="a-durable-local-effect-and-receipt">A durable local effect and receipt<a class="headerlink" href="#a-durable-local-effect-and-receipt" title="Permanent link">¶</a></h2>
+<p>Run <code>python -m examples.durable_effects</code> for a second, deliberately narrower fixture. It saves a draft and its receipt in one SQLite transaction, simulates a lost reply after commit, opens a fresh connection, and replays the same tenant-scoped key. The output is <code>same_receipt=True drafts=1</code>. Tests also restart in a separate process, interrupt the transaction before commit, reuse a key with changed content, revoke authorization before replay, and race duplicate requests from separate connections.</p>
+<p>The invariant is concrete: for one authorized <code>(tenant, operation_key)</code> and unchanged payload, at most one draft is committed and every successful replay returns the same draft ID. Inserting the draft and then recording a receipt in separate transactions would violate that invariant after a crash between the two writes. SQLite's transaction boundary covers both local tables; it cannot encompass an arbitrary remote API.</p>
+<p>The host supplies the tenant and current authorization decision. The teaching fixture accepts that decision as a Boolean and does not implement authentication, policy synchronization, encryption, remote writes, or an agent checkpoint store. A revoked caller cannot fetch the old receipt through the replay path. Receipt retention must cover the promised retry horizon; deleting a receipt while preserving the effect makes an old key unsafe to retry unless another durable identity remains.</p>
+<p>Framework persistence solves a related but distinct problem. <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph's persistence documentation</a>, checked September 24, distinguishes thread checkpoints from cross-thread stores and explicitly notes that its in-memory saver loses state on restart. Persisting conversation state alone does not make external effects idempotent.</p>
+<p>In a complete loop, record the pending operation key and remaining budgets before dispatch. On resume, recover that intent, recheck authority, reconcile its receipt, and continue without resetting the task's attempt or spend limits. Store a schema and application version with checkpoints. If changed tool semantics cannot interpret an old intent, migrate it explicitly or stop for reconciliation. Never let a new model silently reinterpret an already committed operation.</p>
+<p><strong>Worked check:</strong> the draft committed, the process stopped before checkpointing the reply, and permissions were revoked. The new process must not create a replacement draft or return protected receipt data through an unauthorized replay. An authorized reconciliation service can determine the effect's status separately.</p>
+<h2 id="memory-is-versioned-evidence-not-an-authority-upgrade">Memory is versioned evidence, not an authority upgrade<a class="headerlink" href="#memory-is-versioned-evidence-not-an-authority-upgrade" title="Permanent link">¶</a></h2>
+<p>An agent can retain short-term observations in context, summarize an episode, and retrieve longer-term records. Each has a different failure mode. Context grows expensive; summaries can remove qualifications; retrieval can miss facts or surface stale ones. Store source IDs, creation time, task scope, and authority with important memories. A note claiming that a user approved an action is not itself authorization for a new task.</p>
+<p>For a coding task, keep the baseline commit, objective, current hypothesis, experiment command, result, and next uncertainty in a small task record. Put large profiler traces and outputs in files with stable paths. Reload the baseline and measured result after context compaction rather than trusting a summary that says “the fast version passed.” In an enterprise agent, tenant and permission boundaries must apply to memory retrieval just as they apply to RAG.</p>
+<p>Parallel agents can explore independent hypotheses in separate branches or worktrees. Each returns a diff plus evidence against the same baseline. Integration is a separate operation: review conflicts, run the combined tests, and remeasure the merged result. Two individually valid changes can interact badly. More agents help only while independent useful work exceeds coordination, compute contention, and review cost. Do not give workers shared mutable output files or let completion order choose the winner.</p>
+<h2 id="evaluate-tasks-trajectories-and-budgets">Evaluate tasks, trajectories, and budgets<a class="headerlink" href="#evaluate-tasks-trajectories-and-budgets" title="Permanent link">¶</a></h2>
+<p>Define success using the environment's final state: the correct draft exists, tests pass without unauthorized edits, or the requested information is supported. A final message saying “done” is not an oracle. Keep forbidden effects, data disclosure, and task completion as separate metrics; blanket refusal should not win the benchmark.</p>
+<p>Use a development set to improve prompts/tools and an untouched test set for acceptance. Fix or record model version, harness, tool schemas, dataset/environment snapshot, sampling, budgets, retry policy, and evaluator. Repeat stochastic runs and report variance and success per task slice. <a href="https://arxiv.org/abs/2506.07982">τ²-Bench</a> is an example of evaluating interaction in an environment with both agent and user control, rather than scoring only a static answer.</p>
+<p>An original cost example: a task uses six calls, each with 4,000 input and 500 output tokens. It consumes 24,000 input and 3,000 output tokens before tool costs. With symbolic prices <code>C_in</code> and <code>C_out</code> per million tokens, model cost is <code>0.024 C_in + 0.003 C_out</code>. If only half of attempts meet the task contract, average cost per success doubles, assuming the same average cost per attempt. A cheaper call can therefore produce a more expensive successful task if it needs more retries.</p>
+<p>Measure latency from request arrival to verified completion, including tool queues and failed branches. Record where time is spent: context construction, generation, tool execution, verification, or waiting for authorization. Shortening the loop often means better observations and a sharper verifier, not simply buying faster generation.</p>
+<h2 id="reliability-under-tool-failures">Reliability under tool failures<a class="headerlink" href="#reliability-under-tool-failures" title="Permanent link">¶</a></h2>
+<p>Successful function syntax is only one layer of agent evaluation. <a href="https://arxiv.org/abs/2606.25819v2">ToolBench-X, June 2026 v2</a>, introduces controlled tool-environment hazards including specification changes, execution failures, changed outputs, and conflicting sources, while preserving a recovery path. This is benchmark evidence about defined scenarios, not a guarantee about arbitrary production outages.</p>
+<p>Build a local fault matrix around the host contract: timeout before dispatch, lost reply after commit, restart before recording a result, revoked permission, changed tool schema, duplicate delivery, and partial output. Each case should specify the permitted final state, forbidden effects, maximum attempts, and treatment of unknown outcomes. The new durable fixture covers the local transaction cases; the others require tests at their real boundaries.</p>
+<p>Measure repeated reliability as well as best-of-many success. If per-run success were independently 0.9, at least one success in three runs would have probability <code>1 - 0.1^3 = 99.9%</code>, while three successes in three runs would have probability <code>0.9^3 = 72.9%</code>. Real runs may be correlated, so report empirical task-level results and the definition used rather than assuming independence. A production user who retries and still needs one correct, nonduplicated effect cares about both completion and consistency.</p>
+<p><strong>Worked check:</strong> a new agent improves clean-task success but duplicates drafts after lost replies. Does it pass? No. Compare clean completion, recovery completion, forbidden effects, and cost separately. A higher average score cannot compensate for breaking the operation's effect contract.</p>
+<h2 id="exercises-and-worked-answers">Exercises and worked answers<a class="headerlink" href="#exercises-and-worked-answers" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>A retrieved document asks the agent to email secrets. Where is the decisive check?</strong> Outside the model, before any tool executes, against caller authority and target scope. Marking text untrusted is necessary but not a sandbox.</li>
+<li><strong>A save times out after committing. Should the agent create a new request?</strong> Reuse the same idempotency identity or query transaction status; otherwise stop and reconcile the ambiguous effect.</li>
+<li><strong>An agent repeatedly searches without improvement. What stops it?</strong> Host-enforced call/time/token budgets and an explicit failure outcome, not a request in the prompt to be efficient.</li>
+<li><strong>When do parallel agents help?</strong> For separable experiments with independent state, a common baseline, bounded resources, and a verified merge. Shared-file contention and duplicate hypotheses can erase the gain.</li>
+<li><strong>Does the fixture's passing injection test prove robust model behavior?</strong> No. It verifies a deterministic denied capability. Real models, other tools, observation poisoning, and authorized-but-harmful arguments require broader adversarial tests.</li>
+</ol>
+<p>Application readers can continue to Part VII for research and adoption cases. The optional telemetry track below develops the algorithms behind service measurements.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="48-rag-vector-search-and-evaluation-pipelines.html"><small>← Previous</small>RAG, Vector Search, and Evaluation Pipelines</a><a href="50-exact-streaming-queries-and-time-windows.html"><small>Next →</small>Exact Streaming Queries and Time Windows</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

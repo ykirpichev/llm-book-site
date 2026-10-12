@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End-to-End Learning Lab and Capstone · Engineering Large Language Models</title><meta name="description" content="End-to-End Learning Lab and Capstone. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/64-end-to-end-learning-lab-and-capstone.html">
+<meta property="og:title" content="End-to-End Learning Lab and Capstone"><meta property="og:description" content="End-to-End Learning Lab and Capstone. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
+<meta property="og:type" content="article"><meta name="theme-color" content="#29473f">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E<span>LLM</span></span><span class="brand-name">Engineering Large<br>Language Models</span></a>
+<form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book…" required><button type="submit" aria-label="Search">⌕</button></form>
+<a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details open><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html" aria-current="page"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part IX - Field Reference</div><article><header class="chapter-header"><p class="eyebrow">Chapter 64</p><h1>End-to-End Learning Lab and Capstone</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
+<ul>
+<li><a href="#execute-the-advanced-invariants">Execute the advanced invariants</a></li>
+<li><a href="#design-the-complete-documentation-service">Design the complete documentation service</a></li>
+<li><a href="#two-alternative-capstones">Two alternative capstones</a></li>
+<li><a href="#what-a-good-capstone-answer-contains">What a good capstone answer contains</a></li>
+<li><a href="#optional-companions">Optional companions</a></li>
+</ul>
+</div>
+</details><div class="prose"><div class="lead"><p>Verification must cross implementation boundaries. A tokenization choice changes targets; a target changes training; a checkpoint changes serving; a tool changes what counts as success. These experiments test independent views of the same computation before the capstone combines them.</p></div>
+
+<h2 id="execute-the-advanced-invariants">Execute the advanced invariants<a class="headerlink" href="#execute-the-advanced-invariants" title="Permanent link">¶</a></h2>
+<p>Run <code>python -m examples.decoder_lab</code> in the optional PyTorch environment. The two-block decoder trains actual attention, compares full-prefix and cached logits, exposes stale-cache reuse after a prefix edit, executes valid-prefix repair, verifies assistant-only loss gradients and unequal microbatch gradients/updates, and checks AdamW continuation through serialization. A tiny LoRA projection confirms initial function equality and subsequent adapter-only change. The restored-edition run records its exact environment and numerical errors in <code>docs/experiments/decoder-restored.json</code>.</p>
+<p>Run <code>python -m examples.distributed_lab</code> for two CPU processes using Gloo. Each rank contributes a different number of targets. The reduced gradient is compared with the unpartitioned objective. Rank-local weight files become discoverable only after publication of a complete manifest; an orphan staging file cannot change the committed snapshot. This is a local-filesystem publication exercise, not validation of FSDP, object-store consistency, optimizer sharding, or elastic restart.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Executable evidence</th>
+<th>Claim it cannot establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decoder and optimizer</td>
+<td><code>examples/decoder_lab.py</code></td>
+<td>Real-world model quality or GPU speed</td>
+</tr>
+<tr>
+<td>Analytic continuous flow</td>
+<td><code>examples/flow_matching.py</code></td>
+<td>Learned velocity accuracy or image generation quality</td>
+</tr>
+<tr>
+<td>Learned two-dimensional flow</td>
+<td><code>examples/learned_flow.py</code></td>
+<td>Image generation quality, DiT training or population performance from three seeds</td>
+</tr>
+<tr>
+<td>Distributed reduction</td>
+<td><code>examples/distributed_lab.py</code></td>
+<td>NCCL performance or FSDP memory savings</td>
+</tr>
+<tr>
+<td>Interrupted publication</td>
+<td><code>examples/checkpoint_publication.py</code></td>
+<td>Power-loss durability, remote object-store consistency or optimizer resharding</td>
+</tr>
+<tr>
+<td>Output/revocation ordering</td>
+<td><code>examples/output_authority.py</code></td>
+<td>A deployed cross-service authority transaction or network delivery guarantee</td>
+</tr>
+<tr>
+<td>Admission and ownership simulation</td>
+<td><code>examples/serving_trace.py</code></td>
+<td>Milliseconds or GPU batching efficiency</td>
+</tr>
+<tr>
+<td>Measured loopback stream timing</td>
+<td><code>examples/benchmarks/streaming_http.py</code></td>
+<td>Model-server throughput or a device kernel timeline</td>
+</tr>
+<tr>
+<td>Data lineage and mixture</td>
+<td><code>examples/data_release.py</code></td>
+<td>Quality of a real training corpus</td>
+</tr>
+<tr>
+<td>Retrieval and external model</td>
+<td><code>examples/model_application.py</code></td>
+<td>Hosted quality without an executed endpoint experiment</td>
+</tr>
+<tr>
+<td>Constrained evidence selection</td>
+<td><code>examples/model_followup.py</code></td>
+<td>Competing-source selection from its singleton candidate sets</td>
+</tr>
+<tr>
+<td>Competing-passage/null diagnostic</td>
+<td><code>examples/model_selection_diagnostic.py</code></td>
+<td>Population quality, free-form synthesis or learned-agent reliability</td>
+</tr>
+<tr>
+<td>Fenced telemetry output recovery</td>
+<td><code>examples/telemetry_sink.py</code></td>
+<td>Source correctness, watermark validity or multi-source replay</td>
+</tr>
+<tr>
+<td>Compiled Metal RMSNorm</td>
+<td><code>examples/accelerators/metal_rmsnorm.py</code></td>
+<td>CUDA correctness, backward registration or device occupancy</td>
+</tr>
+<tr>
+<td>Accelerator operator</td>
+<td><code>examples/accelerators/</code></td>
+<td>Hardware acceptance from CPU reference tests</td>
+</tr>
+</tbody>
+</table></div>
+<p>The learned-flow lab trains an MLP on an eight-component Gaussian mixture and saves checkpoints, held-out errors, generated samples and three prespecified seeds. Compare the sample plots with the analytic conditional-mean field: a lower regression loss need not imply well-separated generated modes. Chapter 57 reports the recorded CPU run and its remaining modeling error.</p>
+<p>The experiment index distinguishes executed results from experiment plans. The standard-library suite remains available without tensor dependencies. The earlier bigram exercise is retained in <code>examples/tiny_lm.py</code> as an optional elementary reference; it is no longer the central model demonstration.</p>
+<p>When a hardware target is unavailable, leave its timing and profiler fields unmeasured. Do not substitute peak-specification arithmetic for a completed experiment. The accelerator acceptance template preserves that boundary.</p>
+<p>Two target-only runners are prepared in <code>examples/accelerators/</code>: <code>cuda_excerpt_validation.py</code> assembles the printed GEMM, reduction and scan excerpts for compilation and Compute Sanitizer checks; <code>nccl_validation.py</code> checks two-GPU DDP accumulation and measures two all-reduce payloads. Neither has executed on NVIDIA hardware for this edition. Their README specifies the commands and evidence required to change that status.</p>
+<h2 id="design-the-complete-documentation-service">Design the complete documentation service<a class="headerlink" href="#design-the-complete-documentation-service" title="Permanent link">¶</a></h2>
+<p>Use the running 7B documentation assistant as a capstone. Start with the hypothetical workload and budgets in the RAG chapter, not a preferred framework. Deliver the following artifacts in order; each should be understandable by someone who has not watched the experiments.</p>
+<ol>
+<li><strong>Contract and data manifest:</strong> define supported tasks, document owners, permissions, revisions, language slices, freshness, quality, latency, and failure outcomes. Separate development and held-out evaluation before tuning.</li>
+<li><strong>Unadapted baseline:</strong> serve an existing compatible checkpoint with a bounded retrieval workflow. Record tokenizer/template, precision, context budget, and generation policy. Measure retrieval and generation separately.</li>
+<li><strong>Adaptation decision:</strong> use SFT/LoRA only for demonstrated behavior gaps; use retrieval for changing facts. Require an independent verifier and enough interaction data before adding RL. Compare against the unadapted baseline at the same workload boundary.</li>
+<li><strong>Capacity ledger:</strong> calculate weights, layer-specific state, workspaces, reserved memory, phase compute, and transfer budgets. A hybrid model requires a new state ledger; copying the dense transformer's KV formula is not a migration plan.</li>
+<li><strong>Engine and performance experiment:</strong> establish one compatible engine baseline, then compare a second using the controlled/deployment distinction in <strong>Serving Engines and Cache Backends in Practice</strong>. Identify the measured bottleneck before adding batching, quantization, speculation, remote cache, or phase sharding. Keep correctness, quality, and SLO gates fixed. If accelerator portability is required, repeat the full acceptance path on one alternative stack; translated code alone is not the result.</li>
+<li><strong>Bounded agent extension:</strong> permit only the tools the task requires. Define action identity, timeout/reconciliation, memory provenance, stopping conditions, and final-state verification. Compare completed authorized tasks per budget with the fixed workflow.</li>
+<li><strong>Operational release:</strong> bind model/data/index/harness versions, canary, inject failures, rehearse rollback, and assign ownership. Preserve both positive and negative results.</li>
+</ol>
+<h2 id="two-alternative-capstones">Two alternative capstones<a class="headerlink" href="#two-alternative-capstones" title="Permanent link">¶</a></h2>
+<p>For <strong>offline structured extraction</strong>, replace the corpus/index with a versioned document batch, a schema plus independent field verifiers, and an immutable result manifest. Preserve source-to-record lineage, model/template identity, error queues, and a restart cursor. Compare useful records per deadline and budget; do not award credit to well-formed but incorrect JSON.</p>
+<p>For a <strong>code-change agent</strong>, replace answer citations with a repository snapshot, a constrained patch surface, test outcomes, and a durable action ledger. Separate syntax, test execution, task completion, and unauthorized changes. A replay must not duplicate an external effect, and passing a narrow test must not be reported as proof of all intended behavior. Use held-out repositories/tasks and fixed tool budgets for a learned-policy comparison.</p>
+<p>These alternatives are proposed implementation exercises, not additional completed applications. Give each a first executable milestone before scaling it:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Small fixture and interruption</th>
+<th>Completion evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extraction</td>
+<td>Five source records with adjudicated date/time fields, including one ambiguous record; stop after staging three outputs</td>
+<td>Restart publishes one complete immutable manifest containing four verified records and one explicit exception, with source revisions; no duplicated output and no ambiguous field silently guessed</td>
+</tr>
+<tr>
+<td>Code change</td>
+<td>A frozen tiny repository, one requested behavior change, protected tests and a permitted patch list; lose the reply after saving a draft patch</td>
+<td>Resume reconciles the same operation key; one draft exists, protected tests remain unchanged, required behavior passes and edits stay within the permitted list</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <code>examples/data_release.py</code> for manifest identity/completeness and <code>examples/durable_effects.py</code> or <code>examples/task_recovery.py</code> for receipt/restart mechanics. They supply mechanisms, not field correctness or code-task success. Write those independent verifiers against the fixture before adding model calls. Record the failing run and recovered final state; then enlarge the held-out task set without tuning on its labels.</p>
+<h2 id="what-a-good-capstone-answer-contains">What a good capstone answer contains<a class="headerlink" href="#what-a-good-capstone-answer-contains" title="Permanent link">¶</a></h2>
+<p>Keep the checkpoint/engine revisions, rejected alternatives, workload trace, resource ledger, quality uncertainty, and latency decomposition together. Distinguish calculations, CPU tests, reported results, and your own measurements. Attach cache ownership through lookup, reservation, transfer, cancellation, and eviction; for a port, include the model/precision/sharding combination and cold-start/recovery results.</p>
+<p>If target hardware was unavailable, submit semantic tests and the proposed experiment with performance explicitly unmeasured. Peak specifications cannot fill those cells.</p>
+<p>A strong answer explains the bottleneck, calculates a tradeoff, and supplies a rejection test. It need not use every technique: a small model and fixed workflow may solve the task without MoE, distributed RL, or multiple agents.</p>
+<p>As a self-check, change one assumption at a time: double input length; revoke a document permission mid-request; replace attention layers with recurrent layers; lose the reply after a successful tool write; or make rollout production faster than the learner. Trace which state, budget, and acceptance rule changes. The relevant derivations and failure protocols are developed in the preceding parts; the reference sheets below help locate them.</p>
+<h2 id="optional-companions">Optional companions<a class="headerlink" href="#optional-companions" title="Permanent link">¶</a></h2>
+<p>The canonical detailed telemetry track is printed in Part VI, beginning with <a href="50-exact-streaming-queries-and-time-windows.html">Exact Streaming Queries and Time Windows</a>, followed by online statistics, sketches and the complete telemetry service. It is optional within the main book; the <a href="supplement-streaming-algorithms.html">streaming companion route</a> links back to those chapters rather than maintaining another copy.</p>
+<p>Separate companions contain the <a href="supplement-classical-ml-refresher.html">classical ML refresher</a>, <a href="supplement-leadership-and-review-exercises.html">professional-development exercises</a>, <a href="supplement-research-snapshot-2026-09.html">dated model catalogue</a>, and <a href="supplement-accelerator-platform-notes.html">platform-specific notes</a>. The local reader renders these resources separately. Repository-relative links identify the matching local companion, without depending on a private remote branch.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="part-09.html"><small>← Previous</small>Part IX - Field Reference</a><a href="65-formula-and-capacity-sheet.html"><small>Next →</small>Formula and Capacity Sheet</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+</body></html>

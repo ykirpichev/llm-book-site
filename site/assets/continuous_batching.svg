@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="284" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 284" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="284"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-284)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="284" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="233" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="271" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,542) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="252" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,504) scale(1,-1)">Refill slots as requests finish</text>
+			<rect x="18" y="240" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<text x="18" y="213" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,426) scale(1,-1)">STATIC</text>
+			<text x="105" y="177" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,354) scale(1,-1)">slot 0</text>
+			<rect x="153" y="170" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="162.9654296875" y="176" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,352) scale(1,-1)">A</text>
+			<rect x="183" y="170" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="192.9654296875" y="176" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,352) scale(1,-1)">A</text>
+			<rect x="213" y="170" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="222.9654296875" y="176" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,352) scale(1,-1)">A</text>
+			<rect x="243" y="170" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="252.9654296875" y="176" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,352) scale(1,-1)">A</text>
+			<rect x="273" y="170" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="282.9654296875" y="176" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,352) scale(1,-1)">A</text>
+			<rect x="303" y="170" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="312.9654296875" y="176" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,352) scale(1,-1)">A</text>
+			<rect x="333" y="170" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="342.9654296875" y="176" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,352) scale(1,-1)">A</text>
+			<rect x="363" y="170" width="25" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="374.2345703125" y="176" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,352) scale(1,-1)">-</text>
+			<text x="105" y="153" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,306) scale(1,-1)">slot 1</text>
+			<rect x="153" y="146" width="25" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="162.9654296875" y="152" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">B</text>
+			<rect x="183" y="146" width="25" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="192.9654296875" y="152" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">B</text>
+			<rect x="213" y="146" width="25" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="222.9654296875" y="152" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">B</text>
+			<rect x="243" y="146" width="25" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="252.9654296875" y="152" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">B</text>
+			<rect x="273" y="146" width="25" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="282.9654296875" y="152" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">B</text>
+			<rect x="303" y="146" width="25" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="314.2345703125" y="152" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">-</text>
+			<rect x="333" y="146" width="25" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="344.2345703125" y="152" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">-</text>
+			<rect x="363" y="146" width="25" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="374.2345703125" y="152" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">-</text>
+			<text x="105" y="129" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,258) scale(1,-1)">slot 2</text>
+			<rect x="153" y="122" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="162.75576171875" y="128" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,256) scale(1,-1)">C</text>
+			<rect x="183" y="122" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="192.75576171875" y="128" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,256) scale(1,-1)">C</text>
+			<rect x="213" y="122" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="222.75576171875" y="128" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,256) scale(1,-1)">C</text>
+			<rect x="243" y="122" width="25" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="254.2345703125" y="128" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,256) scale(1,-1)">-</text>
+			<rect x="273" y="122" width="25" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="284.2345703125" y="128" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,256) scale(1,-1)">-</text>
+			<rect x="303" y="122" width="25" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="314.2345703125" y="128" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,256) scale(1,-1)">-</text>
+			<rect x="333" y="122" width="25" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="344.2345703125" y="128" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,256) scale(1,-1)">-</text>
+			<rect x="363" y="122" width="25" height="20" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="374.2345703125" y="128" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,256) scale(1,-1)">-</text>
+			<text x="18" y="119" style="font-family: Arial; font-size: 8px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,238) scale(1,-1)">CONTINUOUS</text>
+			<text x="105" y="83" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,166) scale(1,-1)">slot 0</text>
+			<rect x="153" y="76" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="162.9654296875" y="82" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,164) scale(1,-1)">A</text>
+			<rect x="183" y="76" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="192.9654296875" y="82" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,164) scale(1,-1)">A</text>
+			<rect x="213" y="76" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="222.9654296875" y="82" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,164) scale(1,-1)">A</text>
+			<rect x="243" y="76" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="252.9654296875" y="82" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,164) scale(1,-1)">A</text>
+			<rect x="273" y="76" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="282.9654296875" y="82" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,164) scale(1,-1)">A</text>
+			<rect x="303" y="76" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="312.9654296875" y="82" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,164) scale(1,-1)">A</text>
+			<rect x="333" y="76" width="25" height="20" rx="2" ry="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="342.9654296875" y="82" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,164) scale(1,-1)">A</text>
+			<rect x="363" y="76" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="372.75576171875" y="82" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,164) scale(1,-1)">D</text>
+			<text x="105" y="59" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,118) scale(1,-1)">slot 1</text>
+			<rect x="153" y="52" width="25" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="162.9654296875" y="58" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,116) scale(1,-1)">B</text>
+			<rect x="183" y="52" width="25" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="192.9654296875" y="58" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,116) scale(1,-1)">B</text>
+			<rect x="213" y="52" width="25" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="222.9654296875" y="58" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,116) scale(1,-1)">B</text>
+			<rect x="243" y="52" width="25" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="252.9654296875" y="58" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,116) scale(1,-1)">B</text>
+			<rect x="273" y="52" width="25" height="20" rx="2" ry="2" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="282.9654296875" y="58" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,116) scale(1,-1)">B</text>
+			<rect x="303" y="52" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="312.9654296875" y="58" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,116) scale(1,-1)">E</text>
+			<rect x="333" y="52" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="342.9654296875" y="58" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,116) scale(1,-1)">E</text>
+			<rect x="363" y="52" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="372.9654296875" y="58" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,116) scale(1,-1)">E</text>
+			<text x="105" y="35" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,70) scale(1,-1)">slot 2</text>
+			<rect x="153" y="28" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="162.75576171875" y="34" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,68) scale(1,-1)">C</text>
+			<rect x="183" y="28" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="192.75576171875" y="34" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,68) scale(1,-1)">C</text>
+			<rect x="213" y="28" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="222.75576171875" y="34" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,68) scale(1,-1)">C</text>
+			<rect x="243" y="28" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="253.17880859375" y="34" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,68) scale(1,-1)">F</text>
+			<rect x="273" y="28" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="283.17880859375" y="34" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,68) scale(1,-1)">F</text>
+			<rect x="303" y="28" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="313.17880859375" y="34" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,68) scale(1,-1)">F</text>
+			<rect x="333" y="28" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="343.17880859375" y="34" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,68) scale(1,-1)">F</text>
+			<rect x="363" y="28" width="25" height="20" rx="2" ry="2" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="373.17880859375" y="34" style="font-family: Arial; font-size: 7.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,68) scale(1,-1)">F</text>
+			<text x="18" y="150" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,300) scale(1,-1)">A/B/C finish at</text>
+			<text x="18" y="137" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,274) scale(1,-1)">different lengths.</text>
+			<text x="18" y="17" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Columns are scheduling iterations; letters identify different requests.</text>
+		</g>
+	</g>
+</svg>
