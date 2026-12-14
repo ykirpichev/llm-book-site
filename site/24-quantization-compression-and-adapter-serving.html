@@ -43,7 +43,7 @@
 </div>
 </details><div class="prose"><div class="lead"><p>The INT4 checkpoint in this chapter gets smaller and decodes more slowly. Follow the packed values through the actual compute path before extrapolating from file size.</p></div>
 
-<p>In the running example, streaming 14 GB of weights accounts for a 4.7 ms lower bound, while logical KV grows by about 131 kB per token. The earlier estimate of roughly 200 conversations depends on their lengths and memory reserve; it is not a fixed concurrency limit.</p>
+<p>In the running example, streaming 14 GB of weights accounts for a 4.7 ms lower bound, while logical KV grows by about 131 kB per token. Chapter 19 fits 190 requests of 2,300 tokens each after the 8 GiB reserve. Hold the weights and reserve fixed as we vary cache precision.</p>
 <h2 id="follow-a-packed-checkpoint-through-calibration-quality-and-execution">Follow a packed checkpoint through calibration, quality, and execution<a class="headerlink" href="#follow-a-packed-checkpoint-through-calibration-quality-and-execution" title="Permanent link">¶</a></h2>
 <p><code>examples/depth/quantization.py</code> converts the trained SFT checkpoint into real per-output-row INT8 and packed INT4 files, reloads them, and measures the resulting model. This closes the gap between a quantization equation and an executed checkpoint. The backend is deliberately portable: each linear call unpacks its weights into FP32 and invokes an FP32 linear operation. It is a storage-compression reference, not an optimized integer GEMM backend.</p>
 <p>For a row of weights, choose a clipping fraction c and set the scale to <code>c * max(abs(weight)) / qmax</code>, where qmax is 127 for INT8 and 7 for INT4. Round the scaled weights to the nearest integer and clamp symmetrically. INT8 stores signed bytes. INT4 offsets the signed code by eight and packs two four-bit codes into each byte, with the first code in the low nibble. A final odd element receives an unused padding nibble that the loader discards using the declared shape. The code -8 is unused by this symmetric INT4 recipe. Neither this layout nor its scale convention is a generic engine interchange format.</p>
@@ -83,7 +83,7 @@
 <p>Embedding weights, normalization weights, activations, and KV caches remain FP32. Packed linear weights and their row scales reduce persistent model storage, while each call creates an expanded FP32 weight and intermediate unpack tensors. The report gives exact resident tensor bytes and the largest expanded weight allocation. It does not claim these are the process peak or allocator-reserved memory. Measuring those requires an isolated process or a target-device allocator ledger that includes overlapping temporaries.</p>
 <p>The profiler labels every expansion <code>book_unpack_weight_to_fp32</code>. There are thirteen such regions per complete forward: six projections in each of two blocks plus the vocabulary head. The subsequent matrix multiplication is FP32. This trace is decisive evidence about what executed; a filename ending in INT4 is not. A fused production kernel would load the packed representation and perform its supported computation without this standalone expansion, subject to layout, group-size, shape, and device constraints.</p>
 <p>The timing contract uses batch one, 12- and 96-token prompts, three warmups, and ten measured trials. Prefill latency covers the model forward; decode latency covers sixteen cached token steps. It excludes tokenization, admission queues, network transport, and client parsing, so it is not end-to-end TTFT. On the recorded CPU path, INT4 decode takes roughly twice as long as FP32 despite the much smaller file. Extra unpack work overwhelms any storage advantage at this scale. The separate cold-load measurement is a single observation per format, not a stable load-time benchmark.</p>
-<p>Example status: runnable checkpoint conversion, reload, quality, timing, and CPU profiler experiment.</p>
+<p>Example status: Requires the source checkout. Checkpoint conversion, reload, quality, timing, and CPU profiler experiment.</p>
 <pre><code class="language-bash">python -m examples.depth.quantization \
   --checkpoint output/experiments/my-lifecycle/sft.pt \
   --output output/experiments/my-quantization
@@ -213,7 +213,29 @@
 <p>Repeat the same long-context requests with identical page occupancy, first at equal concurrency and then at equal memory budget. Record conversion time, attention time, rank changes on near-tied keys, retrieval accuracy and p99 token gaps. A larger admitted batch can hide a slower individual decode step.</p>
 <h3 id="quality-and-capacity-checks">Quality and capacity checks<a class="headerlink" href="#quality-and-capacity-checks" title="Permanent link">¶</a></h3>
 <p>Evaluate long-context retrieval, position-sensitive tasks, multi-turn conversations, rare tokens, tool-use formats, and output distributions, not only short perplexity. A format that doubles theoretical capacity but slows attention can reduce serving capacity under latency SLOs.</p>
-<p>For the running service, halving KV payload bytes moves ideal capacity toward 900,000 cached tokens - about 400 median conversations per replica - before scale metadata and reserve. Four-bit KV could halve payload again. At a fixed live-token count, each halving reduces ideal KV traffic, but increased admission can spend that saving on more state. The 107,000-token traffic crossover assumes FP16 weights and KV; it must be recomputed whenever either format changes.</p>
+<p>Keep <a href="19-prefill-decode-and-performance-modeling.html#kv-cache-accounting">Chapter 19’s memory budget</a> fixed. After weights and the 8 GiB reserve, divide 57,410,065,408 bytes by the payload per token. Round down at both steps.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>KV payload</th>
+<th>Whole tokens</th>
+<th>Complete requests of 2,300 tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128 KiB per token</td>
+<td>438,004</td>
+<td>190</td>
+</tr>
+<tr>
+<td>64 KiB per token</td>
+<td>876,008</td>
+<td>380</td>
+</tr>
+</tbody>
+</table></div>
+<p>Omitting the reserve would give 1,007,080 tokens at 64 KiB each. That spends space needed elsewhere. Both rows exclude scale metadata and page rounding. Four-bit KV could halve payload again. At a fixed live-token count, each halving reduces ideal KV traffic, but increased admission can spend that saving on more state. The 107,000-token traffic crossover assumes FP16 weights and KV; it must be recomputed whenever either format changes.</p>
 <h2 id="compression-shifts-the-optimum">Compression shifts the optimum<a class="headerlink" href="#compression-shifts-the-optimum" title="Permanent link">¶</a></h2>
 <p>Suppose uncompressed weights require a four-device tensor-parallel group. A weight format that fits the model plus reserve on two devices may create twice as many replicas, reduce collective degree, and change the best batch. This fleet-level gain can exceed its isolated kernel speedup.</p>
 <p>The reverse can occur: a quantized format frees memory, the scheduler admits a larger batch, and longer iterations violate token-cadence SLOs. Re-tune group size, batch, KV budget, graph shapes, and autoscaling after changing precision.</p>

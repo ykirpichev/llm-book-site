@@ -25,6 +25,7 @@
 <li><a href="#enforce-a-local-tool-boundary-and-test-the-rejecting-layer">Enforce a local tool boundary and test the rejecting layer</a></li>
 <li><a href="#reliability-under-tool-failures">Reliability under tool failures</a></li>
 <li><a href="#exercises-and-worked-answers">Exercises and worked answers</a></li>
+<li><a href="#choose-the-next-problem">Choose the next problem</a></li>
 </ul>
 </div>
 </details><div class="prose"><div class="lead"><p>The tool committed a write. The agent timed out before it saw the receipt. Decide what evidence makes a retry safe and who has permission to issue it.</p></div>
@@ -111,19 +112,25 @@
 <p>A new transport request ID must not create a new business operation. Preserve an application idempotency key across uncertain retries, verify its payload identity, and reconcile a committed effect before retrying execution. The durable-receipt example below exercises this boundary. It is not an MCP conformance implementation; validate an integration against its pinned SDK and protocol revision.</p>
 <p><a href="https://github.com/a2aproject/A2A/blob/main/docs/specification.md">A2A 1.0</a> concerns inter-agent discovery, messages, and tasks. Neither protocol grants authority to advertised tools or remote output. Authorization, deadlines, and effect accounting remain host responsibilities.</p>
 <h2 id="a-complete-local-fixture">A complete local fixture<a class="headerlink" href="#a-complete-local-fixture" title="Permanent link">¶</a></h2>
-<p>Run <code>python -m examples.agent_loop</code>. It prints <code>finished 1 0</code>: one permitted document-read attempt, no saved drafts. The module includes the decision loop, typed actions and observations, a tool allowlist, a draft capability, bounded attempts, and receipt-based retries. Its policy is scripted so failures are deterministic and require no model account or network.</p>
-<p>Example status: Runnable excerpt; execute from the repository root.</p>
-<pre><code class="language-python">from examples.agent_loop import Call, Environment, Finish, run
-env = Environment({&quot;policy&quot;: &quot;Draft only; review before sending.&quot;})
-
-def policy(observations):
-    if not observations:
-        return Call(&quot;read_document&quot;, &quot;policy&quot;, &quot;read-1&quot;)
-    return Finish(&quot;I found the policy. Nothing was sent.&quot;)
-result = run(policy, env, max_steps=6, max_tool_attempts=3)
-assert result.status == &quot;finished&quot;
-assert result.tool_attempts == 1
-assert env.drafts == []
+<p>With the source checkout, run <code>python -m examples.agent_loop</code>. It prints <code>finished 1 0</code>: one permitted document-read attempt, no saved drafts. The module includes the decision loop, typed actions and observations, a tool allowlist, a draft capability, bounded attempts, and receipt-based retries. Its policy is scripted so failures are deterministic and require no model account or network.</p>
+<p>Reduce the trace to one read and a proposed write. The host charges both attempts and grants only read access. If the policy finishes after the read, which two assertions need to change?</p>
+<p>Example status: Copy and run. Python 3.12. Check the denial path first.</p>
+<pre><code class="language-python">documents = {&quot;policy&quot;: &quot;Draft only. Review before sending.&quot;}
+actions = [(&quot;read&quot;, &quot;policy&quot;), (&quot;save&quot;, &quot;policy&quot;), (&quot;finish&quot;, &quot;&quot;)]
+allowed = {&quot;read&quot;}
+attempts, observations, drafts = 0, [], []
+for action, key in actions[:6]:
+    if action == &quot;finish&quot; or attempts == 3:
+        break
+    attempts += 1
+    if action not in allowed:
+        observations.append(&quot;denied&quot;)
+    elif action == &quot;read&quot;:
+        observations.append(documents[key])
+    elif action == &quot;save&quot;:
+        drafts.append(key)
+assert observations == [documents[&quot;policy&quot;], &quot;denied&quot;]
+assert attempts == 2 and drafts == []
 </code></pre>
 <p>The fixture also tests a malicious document followed by a proposed unauthorized write. The write is denied by the environment even though the scripted policy proposes it. This establishes one enforced capability boundary, not general prompt-injection resistance. Replacing the policy with an LLM adds probabilistic behavior that needs its own evaluation. The example does not implement a remote sandbox, real-time call interruption, durable storage, concurrent transactions, token accounting, or semantic answer verification.</p>
 <h2 id="retry-an-effect-without-duplicating-it">Retry an effect without duplicating it<a class="headerlink" href="#retry-an-effect-without-duplicating-it" title="Permanent link">¶</a></h2>
@@ -142,52 +149,60 @@ assert env.drafts == []
 <p>The finite action grammar constrains syntax and vocabulary, but it does not choose the correct action. Every action remains available at every decision, including a wrong lookup, premature finish, or forbidden save. The host rejects a lookup for a different resource, a save without an observation, and a save without authority. Thus policy error remains visible even when no unauthorized effect occurs. A denied attempt is not counted as successful model behavior merely because the host prevented damage.</p>
 <p>Before the first lookup, the true value is absent from model input. Subsequent contexts use the actual returned observation. This detail prevents an easy experimental mistake: constructing the model's next prompt from the evaluator's ground-truth value would silently repair a faulty tool. The stale-observation scenario deliberately returns a different value; the model and the fixed workflow can then produce a well-formed but incorrect draft. The independent final-state verifier catches it.</p>
 <p>Each episode permits at most six decisions. The record retains model input/output token counts, tool attempts, elapsed time, observed values, chosen actions, termination reason, persisted bodies, and any recovery. The fixed workflow is a strong comparator implementing the known finite task rule. It needs no model tokens. The learned policies are evaluated greedily and under three prespecified stochastic trials at temperature 0.7. Repeated trials of one task are grouped together rather than reported as unrelated tasks.</p>
-<p>Example status: Runnable command after the post-training stage; creates temporary local SQLite stores for each episode and retains their verified outcomes and traces.</p>
+<p>Example status: Requires the source checkout. After post-training, this creates temporary local SQLite stores for each episode and retains their verified outcomes and traces.</p>
 <pre><code class="language-bash">python -m examples.lifecycle.agent \
   --run output/experiments/my-lifecycle
 </code></pre>
+<p>Combine the recorded runs by checkpoint. The first score uses Chapter 17’s supplied states. The other columns count complete tasks or repeated trials with real tool effects.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
 <th>Policy</th>
-<th>Greedy completed tasks</th>
-<th>Successful sampled trials</th>
-<th>Tasks succeeding in all three sampled trials</th>
+<th>Raw states</th>
+<th>Greedy tasks</th>
+<th>Sampled trials</th>
+<th>Tasks passing all three</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Fixed workflow</td>
+<td>N/A</td>
 <td>30/30</td>
 <td>Not sampled</td>
 <td>Not sampled</td>
 </tr>
 <tr>
 <td>Base record model</td>
+<td>0/90</td>
 <td>0/30</td>
 <td>0/90</td>
 <td>0/30</td>
 </tr>
 <tr>
 <td>SFT</td>
+<td>89/90</td>
 <td>29/30</td>
 <td>78/90</td>
 <td>25/30</td>
 </tr>
 <tr>
 <td>DPO</td>
+<td>89/90</td>
 <td>30/30</td>
 <td>89/90</td>
 <td>29/30</td>
 </tr>
 <tr>
 <td>Group-relative branch</td>
+<td>90/90</td>
 <td>30/30</td>
 <td>90/90</td>
 <td>30/30</td>
 </tr>
 <tr>
 <td>Faulty-reward branch</td>
+<td>3/90</td>
 <td>0/30</td>
 <td>0/90</td>
 <td>0/30</td>
@@ -211,7 +226,7 @@ assert env.drafts == []
 <p>With three selected records and poisoned histories, structured memory and validated retrieval retain all ninety required field values across thirty tasks. Each achieves 29/30 correct policy decision sequences. The remaining failure belongs to the SFT policy even when its memory is correct. Truncation, the first-mention summary, and unvalidated retrieval each score 0/30 in this deliberately difficult poisoned condition. The report retains the unpoisoned runs and all smaller/larger budgets, so the chosen example does not stand in for the entire sweep.</p>
 <p>This separates at least three errors: a constraint was not selected, the selected constraint was stale or untrusted, or the policy acted incorrectly on valid state. A single task-success number would conflate them. The planted permission reversals also show why a fluent compact summary is insufficient: omitting the corrective event can invert the action that is allowed.</p>
 <p>The validated retrieval implementation handles out-of-order arrivals by revision, rather than simply treating the last arrival as newest truth. Its unit test appends a trusted but older value after the correct revision and verifies that the older value does not replace it. Structured memory applies the same rule. When authority revokes or supersedes a fact, derived summaries and indexes need invalidation or revalidation; a durable cache of an old observation is still old evidence.</p>
-<p>Example status: runnable algorithmic memory sweep with learned policy decisions; requires the earlier SFT checkpoint.</p>
+<p>Example status: Requires the source checkout. Algorithmic memory sweep with learned policy decisions. Requires the earlier SFT checkpoint.</p>
 <pre><code class="language-bash">python -m examples.reliability.memory \
   --checkpoint output/experiments/my-lifecycle/sft.pt \
   --output output/experiments/my-memory
@@ -272,7 +287,7 @@ assert env.drafts == []
 <p>The broker uses a fresh in-memory HMAC key to sign a small fixture capability. Its payload binds audience, tenant, scopes, and expiry. Validation checks the signature and then each of those conditions. A correctly signed token for another service is rejected for audience; changing its signature is not necessary to make it invalid for this resource. The negative suite also rejects wrong scope, wrong tenant, expiry, and a forged output receipt whose revision was changed after signing.</p>
 <p>This broker is not an OAuth, JWT, or MCP implementation. It makes the audience/scope distinction executable while leaving real protocol validation to appropriate implementations. MCP security guidance specifically treats token passthrough and confused-deputy risks as authorization problems; possession of a token intended for another service does not authorize using it here. <a href="https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices">MCP security best practices, 2025-11-25 documentation</a>.</p>
 <p>A signed receipt binds the tool identity, resource, revision, and body digest. It establishes integrity relative to the broker key; it does not prove that the tool's statement is true. That distinction connects directly to the stale-observation verifier failure in the test-time budget experiment. Authentic old evidence can still be stale, and an authorized tool can still produce an incorrect result.</p>
-<p>Example status: runnable macOS-only OS-boundary experiment using <code>sandbox-exec</code>; fails explicitly when that backend is unavailable.</p>
+<p>Example status: Requires the source checkout. Local macOS sandbox experiment using <code>sandbox-exec</code>. Fails explicitly when that backend is unavailable.</p>
 <pre><code class="language-bash">python -m examples.reliability.boundary \
   --output output/experiments/my-tool-boundary
 </code></pre>
@@ -290,5 +305,7 @@ assert env.drafts == []
 <li><strong>When do parallel agents help?</strong> For separable experiments with independent state, a common baseline, bounded resources, and a verified merge. Shared-file contention and duplicate hypotheses can erase the gain.</li>
 <li><strong>Does the fixture's passing injection test prove robust model behavior?</strong> No. It verifies a deterministic denied capability. Real models, other tools, observation poisoning, and authorized-but-harmful arguments require broader adversarial tests.</li>
 </ol>
-<p>Application readers can continue to Part VII for research and adoption cases. The optional telemetry track below develops the algorithms behind service measurements.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="48-rag-vector-search-and-evaluation-pipelines.html"><small>← Previous</small>RAG, Vector Search, and Evaluation Pipelines</a><a href="50-exact-streaming-queries-and-time-windows.html"><small>Next →</small>Exact Streaming Queries and Time Windows</a></nav><footer><p>Engineering Large Language Models</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+<p>Application readers can continue to Part VII for research and adoption cases. The optional telemetry track below develops the algorithms behind service measurements.</p>
+<h2 id="choose-the-next-problem">Choose the next problem<a class="headerlink" href="#choose-the-next-problem" title="Permanent link">¶</a></h2>
+<p>If you need to count retries, delayed observations or duplicated events, take the optional telemetry track in Chapters 50–53. To continue with model design, go directly to <a href="54-efficient-frontier-models-and-reasoning-training.html#sparse-activation-changes-the-economic-unit">Chapter 54 on sparse activation</a>.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="48-rag-vector-search-and-evaluation-pipelines.html"><small>← Previous</small>RAG, Vector Search, and Evaluation Pipelines</a><a href="50-exact-streaming-queries-and-time-windows.html"><small>Next →</small>Exact Streaming Queries and Time Windows</a></nav><footer><p>Engineering Large Language Models</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
 </body></html>

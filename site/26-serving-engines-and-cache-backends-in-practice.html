@@ -45,11 +45,50 @@
 <p>Four timestamps have different meanings: scheduled arrival, actual dispatch, first nonempty content event, and terminal completion. TTFT is measured from scheduled arrival; dispatch lag remains visible within it. Completion requires both a terminal finish reason and the protocol's <code>[DONE]</code> marker. EOF alone is a partial stream. Empty content, usage-only events, comments, and final metadata are not generated content events. HTTP failures, protocol failures, partial streams, and deadlines remain in the arrival cohort even though they have no successful TTFT.</p>
 <p>The generic client measures gaps between nonempty content chunks. A server can aggregate several tokens in one chunk, so these gaps must not be called inter-token latency without a one-token-per-event contract. The local model fixture has that contract and reports actual completion-token usage. A production endpoint may not. Token throughput based on chunk count would invent work whenever the transport batches or splits content differently.</p>
 <p>The deadline is relative to scheduled arrival. A watchdog shuts down the active client socket to interrupt a blocked stream read; merely resetting a socket inactivity timeout on each read could allow an endless trickle. Disconnecting the client still does not prove that a remote server cancelled its GPU work. Inspect the server's request lifecycle and outstanding compute before declaring a cancellation experiment complete.</p>
-<p>Example status: Runnable command after base training; opens a temporary loopback-only model server and closes it after the final drain.</p>
+<p>Example status: Requires the source checkout. After base training, this opens a temporary loopback-only model server and closes it after the final drain.</p>
 <pre><code class="language-bash">python -m examples.lifecycle.streaming \
   --run output/experiments/my-lifecycle
 </code></pre>
-<p>The recorded load ladder contains 40 requests at each of 20, 300, and 1,000 scheduled requests per second. At the lowest rate, all 40 requests complete. At the higher rates, admission rejects overlap and successful-response latency can remain small even while most requests fail. The full outcome table and measured arrival lag are retained in <code>serving.json</code>; they are the evidence, not the successful-response percentile alone. This short CPU trial is an overload demonstration, not a steady-state capacity estimate. Its single admission slot, short requests, client timing, and small cohorts all constrain interpretation.</p>
+<p><strong>Read the recorded result.</strong> Each row covers 40 attempts on a single-slot CPU server. The rate is scheduled. Time to first token (TTFT) includes only successful requests. Dispatch lag measures how late the client started requests.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Scheduled/s</th>
+<th>Success</th>
+<th>HTTP error</th>
+<th>Transport or protocol error</th>
+<th>p95 TTFT (ms)</th>
+<th>p95 lag (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>40</td>
+<td>0</td>
+<td>0</td>
+<td>10.28</td>
+<td>5.07</td>
+</tr>
+<tr>
+<td>300</td>
+<td>17</td>
+<td>23</td>
+<td>0</td>
+<td>6.77</td>
+<td>5.02</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>4</td>
+<td>35</td>
+<td>1</td>
+<td>6.74</td>
+<td>5.03</td>
+</tr>
+</tbody>
+</table></div>
+<p>Did the service get faster? At 1,000/s only four requests enter the latency statistic. The scheduled gap is 1 ms and p95 dispatch lag exceeds five gaps. Separate admission failures from the transport or protocol error, then verify actual arrivals before estimating capacity. This short run demonstrates overload.</p>
 <p>The client can also target a loopback OpenAI-compatible completions endpoint, including an explicitly forwarded remote server. That mode requires an operator-supplied provenance file containing model and tokenizer revisions, engine version, device, server command, precision, and cache policy. The record labels that identity as supplied rather than independently verified. Use the target engine's <a href="https://docs.vllm.ai/en/v0.30.0/cli/bench/serve/">versioned benchmark documentation</a> to compare arrival generation and concurrency limits; a concurrency cap can reduce actual offered traffic even when a nominal request rate is set.</p>
 <p>Before making a GPU capacity claim, replace the repeated teaching prompt with a frozen workload containing several length and quality slices, run multiple sufficiently long trials, verify client headroom, and retain target profiler and cancellation evidence. The connected CPU route now measures real model generation; NVIDIA execution and production-engine conclusions remain separate acceptance gates.</p>
 <h2 id="vllm-follow-an-iteration-through-the-engine-core">vLLM: follow an iteration through the engine core<a class="headerlink" href="#vllm-follow-an-iteration-through-the-engine-core" title="Permanent link">¶</a></h2>

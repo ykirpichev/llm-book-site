@@ -90,16 +90,44 @@
 <p>A slow client can make stream buffers grow while the GPU continues generation. Set bounded buffers and a policy: pause the request, reduce its scheduling share, spill within limits, or cancel. Paused requests still occupy KV memory, so waiting indefinitely is not free.</p>
 <h2 id="executable-scheduling-and-ownership-traces">Executable scheduling and ownership traces<a class="headerlink" href="#executable-scheduling-and-ownership-traces" title="Permanent link">¶</a></h2>
 <p><code>examples/serving_trace.py</code> implements bounded chunked prefill, round-robin service, full prompt-plus-output reservation, rejection, and release. Each synthetic tick executes one unit; it makes no claim about GPU batching efficiency or milliseconds. A long prefill and a short request both progress; an oversized concurrent request is rejected before allocation.</p>
-<p>Example status: Runnable reference; standard library only.</p>
-<pre><code class="language-python">from examples.serving_trace import Request, simulate
-report = simulate([Request(&quot;long&quot;, 0, 12, 3),
-                   Request(&quot;short&quot;, 1, 2, 2),
-                   Request(&quot;overload&quot;, 1, 20, 4)], capacity=24)
-assert report[&quot;requests&quot;][&quot;overload&quot;][&quot;status&quot;] == &quot;rejected&quot;
-assert report[&quot;requests&quot;][&quot;short&quot;][&quot;tokens&quot;][0] &lt; report[&quot;requests&quot;][&quot;long&quot;][&quot;tokens&quot;][0]
-assert report[&quot;peak_reserved_tokens&quot;] &lt;= 24
+<p>Predict the first token for each request. At tick zero the long request reserves 15 slots. At tick one the short request reserves four more. Only five remain, so the third request cannot reserve 24. Each turn processes up to four prompt tokens or emits one output token.</p>
+<p>Example status: Copy and run. Python 3.12. Replay this arrival order.</p>
+<pre><code class="language-python">from collections import deque
+
+# arrival, name, prompt tokens, output tokens
+arrivals = deque([(0, &quot;long&quot;, 12, 3), (1, &quot;short&quot;, 2, 2),
+                  (1, &quot;overload&quot;, 20, 4)])
+queue, tokens, rejected = deque(), {}, []
+used = peak = tick = 0
+while arrivals or queue:
+    while arrivals and arrivals[0][0] &lt;= tick:
+        _, name, prompt, out = arrivals.popleft()
+        size = prompt + out
+        if used + size &gt; 24:
+            rejected.append(name)
+            continue
+        used += size
+        peak = max(peak, used)
+        tokens[name] = []
+        queue.append((name, prompt, out, size))
+    tick += 1
+    if not queue:
+        continue
+    name, prompt, out, size = queue.popleft()
+    if prompt:
+        prompt = max(0, prompt - 4)
+    else:
+        tokens[name].append(tick)
+        out -= 1
+    if out:
+        queue.append((name, prompt, out, size))
+    else:
+        used -= size
+assert rejected == [&quot;overload&quot;] and peak == 19 and used == 0
+assert tokens == {&quot;short&quot;: [5, 7], &quot;long&quot;: [6, 8, 9]}
 </code></pre>
-<p>The same module implements shared-page reference counts and copy-on-write. Fork a prefix ending in a partial page, append on one branch, cancel the other, and verify the survivor's contents before final reclamation. The test uses distinct physical page identities after divergence. Reading logical tokens in physical allocation order would fail when the page table is permuted.</p>
+<p>The short request emits at tick 5, one turn before the long one. Trace the queue after tick 4 to see why. Peak reservation is 19 tokens and the final release brings it back to zero.</p>
+<p>The companion module also implements shared-page reference counts and copy-on-write. Fork a prefix ending in a partial page, append on one branch, cancel the other, and verify the survivor's contents before final reclamation. The test uses distinct physical page identities after divergence. Reading logical tokens in physical allocation order would fail when the page table is permuted.</p>
 <p>A decode-only priority policy has no progress guarantee for waiting prefills under a continuous decode load. The toy's rotating queue supplies such progress for a finite admitted population, at the cost of decode gaps. A production scheduler must budget that tradeoff using measured phase costs and token deadlines. Fair ordering does not make an infeasible admitted load schedulable.</p>
 <h2 id="overload-and-headroom">Overload and headroom<a class="headerlink" href="#overload-and-headroom" title="Permanent link">¶</a></h2>
 <p>Queueing latency can grow sharply near saturation. Variable output lengths increase service-time variability; whether the distribution is heavy-tailed must be established from the workload rather than inferred from variability alone. Operate with headroom sized for bursts, node loss, and estimation error. The right utilization target is the highest level that preserves goodput and recovery reserve, not a universal percentage.</p>

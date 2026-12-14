@@ -80,7 +80,7 @@
 <p>For a worker, enforce:</p>
 <p><code>weights + adapters + active KV + reusable KV + workspaces + reserve &lt;= usable memory</code></p>
 <p>Use usable memory after runtime and fragmentation measurements, not device nameplate capacity. For the fleet, include at least one relevant failure or maintenance scenario and the startup delay of replacement capacity.</p>
-<aside class="callout insight"><p class="callout-title">Capacity is a memory claim as much as a compute claim</p><p>On the running replica, the illustrative KV budget holds roughly 200 median-sized conversations. Compute or latency can limit admission sooner. State autoscaling, drain, and failure reserve in cached tokens and replicas alongside the measured service curves, not in GPU utilization percentages alone.</p></aside>
+<aside class="callout insight"><p class="callout-title">Capacity is a memory claim as much as a compute claim</p><p>With Chapter 19’s 8 GiB reserve and FP16 KV, the replica holds 190 requests of 2,300 tokens each before page rounding. Chapter 64 reserves 8,192 tokens each and fits only 53. Compute or latency can limit admission sooner. State autoscaling, drain, and failure reserve in cached tokens and replicas alongside the measured service curves, not in GPU utilization percentages alone.</p></aside>
 
 <h2 id="autoscaling-signals">Autoscaling signals<a class="headerlink" href="#autoscaling-signals" title="Permanent link">¶</a></h2>
 <p>GPU utilization is a lagging and ambiguous signal. Combine:</p>

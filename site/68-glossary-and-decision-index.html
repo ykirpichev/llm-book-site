@@ -60,108 +60,109 @@
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
-<th>If the symptom is...</th>
-<th>First model</th>
-<th>Chapter destinations (part — title)</th>
+<th>Symptom</th>
+<th>First check</th>
+<th>Chapter and section</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Slow first token</td>
 <td>Queue plus prefill compute/IO</td>
-<td>III — Prefill, Decode, and Performance Modeling; III — Scheduling, Batching, and Admission Control</td>
+<td><a href="19-prefill-decode-and-performance-modeling.html#phase-anatomy">19 · Phase costs</a> / <a href="21-scheduling-batching-and-admission-control.html#phase-mixing-and-chunked-prefill">21 · Chunking</a></td>
 </tr>
 <tr>
 <td>Slow token cadence</td>
 <td>Weight/KV bytes plus collectives</td>
-<td>III — Quantization, Compression, and Adapter Serving; V — Distributed Inference and Stateful Placement</td>
+<td><a href="19-prefill-decode-and-performance-modeling.html#a-lower-bound-model-for-decode">19 · Decode floor</a> / <a href="43-distributed-inference-and-stateful-placement.html#tensor-parallel-decode">43 · Collectives</a></td>
 </tr>
 <tr>
 <td>GPU OOM with free fragments</td>
 <td>Logical versus physical KV allocation</td>
-<td>III — KV Cache, Paging, and Prefix Reuse</td>
+<td><a href="20-kv-cache-paging-and-prefix-reuse.html#fragmentation">20 · Fragmentation</a> / <a href="34-cuda-kernels-for-llm-inference.html#a-page-permutation-exposes-an-address-bug">34 · Address test</a></td>
 </tr>
 <tr>
 <td>High acceptance, no speedup</td>
-<td>Joint draft/verify/scheduler cost</td>
-<td>III — Sampling, Structured Output, and Speculative Decoding</td>
+<td>Draft, verification and scheduling costs</td>
+<td><a href="22-sampling-structured-output-and-speculative-decoding.html#when-does-parallel-drafting-pay">22 · Draft cost</a> / <a href="55-serving-attention-and-memory-hierarchies.html#can-the-next-draft-start-before-verification-ends">55 · Overlap</a></td>
 </tr>
 <tr>
 <td>Training instability</td>
 <td>Update, precision, data, synchronization</td>
-<td>I — How Training Changes the Model; II — Designing a Training Recipe</td>
+<td><a href="04-how-training-changes-the-model.html#diagnose-a-failed-training-step">4 · Failed step</a> / <a href="08-designing-a-training-recipe.html#debug-low-precision-learning-as-a-stateful-numerical-system">8 · Precision</a></td>
 </tr>
 <tr>
 <td>Benchmark gain, product loss</td>
 <td>Evaluation contract and workload shift</td>
-<td>I — Evaluating a Change to the System; III — Production Architecture, Capacity, and Reliability</td>
+<td><a href="07-evaluating-a-change-to-the-system.html#define-success-at-the-task-boundary">7 · Task success</a> / <a href="25-production-architecture-capacity-and-reliability.html#rollout-and-rollback">25 · Rollback</a></td>
 </tr>
 <tr>
 <td>Low GEMM throughput</td>
 <td>Tile, tensor-core, occupancy, shape</td>
-<td>IV — Hierarchical Matrix Multiplication</td>
+<td><a href="29-hierarchical-matrix-multiplication.html#arithmetic-intensity-from-tile-reuse">29 · Tile reuse</a></td>
 </tr>
 <tr>
 <td>Accelerator port compiles but misses SLOs</td>
 <td>Backend support, layouts, padding, collectives</td>
-<td>IV — Accelerator Ecosystems Beyond CUDA and NVIDIA</td>
+<td><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html#carry-one-operation-across-the-boundary">36 · Porting</a> / <a href="37-model-portability-and-compiled-state.html#training-prefill-and-decode-need-different-acceptance-evidence">37 · Acceptance</a></td>
 </tr>
 <tr>
 <td>MoE slowdown</td>
 <td>All-to-all and expert imbalance</td>
-<td>V — Mixture-of-Experts and Sparse Communication</td>
+<td><a href="42-mixture-of-experts-and-sparse-communication.html#all-to-all-cost">42 · Dispatch</a> / <a href="42-mixture-of-experts-and-sparse-communication.html#moe-failure-and-observability">42 · Expert skew</a></td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Decision index, continued</strong></p>
+<p>Collective timeout? Start with <a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html#diagnose-the-earliest-divergence-not-the-last-timeout">46 · Find the first divergent rank</a>.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
-<th>If the symptom is...</th>
-<th>First model</th>
-<th>Chapter destinations (part — title)</th>
+<th>Symptom</th>
+<th>First check</th>
+<th>Chapter and section</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Platform not adopted</td>
 <td>Migration cost and ownership</td>
-<td>VIII — Capacity Strategy and Migration Economics</td>
+<td><a href="62-incident-leadership-and-high-risk-change.html#lead-migrations-as-products">62 · Adoption</a> / <a href="63-capacity-strategy-and-migration-economics.html#account-for-migration-and-operation">63 · Costs</a></td>
 </tr>
 <tr>
 <td>Recurring disagreement</td>
-<td>Goal, facts, risk, or incentives</td>
-<td>VIII — Executive Technical Communication</td>
+<td>Conflicting evidence or assumptions</td>
+<td><a href="60-executive-technical-communication.html#resolve-conflicting-performance-models">60 · Competing models</a></td>
 </tr>
 <tr>
 <td>Hybrid cache estimate is wrong</td>
 <td>Layer-specific attention/recurrent state</td>
-<td>I — What the Model Keeps During Generation</td>
+<td><a href="05-what-the-model-keeps-during-generation.html#a-hybrid-needs-both-kinds-of-state">5 · Hybrid state</a></td>
 </tr>
 <tr>
 <td>More rollout GPUs hurt training</td>
 <td>Queue growth, policy age, ratio variance</td>
-<td>V — Distributed Reinforcement Learning and Policy Freshness</td>
+<td><a href="44-distributed-reinforcement-learning-and-policy-freshness.html#what-asynchrony-buys-and-what-it-changes">44 · Policy lag</a> / <a href="44-distributed-reinforcement-learning-and-policy-freshness.html#backpressure-must-preserve-the-dataset-contract">44 · Queues</a></td>
 </tr>
 <tr>
 <td>Fluent but unsupported answers</td>
 <td>Eligible evidence, ranking, generation</td>
-<td>VI — RAG, Vector Search, and Evaluation Pipelines</td>
+<td><a href="48-rag-vector-search-and-evaluation-pipelines.html#locate-where-complete-evidence-disappears">48 · Evidence loss</a></td>
 </tr>
 <tr>
 <td>Repeated or unauthorized actions</td>
 <td>Capabilities, receipts, host-owned budgets</td>
-<td>VI — Building and Evaluating a Bounded Agent Loop</td>
+<td><a href="49-building-and-evaluating-a-bounded-agent-loop.html#retry-an-effect-without-duplicating-it">49 · Receipts</a> / <a href="49-building-and-evaluating-a-bounded-agent-loop.html#enforce-a-local-tool-boundary-and-test-the-rejecting-layer">49 · Permissions</a></td>
 </tr>
 <tr>
 <td>Fast text but slow speech</td>
 <td>Encoder, alignment, codec, playback queues</td>
-<td>VII — Multimodal Representations: Images, Video, and Speech</td>
+<td><a href="56-multimodal-representations-images-video-and-speech.html#speech-has-acoustic-and-linguistic-time-scales">56 · Speech timing</a></td>
 </tr>
 <tr>
 <td>Fewer generation calls but no gain</td>
 <td>Positions per call, cache validity, quality</td>
-<td>VII — Diffusion Transformers, Flow Matching, and Parallel Generation</td>
+<td><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html#count-refinement-work-and-cache-validity">57 · Refinement cost</a></td>
 </tr>
 </tbody>
 </table></div>

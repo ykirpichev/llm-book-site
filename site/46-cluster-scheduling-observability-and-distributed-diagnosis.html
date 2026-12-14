@@ -24,6 +24,7 @@
 <li><a href="#reproducibility-and-semantic-identity">Reproducibility and semantic identity</a></li>
 <li><a href="#end-to-end-design-method">End-to-end design method</a></li>
 <li><a href="#production-readiness-checklist">Production readiness checklist</a></li>
+<li><a href="#diagnose-the-earliest-divergence-not-the-last-timeout">Diagnose the earliest divergence, not the last timeout</a></li>
 <li><a href="#design-exercises">Design Exercises</a></li>
 <li><a href="#worked-solutions">Worked Solutions</a><ul>
 <li><a href="#1-topology-aware-scheduling">1. Topology-aware scheduling</a></li>
@@ -34,7 +35,6 @@
 <li><a href="#6-regression-diagnosis">6. Regression diagnosis</a></li>
 </ul>
 </li>
-<li><a href="#diagnose-the-earliest-divergence-not-the-last-timeout">Diagnose the earliest divergence, not the last timeout</a></li>
 <li><a href="#further-study-and-primary-references">Further Study and Primary References</a></li>
 <li><a href="#final-distributed-systems-principle">Final Distributed Systems Principle</a></li>
 </ul>
@@ -185,6 +185,9 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="diagnose-the-earliest-divergence-not-the-last-timeout">Diagnose the earliest divergence, not the last timeout<a class="headerlink" href="#diagnose-the-earliest-divergence-not-the-last-timeout" title="Permanent link">¶</a></h2>
+<p>A synthetic three-rank trace illustrates the causal order: at t=0 all ranks begin step 200; at t=12 ms rank 1 enters data decoding for an unusually large sample; at t=18 ms ranks 0 and 2 enter collective sequence 81; at t=118 ms they report a collective timeout; rank 1 has not entered sequence 81. The timeout identifies the waiting ranks, while the earliest divergence is rank 1's input path. Increasing the collective timeout may reduce alarms while retaining the throughput defect.</p>
+<p>If instead rank 1 entered collective 82 with a different tensor shape, investigate control-flow or bucket-order mismatch. Record rank, step, collective sequence, shape, and readiness timestamps together. Neither case follows from aggregate GPU utilization alone.</p>
 <h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
 <ol>
 <li>Design topology-aware scheduling for several competing large training jobs.</li>
@@ -207,9 +210,6 @@
 <p>Strong-scaling efficiency measures step-speed gain as devices increase at fixed work. It can reward a fragile plan with high checkpoint cost, changed batch semantics, long queue/startup, or poor recovery. Time-to-valid-model includes queueing, data, evaluation, checkpoint pause, lost work, failures, and quality convergence. Use component scaling to diagnose efficiency, but choose plans by recovery-adjusted cost and time to the accepted artifact.</p>
 <h3 id="6-regression-diagnosis">6. Regression diagnosis<a class="headerlink" href="#6-regression-diagnosis" title="Permanent link">¶</a></h3>
 <p>Confirm version, workload, topology, and measurement changes; compare the same step and shape buckets. Split the regression into input, kernels, exposed collectives, arrival skew, pipeline idle, optimizer, and checkpoint interference. Identify affected ranks/nodes/rails and earliest divergence from synchronized traces. Check hardware throttling/errors and competing jobs, run topology-matched collectives, bisect software/configuration, and mitigate by quarantining or rollback while preserving evidence.</p>
-<h2 id="diagnose-the-earliest-divergence-not-the-last-timeout">Diagnose the earliest divergence, not the last timeout<a class="headerlink" href="#diagnose-the-earliest-divergence-not-the-last-timeout" title="Permanent link">¶</a></h2>
-<p>A synthetic three-rank trace illustrates the causal order: at t=0 all ranks begin step 200; at t=12 ms rank 1 enters data decoding for an unusually large sample; at t=18 ms ranks 0 and 2 enter collective sequence 81; at t=118 ms they report a collective timeout; rank 1 has not entered sequence 81. The timeout identifies the waiting ranks, while the earliest divergence is rank 1's input path. Increasing the collective timeout may reduce alarms while retaining the throughput defect.</p>
-<p>If instead rank 1 entered collective 82 with a different tensor shape, investigate control-flow or bucket-order mismatch. Record rank, step, collective sequence, shape, and readiness timestamps together. Neither case follows from aggregate GPU utilization alone.</p>
 <h2 id="further-study-and-primary-references">Further Study and Primary References<a class="headerlink" href="#further-study-and-primary-references" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html">NCCL User Guide</a> - collective semantics, communicators, topology, and runtime behavior.</li>

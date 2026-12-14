@@ -15,6 +15,7 @@
 <li><a href="#column-parallel-linear-layers">Column-parallel linear layers</a></li>
 <li><a href="#row-parallel-linear-layers">Row-parallel linear layers</a></li>
 <li><a href="#tensor-layouts-are-types">Tensor layouts are types</a></li>
+<li><a href="#carry-one-tensor-through-tensor-parallel-ownership">Carry one tensor through tensor-parallel ownership</a></li>
 <li><a href="#vocabulary-parallel-embedding-and-loss">Vocabulary-parallel embedding and loss</a></li>
 <li><a href="#differentiate-vocabulary-parallel-cross-entropy">Differentiate vocabulary-parallel cross-entropy</a></li>
 <li><a href="#local-gemm-efficiency">Local GEMM efficiency</a></li>
@@ -33,7 +34,6 @@
 <li><a href="#6-tp-and-cp-selection">6. TP and CP selection</a></li>
 </ul>
 </li>
-<li><a href="#carry-one-tensor-through-tensor-parallel-ownership">Carry one tensor through tensor-parallel ownership</a></li>
 </ul>
 </div>
 </details><div class="prose"><div class="lead"><p>Two ranks each return a tensor of the expected shape. Should the next layer add their values or concatenate them? Trace the partitioned axis through the projection and its backward pass.</p></div>
@@ -55,6 +55,40 @@
 </ul>
 <p>Operators transform these types. A compiler or framework can insert collectives, but a robust design should state them. Many accidental all-gathers come from an interface that forgets a tensor is already sharded.</p>
 <p>Residual connections require compatible layouts. Dropout masks, bias, and normalization statistics must have a defined logical mapping so changing tensor-parallel degree does not silently change model semantics beyond the reproducibility contract.</p>
+<h2 id="carry-one-tensor-through-tensor-parallel-ownership">Carry one tensor through tensor-parallel ownership<a class="headerlink" href="#carry-one-tensor-through-tensor-parallel-ownership" title="Permanent link">¶</a></h2>
+<p>For two ranks and row-vector notation, let <code>X</code> be <code>[B,S,D]</code>, <code>W1</code> be <code>[D,4D]</code>, and <code>W2</code> be <code>[4D,D]</code>. Column-shard <code>W1</code> so rank r produces <code>U_r</code> of shape <code>[B,S,2D]</code>. Its local nonlinear activation feeds the matching row shard of <code>W2</code>, producing a partial <code>[B,S,D]</code> output. Sum those partial outputs to recover the unsharded result; concatenation would have the wrong semantics.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Rank-local value</th>
+<th>Communication obligation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First projection input</td>
+<td>Replicated X</td>
+<td>Backward partial dX contributions must be summed</td>
+</tr>
+<tr>
+<td>Hidden activation</td>
+<td>Half of the 4D channels</td>
+<td>No gather for a pointwise nonlinearity</td>
+</tr>
+<tr>
+<td>Second projection output</td>
+<td>Partial sum over hidden channels</td>
+<td>Forward sum, or reduce-scatter if downstream expects a sequence shard</td>
+</tr>
+<tr>
+<td>Sequence-sharded residual</td>
+<td>A declared slice of B/S with full D</td>
+<td>Gather before an operation requiring all input positions, unless its kernel supports the distributed layout</td>
+</tr>
+</tbody>
+</table></div>
+<p>Context parallel attention has a different dependency: each query needs eligible global K/V contributions. Combining local normalized outputs by ordinary averaging is wrong; combine their normalization statistics as in the online attention derivation. Backward must return remote contributions to the owners of K/V. Shape compatibility alone cannot establish either reduction.</p>
 <h2 id="vocabulary-parallel-embedding-and-loss">Vocabulary-parallel embedding and loss<a class="headerlink" href="#vocabulary-parallel-embedding-and-loss" title="Permanent link">¶</a></h2>
 <p>Large vocabularies can shard embedding rows or output logits. For embedding lookup, each rank identifies token IDs it owns, produces local vectors for those IDs, and reduces or routes results. For vocabulary-parallel cross-entropy, compute a distributed log-sum-exp:</p>
 <ol>
@@ -126,39 +160,5 @@
 <h3 id="5-causal-balance">5. Causal balance<a class="headerlink" href="#5-causal-balance" title="Permanent link">¶</a></h3>
 <p>Estimate valid query-key work per sequence block. Assign each rank a mixture of early and late query blocks, such as a zigzag mapping, so triangular work sums are similar. Circulate K/V blocks and skip masked interactions, preserve global position and output order, and handle ragged sequence boundaries explicitly. Validate both per-rank attention FLOPs and communication, because equal tokens do not imply equal causal work.</p>
 <h3 id="6-tp-and-cp-selection">6. TP and CP selection<a class="headerlink" href="#6-tp-and-cp-selection" title="Permanent link">¶</a></h3>
-<p>Use enough TP to fit large hidden layers while keeping local GEMMs efficient and groups within fast links. Use CP when sequence-driven activation memory or attention work remains the constraint and another TP step would make hidden-dimension kernels too small. Sweep feasible factor pairs with actual batch/sequence, measure peak memory, TP and CP exposed communication, attention balance, and end-to-end tokens per second, then map groups to noncontending topology paths.</p>
-<h2 id="carry-one-tensor-through-tensor-parallel-ownership">Carry one tensor through tensor-parallel ownership<a class="headerlink" href="#carry-one-tensor-through-tensor-parallel-ownership" title="Permanent link">¶</a></h2>
-<p>For two ranks and row-vector notation, let <code>X</code> be <code>[B,S,D]</code>, <code>W1</code> be <code>[D,4D]</code>, and <code>W2</code> be <code>[4D,D]</code>. Column-shard <code>W1</code> so rank r produces <code>U_r</code> of shape <code>[B,S,2D]</code>. Its local nonlinear activation feeds the matching row shard of <code>W2</code>, producing a partial <code>[B,S,D]</code> output. Sum those partial outputs to recover the unsharded result; concatenation would have the wrong semantics.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
-<thead>
-<tr>
-<th>Boundary</th>
-<th>Rank-local value</th>
-<th>Communication obligation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>First projection input</td>
-<td>Replicated X</td>
-<td>Backward partial dX contributions must be summed</td>
-</tr>
-<tr>
-<td>Hidden activation</td>
-<td>Half of the 4D channels</td>
-<td>No gather for a pointwise nonlinearity</td>
-</tr>
-<tr>
-<td>Second projection output</td>
-<td>Partial sum over hidden channels</td>
-<td>Forward sum, or reduce-scatter if downstream expects a sequence shard</td>
-</tr>
-<tr>
-<td>Sequence-sharded residual</td>
-<td>A declared slice of B/S with full D</td>
-<td>Gather before an operation requiring all input positions, unless its kernel supports the distributed layout</td>
-</tr>
-</tbody>
-</table></div>
-<p>Context parallel attention has a different dependency: each query needs eligible global K/V contributions. Combining local normalized outputs by ordinary averaging is wrong; combine their normalization statistics as in the online attention derivation. Backward must return remote contributions to the owners of K/V. Shape compatibility alone cannot establish either reduction.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><small>← Previous</small>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><small>Next →</small>Pipeline Parallelism and Hybrid Plans</a></nav><footer><p>Engineering Large Language Models</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+<p>Use enough TP to fit large hidden layers while keeping local GEMMs efficient and groups within fast links. Use CP when sequence-driven activation memory or attention work remains the constraint and another TP step would make hidden-dimension kernels too small. Sweep feasible factor pairs with actual batch/sequence, measure peak memory, TP and CP exposed communication, attention balance, and end-to-end tokens per second, then map groups to noncontending topology paths.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><small>← Previous</small>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><small>Next →</small>Pipeline Parallelism and Hybrid Plans</a></nav><footer><p>Engineering Large Language Models</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
 </body></html>

@@ -129,13 +129,15 @@
 <p><code>ESS = sum(weights)^2 / sum(weight^2)</code> for nonnegative weights with a positive total.</p>
 <p>Reference-policy KL, behavior-policy ratios, and a learned value baseline have different roles. Clipping or low version lag does not establish on-policy equivalence.</p>
 <h2 id="speculative-decoding">Speculative decoding<a class="headerlink" href="#speculative-decoding" title="Permanent link">¶</a></h2>
+<p>For tokenwise verification at a shared history, use the actual proposal and target distributions after sampling transformations. Joint block verification needs the prefix law in <a href="22-sampling-structured-output-and-speculative-decoding.html#block-verification-changes-which-prefixes-survive">Chapter 22</a>.</p>
 <p><code>accept(x) = min(1, p(x) / q(x))</code></p>
 <p><code>correction(x) proportional to max(0, p(x) - q(x))</code></p>
 <p><code>Pr(accept) = sum_x min(p(x), q(x)) = 1 - TV(p,q)</code> at a fixed shared history.</p>
 <p><code>Pr(accepted_prefix &gt;= k) = product of conditional acceptance through k</code></p>
-<p><code>E[accepted] = sum_(k=1..gamma) Pr(accepted_prefix &gt;= k)</code></p>
+<p><code>E[A] = sum_(k=1..gamma) Pr(A &gt;= k)</code> for accepted draft count <code>A</code>.</p>
+<p>Count emitted tokens as <code>C</code>. Rejecting the first draft and emitting a correction gives <code>A = 0</code> and <code>C = 1</code>. With one correction or bonus, <code>C = A + 1</code>. If an accepted draft ends generation, <code>C = A</code>.</p>
 <p><code>speedup = baseline_time_for_same_committed_tokens / speculative_time</code></p>
-<p>Here <code>p</code> is the target distribution and <code>q</code> is the actual proposal distribution at the same history, after their respective sampling transformations. Acceptance is evaluated on a sampled proposal with <code>q(x) &gt; 0</code>; the correction distribution is normalized only after rejection. Committed output also includes the correction token, or the extra target token when every proposal is accepted. Compare matched output work and include draft, verification, sampling, queueing, and scheduling in elapsed time; account for draft memory and lost target batch capacity separately.</p>
+<p>Here <code>p</code> is the target and <code>q</code> the proposal. Acceptance is evaluated on a sampled proposal with <code>q(x) &gt; 0</code>; the correction distribution is normalized only after rejection. Compare matched output work and include draft, verification, sampling, queueing, and scheduling in elapsed time; account for draft memory and lost target batch capacity separately.</p>
 <h2 id="distillation">Distillation<a class="headerlink" href="#distillation" title="Permanent link">¶</a></h2>
 <p><code>KL(p || q) = sum p log(p / q)</code></p>
 <p><code>H(p, q) = H(p) + KL(p || q)</code></p>
