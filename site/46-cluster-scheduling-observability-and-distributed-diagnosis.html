@@ -186,8 +186,30 @@
 </tbody>
 </table></div>
 <h2 id="diagnose-the-earliest-divergence-not-the-last-timeout">Diagnose the earliest divergence, not the last timeout<a class="headerlink" href="#diagnose-the-earliest-divergence-not-the-last-timeout" title="Permanent link">¶</a></h2>
-<p>A synthetic three-rank trace illustrates the causal order: at t=0 all ranks begin step 200; at t=12 ms rank 1 enters data decoding for an unusually large sample; at t=18 ms ranks 0 and 2 enter collective sequence 81; at t=118 ms they report a collective timeout; rank 1 has not entered sequence 81. The timeout identifies the waiting ranks, while the earliest divergence is rank 1's input path. Increasing the collective timeout may reduce alarms while retaining the throughput defect.</p>
-<p>If instead rank 1 entered collective 82 with a different tensor shape, investigate control-flow or bucket-order mismatch. Record rank, step, collective sequence, shape, and readiness timestamps together. Neither case follows from aggregate GPU utilization alone.</p>
+<p>Three ranks begin step 200 together. At 18 ms ranks 0 and 2 enter collective 81. Both time out at 118 ms. Which two records would you request before changing the network configuration?</p>
+<p>Ask for rank 1’s input span and its collective sequence in the same communicator. Compare two possible continuations of this synthetic trace.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Rank 1 at 12 ms</th>
+<th>Rank 1 at 18 ms</th>
+<th>Next test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starts decoding a large sample</td>
+<td>Still decoding, no entry for 81</td>
+<td>Replay that sample and time preprocessing</td>
+</tr>
+<tr>
+<td>Input ready</td>
+<td>Enters 82 with a different shape</td>
+<td>Compare bucket order and branch decisions across ranks</td>
+</tr>
+</tbody>
+</table></div>
+<p>The waiting ranks report the same timeout in both cases. Only the first trace justifies investigating input latency first.</p>
 <h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>
 <ol>
 <li>Design topology-aware scheduling for several competing large training jobs.</li>
@@ -199,17 +221,17 @@
 </ol>
 <h2 id="worked-solutions">Worked Solutions<a class="headerlink" href="#worked-solutions" title="Permanent link">¶</a></h2>
 <h3 id="1-topology-aware-scheduling">1. Topology-aware scheduling<a class="headerlink" href="#1-topology-aware-scheduling" title="Permanent link">¶</a></h3>
-<p>Collect each job's process-group graph, bandwidth/latency demand, gang size, duration, checkpoint/startup cost, and failure policy. Pack TP and other latency-sensitive groups into fast fabric domains, place cross-node groups across sufficient rails, and account for shared storage/NIC contention. Use gang admission, reservations, backfill that cannot delay starts, and preemption based on recoverable work. Balance communication locality against failure-domain and fragmentation cost.</p>
+<p>Reserve whole groups. Place latency-sensitive TP ranks together and spread replica traffic across rails. Check storage contention and failure domains. Backfill only when a job can finish or checkpoint before the reservation.</p>
 <h3 id="2-network-versus-arrival-skew">2. Network versus arrival skew<a class="headerlink" href="#2-network-versus-arrival-skew" title="Permanent link">¶</a></h3>
-<p>Record per-rank collective enqueue/start and completion using logical sequence IDs. If one rank starts late and peers wait, inspect that rank's preceding input, kernel, pipeline, expert, or host work. If starts align but completion stretches, inspect link/NIC counters, route, contention, transport retries, and progress. Compare the same group/message size across healthy nodes and a topology-matched microbenchmark. The collective span alone cannot separate the cases.</p>
+<p>Align enqueue, start and completion by communicator and sequence. A late entrant points upstream. If starts align, compare a topology-matched replay and inspect NIC retries, contention and progress. The timeout alone cannot distinguish them.</p>
 <h3 id="3-flight-recorder">3. Flight recorder<a class="headerlink" href="#3-flight-recorder" title="Permanent link">¶</a></h3>
-<p>Maintain a bounded per-process-group ring buffer containing membership epoch, communicator ID, sequence number, operation, tensor count/dtype, stream, enqueue/completion timestamps, and call stack. On timeout or signal, persist local buffers and aggregate reachable ranks. The analyzer finds missing sequences, mismatched operations/counts, earliest uncompleted calls, prior device errors, and cycles across communicators. Keep overhead bounded and redact data values.</p>
+<p>Keep a bounded, per-group log of epoch, communicator, sequence, operation, count, dtype, stream, timestamps and call site. On timeout, preserve each rank’s buffer and align the earliest unmatched entries. Exclude payloads.</p>
 <h3 id="4-semantic-identity">4. Semantic identity<a class="headerlink" href="#4-semantic-identity" title="Permanent link">¶</a></h3>
-<p>Bind code/container, model architecture, tokenizer, data snapshot and order, optimizer/scheduler, precision/loss scaling, random seeds and policy, kernels and collective runtime, complete parallel layout/topology, membership epochs, and checkpoint manifest. Add training recipe and evaluation version. A source commit or weight checksum alone cannot explain user-visible or optimization behavior.</p>
+<p>Bind the recipe, code, model, tokenizer, data order, optimizer, precision, random streams and evaluation to the checkpoint. Record kernel and collective versions, topology, group membership and epoch to reproduce execution.</p>
 <h3 id="5-scaling-versus-valid-model">5. Scaling versus valid model<a class="headerlink" href="#5-scaling-versus-valid-model" title="Permanent link">¶</a></h3>
-<p>Strong-scaling efficiency measures step-speed gain as devices increase at fixed work. It can reward a fragile plan with high checkpoint cost, changed batch semantics, long queue/startup, or poor recovery. Time-to-valid-model includes queueing, data, evaluation, checkpoint pause, lost work, failures, and quality convergence. Use component scaling to diagnose efficiency, but choose plans by recovery-adjusted cost and time to the accepted artifact.</p>
+<p>Strong scaling fixes the work and times the step. A job that saves one hour of compute but spends two extra hours in queue delivers the same model an hour later. Include retries and validation too.</p>
 <h3 id="6-regression-diagnosis">6. Regression diagnosis<a class="headerlink" href="#6-regression-diagnosis" title="Permanent link">¶</a></h3>
-<p>Confirm version, workload, topology, and measurement changes; compare the same step and shape buckets. Split the regression into input, kernels, exposed collectives, arrival skew, pipeline idle, optimizer, and checkpoint interference. Identify affected ranks/nodes/rails and earliest divergence from synchronized traces. Check hardware throttling/errors and competing jobs, run topology-matched collectives, bisect software/configuration, and mitigate by quarantining or rollback while preserving evidence.</p>
+<p>First 15 minutes, preserve traces and match versions, shapes and topology. By 30 minutes, locate the first slow rank and phase. Use the remaining time to replay the suspect link or input, check competing jobs and test rollback.</p>
 <h2 id="further-study-and-primary-references">Further Study and Primary References<a class="headerlink" href="#further-study-and-primary-references" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html">NCCL User Guide</a> - collective semantics, communicators, topology, and runtime behavior.</li>
@@ -226,5 +248,5 @@
 <li><a href="https://github.com/vllm-project/vllm/blob/252ed876214a0a01a6d0ce93bb5bbe77685a4160/vllm/config/parallel.py">vLLM Parallel Configuration</a> and <a href="https://github.com/vllm-project/vllm/blob/252ed876214a0a01a6d0ce93bb5bbe77685a4160/vllm/distributed/parallel_state.py">Parallel-State Source</a> - revision checked September 7, 2026, including combined PCP/TP/DCP geometry; distinguish this from the older deployment guide's no-PCP examples.</li>
 </ul>
 <h2 id="final-distributed-systems-principle">Final Distributed Systems Principle<a class="headerlink" href="#final-distributed-systems-principle" title="Permanent link">¶</a></h2>
-<p>Part VI now develops application architecture, then the streaming algorithms and telemetry service used to locate divergent ranks and requests. The optional streaming companion supplies additional reference material. Across these systems, outputs, state ownership, and recovery remain explicit contracts.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><small>← Previous</small>Distributed Checkpoints, Recovery, and Elasticity</a><a href="part-06.html"><small>Next →</small>Part VI - Application Architecture and Verification</a></nav><footer><p>Engineering Large Language Models</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+<p>Find the first divergent event. Part VI carries the same question from ranks to requests.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><small>← Previous</small>Distributed Checkpoints, Recovery, and Elasticity</a><a href="part-06.html"><small>Next →</small>Part VI - Application Architecture and Verification</a></nav><footer><p>Engineering Large Language Models</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
 </body></html>

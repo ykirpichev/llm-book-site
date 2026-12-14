@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="246" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 246" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="246"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-246)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="246" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="195" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="233" style="font-family: Arial; font-size: 6.5px;fill: rgb(3%,49%,54%); stroke:none;" transform="translate(0,466) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="214" style="font-family: Arial; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,428) scale(1,-1)">WHY THE THIRD TILE HAS TO WAIT</text>
+			<rect x="18" y="202" width="28" height="2" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(3%,49%,54%); fill-rule: evenodd;"/>
+			<path d="M 92,165 L 92,170 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="89.775390625" y="174" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">0</text>
+			<path d="M 160,165 L 160,170 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="157.775390625" y="174" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">4</text>
+			<path d="M 228,165 L 228,170 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 228,103 L 228,112 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="225.775390625" y="174" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">8</text>
+			<path d="M 245,165 L 245,170 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 245,103 L 245,112 Z" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="242.775390625" y="174" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">9</text>
+			<path d="M 296,165 L 296,170 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="291.55078125" y="174" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">12</text>
+			<path d="M 364,165 L 364,170 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="359.55078125" y="174" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">16</text>
+			<path d="M 398,165 L 398,170 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="393.55078125" y="174" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">18</text>
+			<text x="18" y="174" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">Tick</text>
+			<text x="18" y="149" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,298) scale(1,-1)">Slot 0</text>
+			<rect x="92" y="142" width="153" height="21" rx="3" ry="3" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="126.7109375" y="149" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,298) scale(1,-1)">Tile 0   /   generation 0</text>
+			<text x="18" y="119" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,238) scale(1,-1)">Slot 1</text>
+			<rect x="160" y="112" width="153" height="21" rx="3" ry="3" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="194.7109375" y="119" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,238) scale(1,-1)">Tile 1   /   generation 0</text>
+			<text x="18" y="89" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,178) scale(1,-1)">Two slots</text>
+			<rect x="245" y="82" width="153" height="21" rx="3" ry="3" style="stroke: rgb(65%,41%,6%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="267.041015625" y="89" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,178) scale(1,-1)">Tile 2   /   slot 0, generation 1</text>
+			<text x="18" y="59" style="font-family: Arial; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,118) scale(1,-1)">Three slots</text>
+			<rect x="228" y="52" width="153" height="21" rx="3" ry="3" style="stroke: rgb(3%,49%,54%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="250.041015625" y="59" style="font-family: Arial; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,118) scale(1,-1)">Tile 2   /   slot 2, generation 0</text>
+			<rect x="228" y="82" width="17" height="21" style="stroke: rgb(72%,30%,23%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="178.43359375" y="89" style="font-family: Arial; font-size: 8px;fill: rgb(72%,30%,23%); stroke:none;" transform="translate(0,178) scale(1,-1)">Wait 1 tick</text>
+			<text x="18" y="27" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">Tile 2 is due at tick 8. The bottom two rows show alternative schedules.</text>
+			<text x="18" y="15" style="font-family: Arial; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Bars span the full lifetime, including the last read. Slot 0 becomes free at tick 9.</text>
+		</g>
+	</g>
+</svg>

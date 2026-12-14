@@ -55,9 +55,31 @@
 <p>Gradient accumulation can suppress synchronization for intermediate microbatches and reduce once at the accumulation boundary. This saves communication but holds gradients longer and changes the overlap opportunity. Ensure the final microbatch triggers synchronization on every rank, including early termination paths.</p>
 <h2 id="execute-an-unequal-count-accumulation-window">Execute an unequal-count accumulation window<a class="headerlink" href="#execute-an-unequal-count-accumulation-window" title="Permanent link">¶</a></h2>
 <p>For rank <code>r</code>, microbatch <code>j</code>, summed supervised loss <code>S_rj</code>, and valid target count <code>n_rj</code>, define <code>N=sum_r sum_j n_rj</code> before backward. The objective is <code>L=sum_r sum_j S_rj/N</code>. With the standard DDP gradient average over <code>R</code> ranks, accumulating backward calls on <code>R*S_rj/N</code> gives exactly <code>dL/dtheta</code> after the final synchronization. There is no additional division by the number of microbatches.</p>
-<p><code>examples/ddp_accumulation_lab.py</code> executes this contract using real DDP and two Gloo processes. The two windows use target-count matrices <code>[[1,0],[2,3]]</code> and <code>[[0,0],[2,3]]</code>, indexed by rank then microbatch. The second window exercises a rank with no supervised targets at all. Its loss is still connected to the model graph with zero weight, so it participates in the same backward and reduction schedule.</p>
+<p>The two-process Gloo lab <code>examples/ddp_accumulation_lab.py</code> starts with counts <code>[[1,0],[2,3]]</code>. Remove the first target. Which rank can now leave the collective?</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Targets by microbatch</th>
+<th>Loss passed to backward</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0, 0</td>
+<td>Graph-connected zero twice</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2, 3</td>
+<td>Each loss sum times 2/5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both ranks participate. DDP averages the two gradients, leaving <code>(2/5)/2 = 1/5</code> per target. If both ranks are empty, agree to skip the update before dividing.</p>
 <p>Wrap both the forward and backward calls for intermediate microbatches inside <code>no_sync()</code>. The last microbatch on every rank executes outside that context. Zero gradients once at the start of the window, not between its microbatches. These context semantics are specified by the <a href="https://docs.pytorch.org/docs/2.8/generated/torch.nn.parallel.DistributedDataParallel.html">PyTorch 2.8 DDP API</a>, which matches the companion's tested version.</p>
-<p>The executable compares every parameter gradient and one SGD update with a single-process union-of-targets reference in FP64. It also verifies that a globally empty window leaves parameters unchanged. The latter must skip the optimizer step, including weight decay and momentum updates, rather than merely manufacture zero gradients.</p>
+<p>The lab checks every gradient and one SGD update against an FP64 single-process reference. It also checks that a globally empty window leaves parameters unchanged. Even a zero gradient can trigger momentum or weight decay if the optimizer steps.</p>
 <h2 id="memory-accounting">Memory accounting<a class="headerlink" href="#memory-accounting" title="Permanent link">¶</a></h2>
 <p>For <code>P</code> parameters, per-rank training memory includes some combination of:</p>
 <ul>

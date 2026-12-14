@@ -44,7 +44,7 @@
 <p>Bias, activation, and gating should be applied locally when their partition matches. If the API materializes full <code>Y</code> unnecessarily, an all-gather erases the benefit and adds memory.</p>
 <h2 id="row-parallel-linear-layers">Row-parallel linear layers<a class="headerlink" href="#row-parallel-linear-layers" title="Permanent link">¶</a></h2>
 <p>Row parallelism partitions the input rows of <code>A</code> and the corresponding feature dimension of <code>X</code>. Rank <code>i</code> computes a partial output <code>X_i A_i</code>; partials must be summed across ranks. The result is usually produced by all-reduce, or reduce-scatter when the next region can consume a sharded output.</p>
-<p>A common transformer plan pairs a column-parallel expansion with a row-parallel contraction. In the forward pass, the intermediate activation remains sharded and the contraction's partial outputs require reduction. Backward has a corresponding boundary: a column-parallel layer produces partial input gradients that must be summed across tensor-parallel ranks, commonly by all-reduce or by a reduce-scatter/all-gather sequence when sequence parallelism is active. The same principle applies to attention projections: choose adjacent layouts so communication occurs at a small number of deliberate boundaries.</p>
+<p>A column-parallel expansion can feed a row-parallel contraction without gathering the intermediate. Trace where each sum belongs in the example below.</p>
 <h2 id="tensor-layouts-are-types">Tensor layouts are types<a class="headerlink" href="#tensor-layouts-are-types" title="Permanent link">¶</a></h2>
 <p>Treat each tensor as carrying a distribution type such as:</p>
 <ul>
@@ -88,7 +88,9 @@
 </tr>
 </tbody>
 </table></div>
-<p>Context parallel attention has a different dependency: each query needs eligible global K/V contributions. Combining local normalized outputs by ordinary averaging is wrong; combine their normalization statistics as in the online attention derivation. Backward must return remote contributions to the owners of K/V. Shape compatibility alone cannot establish either reduction.</p>
+<p>One output coordinate has rank-local contributions 2 and 5. Both ranks have a copy of the same bias, 1. Where should it enter?</p>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/partial_bias.svg" width="430" height="216" alt="Adding the full bias on each rank produces 9. Adding it after the sum gives 8. After reduce-scatter, each owner adds bias once to its output slice." loading="lazy"></div><a class="figure-open" href="assets/partial_bias.svg">Open full diagram ↗</a><figcaption><p>Adding the full bias on each rank produces 9. Adding it after the sum gives 8. After reduce-scatter, each owner adds bias once to its output slice.</p></figcaption></figure>
+
 <h2 id="vocabulary-parallel-embedding-and-loss">Vocabulary-parallel embedding and loss<a class="headerlink" href="#vocabulary-parallel-embedding-and-loss" title="Permanent link">¶</a></h2>
 <p>Large vocabularies can shard embedding rows or output logits. For embedding lookup, each rank identifies token IDs it owns, produces local vectors for those IDs, and reduces or routes results. For vocabulary-parallel cross-entropy, compute a distributed log-sum-exp:</p>
 <ol>
@@ -118,16 +120,9 @@
 <p>Random operations need a logical mask policy. If dropout is intended to be invariant to partition degree, map randomness by global token and feature coordinate, not local rank index. If exact cross-degree identity is not promised, at least preserve distribution and rank consistency.</p>
 <h2 id="context-parallelism">Context parallelism<a class="headerlink" href="#context-parallelism" title="Permanent link">¶</a></h2>
 <p>Context parallelism partitions the entire sequence and its activations across a group. Tokenwise linear and normalization operations run locally. Attention is different: local queries require keys and values from the full logical context.</p>
-<p>In training, many query positions are processed together and the backward pass must return attention-gradient contributions to the owning sequence shards. Serving adds a different distinction: prefill and autoregressive decode have different query-to-history ratios and therefore need different context-parallel layouts. The distributed-inference chapter distinguishes <strong>prefill context parallelism (PCP)</strong> from <strong>decode context parallelism (DCP)</strong>; the two should not be treated as interchangeable settings.</p>
-<p>Do not confuse these with <strong>phase-specific tensor parallelism</strong>: a disaggregated service can run ordinary TP at one degree in its prefill pool and another degree in its decode pool. That changes model-group ownership across a KV handoff, whereas PCP and DCP partition sequence work or history. Part III's “Different TP sizes for prefill and decode” gives a concrete TP=4 to TP=2 handoff.</p>
-<p>Implementations may:</p>
-<ul>
-<li>all-gather K/V for attention, paying memory;</li>
-<li>circulate K/V blocks in a ring while updating online attention state;</li>
-<li>exchange queries and accumulate partial results;</li>
-<li>use hierarchical variants aligned with topology.</li>
-</ul>
-<p>Ring-style attention keeps only a K/V block at a time and overlaps transfer with attention compute. It needs an online softmax merge so partial score ranges combine exactly. Backward must route gradient contributions to the owners of Q, K, and V.</p>
+<p>Choose what moves. Gathering all K/V costs memory. Circulating one block at a time lets transfer overlap computation. Sending queries to the K/V owners leaves partial answers to combine. In backward, return each gradient contribution to its owner.</p>
+<p><strong>Diagnose a ring merge.</strong> In <a href="32-flashattention-and-io-aware-exact-attention.html#merge-independently-computed-attention-partitions">Chapter 32’s example</a>, the ring returns 1.5 for values <code>[0]</code> and <code>[3, 3]</code> with equal scores. The messages contain only normalized answers 0 and 3. Can the receiver recover the result?</p>
+<p>No. Two shards holding <code>[0]</code> and <code>[3]</code> send the same answers but require 1.5 instead of 2. Preserve each local maximum, denominator and unnormalized vector. <a href="43-distributed-inference-and-stateful-placement.html#phase-specific-context-parallelism">Chapter 43</a> prices those fields for decode. Changing the TP degree at a phase handoff is a separate placement decision.</p>
 <h2 id="causal-and-ragged-context">Causal and ragged context<a class="headerlink" href="#causal-and-ragged-context" title="Permanent link">¶</a></h2>
 <p>Causal attention has triangular work. A naive contiguous sequence partition gives early query blocks little valid K/V work and late blocks much more, creating imbalance. Zigzag or interleaved partitions can distribute early and late positions across ranks. The mapping must preserve output order and mask semantics.</p>
 <p>Packed ragged sequences add boundaries and different lengths. Do not let an attention block cross sequence identity. Cost models should use valid query-key pairs, not padded maximum length alone. Load balance may require bucketing, packing, or a nonuniform block assignment.</p>

@@ -69,7 +69,38 @@ __device__ float block_sum(float x) {
 <p>This excerpt requires a one-dimensional block with 32 to 1,024 threads in a multiple of 32, and every block thread must call it. Threads outside the logical input contribute zero rather than exit. This explicit full-warp contract avoids treating an arbitrary sparse mask as a valid shuffle reduction tree. Only thread zero owns the final value. A caller that lets every thread store <code>value</code> is incorrect; a caller that needs the sum everywhere must broadcast it through shared memory and a block barrier.</p>
 <h2 id="establish-a-reduction-invariant-before-using-shuffles">Establish a reduction invariant before using shuffles<a class="headerlink" href="#establish-a-reduction-invariant-before-using-shuffles" title="Permanent link">¶</a></h2>
 <p>The down-shuffle tree has a useful invariant: after stages with offsets 16, 8, 4, 2, and 1, lane zero covers all 32 original values exactly once. Other lanes may hold overlapping suffixes; those values are not independent partial sums to add again. All lanes named in the synchronization mask must execute the corresponding shuffle with the same mask, and a consumed source lane must participate. A predicate that excludes invalid data is not permission to exclude its physical lane from the collective.</p>
-<p>For a final tile of 19 valid values executed by a full warp, put zero in lanes 19 through 31 and retain full-warp participation. A sparse mask containing 19 lanes does not make an offset-16 tree a general sparse reduction. Compaction to consecutive logical ranks or a primitive with a documented active-lane contract is needed for arbitrary membership.</p>
+<p>Keep all 32 lanes in the tree. Lanes 0–18 hold −19 through −1. What belongs in lanes 19–31?</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Fill</th>
+<th>Lane zero</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sum</td>
+<td>0</td>
+<td>−190</td>
+<td>All nineteen inputs counted</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td>0</td>
+<td>0</td>
+<td>Impossible for this input</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td>Negative infinity</td>
+<td>−1</td>
+<td>Largest valid input</td>
+</tr>
+</tbody>
+</table></div>
+<p>Changing the operator changes its identity. A sparse participation mask alone cannot turn the offset-16 tree into a general sparse reduction. Compact the inputs or use a primitive with a documented membership rule.</p>
 <p>For block reduction, use one partial per warp, synchronize the block, then let a complete warp reduce those partials with neutral values in unused lanes. Only the documented result lane may consume the answer. If the same scratch storage is reused by another reduction, all readers must finish before the next writers begin. This final lifetime edge matters when reductions are called repeatedly inside softmax or normalization.</p>
 <h2 id="device-wide-reduction">Device-wide reduction<a class="headerlink" href="#device-wide-reduction" title="Permanent link">¶</a></h2>
 <p>Blocks cannot generally synchronize with arbitrary other blocks in one ordinary launch. Common strategies are:</p>
