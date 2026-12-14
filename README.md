@@ -8,11 +8,13 @@ By Yury Kirpichev · Public edition, December 13, 2026
 
 The December edition compares FlashAttention 1–4, works through GPU, TPU and Trainium deployment choices, and explores reinforcement learning for diffusion models. Three chapters now open with a concrete failure and put the full experiments in separate sections.
 
+- [When does parallel drafting pay?](https://ykirpichev.github.io/llm-book-site/22-sampling-structured-output-and-speculative-decoding.html#when-does-parallel-drafting-pay) Chapter 22 compares DFlash and EAGLE-3 and includes a runnable Python example with illustrative timings.
+- [Chapter 24](https://ykirpichev.github.io/llm-book-site/24-quantization-compression-and-adapter-serving.html#turboquant-and-the-cost-of-a-cache-hit) calculates the memory budget for a compressed KV cache.
 - [Chapter 35](https://ykirpichev.github.io/llm-book-site/35-kernel-engineering-profiling-and-correctness.html) investigates a correct kernel that runs slower than the baseline.
 - [Chapter 48](https://ykirpichev.github.io/llm-book-site/48-rag-vector-search-and-evaluation-pipelines.html) traces a wrong answer back through retrieval and generation.
 - [Chapter 57](https://ykirpichev.github.io/llm-book-site/57-diffusion-transformers-flow-matching-and-parallel-generation.html) follows the decisions that earn a reward during denoising.
 
-This repository contains the generated reading site and its 564-page PDF. It does not contain the private authoring repository or its history. Corrections are welcome through [Issues](https://github.com/ykirpichev/llm-book-site/issues).
+This repository contains the generated reading site and its 570-page PDF. It does not contain the private authoring repository or its history. Corrections are welcome through [Issues](https://github.com/ykirpichev/llm-book-site/issues).
 
 ## Review and validation
 

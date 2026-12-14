@@ -14,7 +14,10 @@
 <ul>
 <li><a href="#logical-state-and-physical-storage">Logical state and physical storage</a></li>
 <li><a href="#fragmentation">Fragmentation</a></li>
-<li><a href="#block-size-tradeoffs">Block-size tradeoffs</a></li>
+<li><a href="#block-size-tradeoffs">Block-size tradeoffs</a><ul>
+<li><a href="#what-fits-in-one-page">What fits in one page?</a></li>
+</ul>
+</li>
 <li><a href="#allocation-and-reservation-invariants">Allocation and reservation invariants</a></li>
 <li><a href="#prefix-cache-identity">Prefix cache identity</a></li>
 <li><a href="#lookup-structures-and-partial-hits">Lookup structures and partial hits</a></li>
@@ -52,6 +55,8 @@
 <h2 id="block-size-tradeoffs">Block-size tradeoffs<a class="headerlink" href="#block-size-tradeoffs" title="Permanent link">¶</a></h2>
 <p>Smaller token blocks reduce tail waste, improve the granularity of prefix sharing, and make cancellation reclaim memory sooner. They increase block-table size, allocator operations, address translation, scatter in physical access, and scheduling metadata.</p>
 <p>Larger blocks reduce metadata and can improve contiguous access, but waste more space on short or terminated sequences and require longer exact prefix matches before a whole block is reusable. The optimum depends on the sequence-length distribution, layer layout, attention kernel, and reuse pattern. Benchmark block sizes under memory pressure, not only with an empty cache.</p>
+<h3 id="what-fits-in-one-page">What fits in one page?<a class="headerlink" href="#what-fits-in-one-page" title="Permanent link">¶</a></h3>
+<p>A 16-token block in the running service holds 2 MiB of FP16 KV across all layers. Four bits per scalar would reduce the packed payload to 512 KiB. The block table still addresses 16 tokens. If a backend expands the entire history to FP16 before attention, the allocator must also reserve that temporary space. Ask for three separate measurements. Record persistent bytes per full page, peak workspace and bytes read per decode step. Chapter 24 works through a mixed-precision TurboQuant example.</p>
 <h2 id="allocation-and-reservation-invariants">Allocation and reservation invariants<a class="headerlink" href="#allocation-and-reservation-invariants" title="Permanent link">¶</a></h2>
 <p>A robust allocator maintains:</p>
 <ul>
@@ -134,5 +139,5 @@
 <h3 id="5-routing-and-eviction">5. Routing and eviction<a class="headerlink" href="#5-routing-and-eviction" title="Permanent link">¶</a></h3>
 <p>Estimate completion cost on candidate replicas from queue delay, reusable tokens, transfer or recompute time, memory pressure, and tenant policy. Replicate very hot prefixes enough to avoid affinity hot spots and use a no-cache fallback. Eviction should rank saved recompute time or known future value per byte while preserving active-request reserve and per-tenant limits. Continuously compare predicted savings with actual first-token improvement.</p>
 <h3 id="6-kv-placement-decision">6. KV placement decision<a class="headerlink" href="#6-kv-placement-decision" title="Permanent link">¶</a></h3>
-<p>Keep active working state on the accelerator. Transfer when another node can finish sooner after including network and admission cost. Offload when expected idle time can hide the round trip and recomputation is expensive. Recompute when the prefix is small, transfer links are contended, or local prefill is cheap. Discard when future reuse probability times saved work is below storage and displacement cost. Enforce deletion and tenant-isolation policy regardless of performance.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="19-prefill-decode-and-performance-modeling.html"><small>← Previous</small>Prefill, Decode, and Performance Modeling</a><a href="21-scheduling-batching-and-admission-control.html"><small>Next →</small>Scheduling, Batching, and Admission Control</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+<p>Keep active working state on the accelerator. Transfer when another node can finish sooner after including network and admission cost. Offload when expected idle time can hide the round trip and recomputation is expensive. Recompute when the prefix is small, transfer links are contended, or local prefill is cheap. Discard when future reuse probability times saved work is below storage and displacement cost. Enforce deletion and tenant-isolation policy regardless of performance.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="19-prefill-decode-and-performance-modeling.html"><small>← Previous</small>Prefill, Decode, and Performance Modeling</a><a href="21-scheduling-batching-and-admission-control.html"><small>Next →</small>Scheduling, Batching, and Admission Control</a></nav><footer><p>Engineering Large Language Models</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
 </body></html>

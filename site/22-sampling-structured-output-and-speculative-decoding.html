@@ -19,10 +19,15 @@
 <li><a href="#beam-search-best-of-and-branch-state">Beam search, best-of, and branch state</a></li>
 <li><a href="#speculative-decoding">Speculative decoding</a></li>
 <li><a href="#exact-stochastic-verification">Exact stochastic verification</a></li>
+<li><a href="#block-verification-changes-which-prefixes-survive">Block verification changes which prefixes survive</a></li>
 <li><a href="#expected-progress-and-break-even">Expected progress and break-even</a></li>
 <li><a href="#choosing-proposal-length">Choosing proposal length</a></li>
 <li><a href="#tree-and-multi-token-proposals">Tree and multi-token proposals</a></li>
-<li><a href="#feature-drafts-and-parallel-block-drafts">Feature drafts and parallel block drafts</a></li>
+<li><a href="#feature-drafts-and-parallel-block-drafts">Feature drafts and parallel block drafts</a><ul>
+<li><a href="#where-the-next-token-comes-from">Where the next token comes from</a></li>
+</ul>
+</li>
+<li><a href="#when-does-parallel-drafting-pay">When does parallel drafting pay?</a></li>
 <li><a href="#interaction-with-batching-and-kv">Interaction with batching and KV</a></li>
 <li><a href="#design-exercises">Design Exercises</a></li>
 <li><a href="#worked-solutions">Worked Solutions</a><ul>
@@ -152,6 +157,42 @@
 <p>Summing accepted mass gives <code>sum_x min(p(x),q(x)) = 1 - TV(p,q)</code>, where <code>TV(p,q) = 0.5*sum_x abs(p(x)-q(x))</code>. Thus one-position acceptance measures overlap with the actual postprocessed target distribution. This identity does not predict a multi-token accepted prefix without the conditional distributions at later histories. It also explains why improving a draft's standalone accuracy need not improve acceptance.</p>
 <p>For target <code>[0.5,0.3,0.2]</code> and proposal <code>[0.2,0.7,0.1]</code>, accepted probability mass is the elementwise minimum <code>[0.2,0.3,0.1]</code>, totaling <code>0.6</code>. Rejection occurs with probability <code>0.4</code>. The positive residual is <code>[0.3,0,0.1]</code>, normalized to <code>[0.75,0,0.25]</code>. Adding the rejected branch's mass back gives exactly the target. The tests enumerate this mass directly, including disjoint support, rather than relying only on a noisy histogram.</p>
 <p>Top-k, top-p, temperature, penalties, and constraints define the target distribution. Applying them differently in draft and verification can be legal if the exact acceptance/correction construction uses the resulting <code>p</code> and <code>q</code>, but it changes acceptance and implementation complexity. An approximation that skips correction must be declared and evaluated as a quality change.</p>
+<h2 id="block-verification-changes-which-prefixes-survive">Block verification changes which prefixes survive<a class="headerlink" href="#block-verification-changes-which-prefixes-survive" title="Permanent link">¶</a></h2>
+<p>Scoring a proposed block in one target pass still leaves a choice about acceptance. <a href="https://arxiv.org/abs/2403.10444">Block Verification</a> uses probabilities along the proposed path to decide how much of it to keep jointly. Here is a two-token example where seeing the second proposal helps decide the first.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Draft probability</th>
+<th>Target probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AA</td>
+<td>1/4</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>AB</td>
+<td>1/4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>BA</td>
+<td>1/4</td>
+<td>3/8</td>
+</tr>
+<tr>
+<td>BB</td>
+<td>1/4</td>
+<td>3/8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Token by token.</strong> The target starts with A one quarter of the time. The draft starts with A half the time, so accept a proposed A with probability 1/2. After accepting A, keep a second A and correct a second B to A. Both B-first pairs pass unchanged. Rejecting the first A produces a corrected B, after which ordinary target sampling gives A or B with equal probability.</p>
+<p><strong>Joint decision.</strong> Allocate the entire first-A acceptance budget to AA. Keep AA, BA and BB intact. On AB, reject at the first position, emit B and draw the next token fairly from the target on the next step. This moves the 1/4 mass of AB equally to BA and BB, giving exactly the target row probabilities above. This rule depends on this table. A general sampler needs the full prefix acceptance and residual construction.</p>
+<p>Both procedures accept the first token with probability 3/4. The chance of keeping both rises from <code>1/2 + 1/8 = 5/8</code> to <code>3/4</code>. Mean accepted draft tokens therefore rise from 1.375 to 1.5. We counted only draft tokens, excluding corrections and bonuses. A verifier can make more progress with the same drafter, but the extra probability calculations must fit the time budget.</p>
 <h2 id="expected-progress-and-break-even">Expected progress and break-even<a class="headerlink" href="#expected-progress-and-break-even" title="Permanent link">¶</a></h2>
 <p>If <code>A</code> is the number of accepted draft tokens, the tail-sum identity gives:</p>
 <p><code>E[A] = sum from k=1 to gamma of Pr(A &gt;= k)</code></p>
@@ -170,12 +211,46 @@
 <li>domain, temperature, grammar, and request class.</li>
 </ul>
 <p>Use a bounded policy or lookup table before a complex predictor. Optimize measured goodput and tail latency, not acceptance alone. The best length may be zero when the target is already efficiently batched.</p>
+<p><a href="https://github.com/eagle-hq/EAGLE-4">EAGLE-4</a> makes this a runtime choice. Its harness uses measured execution costs to size a draft tree for the current hardware, batch and workload. When testing such a policy, freeze its calibration on one trace and replay a held-out burst. Compare against both a fixed tree and ordinary decode. A controller that reacts only after a queue has formed may improve mean throughput while missing the first few requests' deadlines.</p>
 <h2 id="tree-and-multi-token-proposals">Tree and multi-token proposals<a class="headerlink" href="#tree-and-multi-token-proposals" title="Permanent link">¶</a></h2>
 <p>A tree proposes alternatives at several future positions so target verification can recover useful progress even when the top draft path is wrong. Multiple-token prediction heads propose future tokens from a shared target representation. These approaches can reduce separate draft cost but require branch packing, attention masks, verification logic, and often model-specific training.</p>
 <p>The scheduler sees a variable number of verification tokens per request. Grouping incompatible trees can waste padding, while separating every shape fragments batches and graph caches. Restrict to a small family of supported tree shapes unless telemetry justifies more variants.</p>
 <h2 id="feature-drafts-and-parallel-block-drafts">Feature drafts and parallel block drafts<a class="headerlink" href="#feature-drafts-and-parallel-block-drafts" title="Permanent link">¶</a></h2>
 <p>The draft need not be a separate small autoregressive model trained only on text. <a href="https://arxiv.org/abs/2503.01840">EAGLE-3</a> uses target-model features and training-time simulation of the draft's own execution. The useful intuition is distribution matching: a drafter should learn under the states and self-generated inputs it will actually encounter, not only under ideal teacher-forced prefixes.</p>
-<p><a href="https://arxiv.org/abs/2602.06036">DFlash</a> uses a lightweight block-diffusion drafter to propose multiple positions in parallel from target context features. This removes some serial draft steps; the target still verifies the proposal. It is different from replacing the target with a standalone diffusion language model. Its published acceleration results are measurements for the reported models, workloads, and decoding setup, not a prediction for every batched service.</p>
+<p><a href="https://arxiv.org/abs/2602.06036">DFlash</a> predicts a block in one draft pass. It projects target hidden states into keys and values for each draft layer, giving every layer access to the verified context. The masked positions can attend within the block. The target still scores proposed continuations causally. Keep the draft's masks and cache separate from the target's commit boundary.</p>
+<p>The <a href="https://www.lmsys.org/blog/2026-06-15-next-generation-speculative-decoding-dflash-v2/">Z Lab, Modal and SGLang comparison</a> isolates the cost of drafting. The authors trained five-layer drafters for Qwen3-4B on the same data. These are their reported end-to-end speedups over ordinary decoding and their acceptance-length metric, rounded as published.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>EAGLE-3 length</th>
+<th>DFlash length</th>
+<th>EAGLE-3 speedup</th>
+<th>DFlash speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GSM8K</td>
+<td>4.2</td>
+<td>4.2</td>
+<td>2.1x</td>
+<td>3.3x</td>
+</tr>
+<tr>
+<td>HumanEval</td>
+<td>4.3</td>
+<td>4.0</td>
+<td>2.2x</td>
+<td>3.2x</td>
+</tr>
+</tbody>
+</table></div>
+<p>On GSM8K the reported lengths tie. On HumanEval the faster system keeps a shorter prefix. The authors' ablation separates two contributions. Parallel prediction cuts draft latency, while injecting target context into each draft layer improves acceptance. Neither row predicts a loaded replica's throughput.</p>
+<h3 id="where-the-next-token-comes-from">Where the next token comes from<a class="headerlink" href="#where-the-next-token-comes-from" title="Permanent link">¶</a></h3>
+<p>In <a href="https://www.lmsys.org/blog/2026-10-15-meta-muse-spark-open/">SGLang's Muse Spark Open implementation</a>, <strong>DFlash 2</strong> mixes neighboring draft positions with dynamic convolutions. A selector considers dependencies between candidates. The serving engine can also apply block verification to sampled proposals. These are separate choices. Changing the selector changes the proposal probabilities a sampling verifier must handle. SGLang's Spec V2 scheduling engine has its own version number.</p>
+<p><a href="https://blog.google/innovation-and-ai/technology/developers-tools/multi-token-prediction-gemma-4/">Gemma 4's multi-token drafter</a> reads the target's KV cache directly. Sharing eliminates a separate pass over the prompt, but couples the drafter to the target's cache layout and lifetime. After adapting the target to a new domain, compare the old drafter with a jointly adapted pair as studied in <a href="https://arxiv.org/abs/2611.25813">G-MTP</a>. Hold the adapted target fixed during evaluation and report target calls per hundred committed tokens alongside draft time.</p>
+<p><a href="https://arxiv.org/abs/2611.37561">DMTP</a> gives the first proposal to a native multi-token predictor and drafts the remaining positions in parallel with DFlash. A first-token rejection discards the whole linear suffix. Measure how often the first proposal survives, then the mean additional accepted length conditional on surviving. The extra first step pays only if that gain covers its serial cost.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -212,7 +287,66 @@
 </tr>
 </tbody>
 </table></div>
-<p>For an original scheduling example, suppose a target step takes 6 ms. A serial four-token draft costs 4 ms and verification plus bookkeeping costs 7 ms. At three committed tokens per cycle, cost is <code>11/3=3.67 ms</code> per token. A parallel draft costing 1 ms with the same verification and progress yields <code>8/3=2.67 ms</code>. If its lower-quality proposals commit only 1.5 tokens, cost becomes <code>8/1.5=5.33 ms</code>. Faster drafting and better acceptance must be evaluated together.</p>
+<h2 id="when-does-parallel-drafting-pay">When does parallel drafting pay?<a class="headerlink" href="#when-does-parallel-drafting-pay" title="Permanent link">¶</a></h2>
+<p>Suppose every request in a fixed batch commits three tokens per round on average. At batch one, ordinary decode takes 6 ms per step. A four-token serial draft takes 4 ms, a parallel draft takes 1 ms and verification including bookkeeping takes 7 ms. In the overlap case, 0.75 ms of drafting coincides with verification and coordination adds 0.25 ms. Chapter 55 explains how a drafter can start early.</p>
+<p>The following sensitivity test uses invented times. Keep the draft costs fixed while increasing the verification cost to 22 ms at batch 32. Each result is elapsed milliseconds per committed token <strong>for one sequence</strong> at that batch size. To estimate aggregate tokens per second for this fixed batch, divide 1,000 times the batch size by that result.</p>
+<p>Example status: Runnable Python 3. Copy the whole listing or run <code>python -m examples.speculative_cycles</code> in the source checkout.</p>
+<pre><code class="language-python">&quot;&quot;&quot;Chapter 22. Illustrative milliseconds per fixed batch, steady state.&quot;&quot;&quot;
+
+
+def cost(draft, verify, committed, hidden=0, extra=0):
+    if not 0 &lt;= hidden &lt;= min(draft, verify) or extra &lt; 0:
+        raise ValueError(&quot;impossible overlap or overhead&quot;)
+    if committed &lt;= 0:
+        raise ValueError(&quot;need positive mean progress&quot;)
+    return (draft + verify - hidden + extra) / committed
+
+
+def compare(ordinary, verify, progress):
+    return {
+        &quot;ordinary&quot;: ordinary,
+        &quot;serial&quot;: cost(4, verify, progress),
+        &quot;parallel&quot;: cost(1, verify, progress),
+        &quot;overlap&quot;: cost(1, verify, progress, hidden=0.75, extra=0.25),
+    }
+
+
+if __name__ == &quot;__main__&quot;:
+    for batch, step, check in [(1, 6, 7), (32, 7, 22)]:
+        times = compare(step, check, 3)
+        for mode, ms in times.items():
+            print(batch, mode, round(ms, 2))
+        print(&quot;winner&quot;, min(times, key=times.get))
+</code></pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Batch</th>
+<th>Ordinary</th>
+<th>Serial draft</th>
+<th>Parallel draft</th>
+<th>With overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6.00</td>
+<td>3.67</td>
+<td>2.67</td>
+<td>2.50</td>
+</tr>
+<tr>
+<td>32</td>
+<td>7.00</td>
+<td>8.67</td>
+<td>7.67</td>
+<td>7.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>At batch 32 the fastest speculative cycle costs 22.5 ms. It needs more than <code>22.5 / 7</code> (about 3.21) committed tokens per request to beat ordinary decoding. Try four. Then keep three and increase coordination to 0.75 ms. Overlap now ties parallel drafting because its entire saving goes to coordination.</p>
+<p>For a trace with unequal progress, compute aggregate throughput from total committed tokens divided by total elapsed time. Include pipeline fill, drain, discarded work and lost batch capacity. The example holds these effects fixed to isolate one crossover. Before enabling speculation, replay realistic arrivals and check the tail of the inter-token gap distribution.</p>
 <p>Greedy equality, stochastic distribution preservation, and same-seed output equality remain different contracts. A parallel proposal must expose whatever joint or conditional probabilities its verifier requires, or use another proven target-preserving construction. Independent per-position logits are not automatically the conditional distribution of an arbitrary tree or iterative sampler. Validate the exact deployed verification algorithm, including grammar masks and temperature, before calling it lossless.</p>
 <p>Feature extraction can extend activation lifetimes and add cross-device traffic. A method that works well on a colocated target/draft pair may become unattractive if features cross a slow boundary. Measure the full cycle with the production batch, not only an unloaded single-stream demonstration.</p>
 <h2 id="interaction-with-batching-and-kv">Interaction with batching and KV<a class="headerlink" href="#interaction-with-batching-and-kv" title="Permanent link">¶</a></h2>
@@ -242,5 +376,5 @@
 <h3 id="5-proposal-control">5. Proposal control<a class="headerlink" href="#5-proposal-control" title="Permanent link">¶</a></h3>
 <p>Estimate expected committed tokens and full cycle cost for a small supported set of proposal lengths by batch, context, domain, temperature, and recent acceptance. Select the length with best predicted SLO-constrained goodput subject to memory reserve. Disable when draft plus verification per committed token exceeds ordinary target decode, when target batches are already efficient, acceptance collapses, memory is tight, or unsupported sampling/grammar semantics would require approximation.</p>
 <h3 id="6-proposal-designs">6. Proposal designs<a class="headerlink" href="#6-proposal-designs" title="Permanent link">¶</a></h3>
-<p>A standalone draft is flexible and needs no target modification, but carries separate weights/KV and consumes scheduling capacity. Multi-token heads share target computation and can draft cheaply, but require architecture-specific training and may have correlated errors. Trees provide alternative future paths and recover from top-path errors, but increase verification tokens, branch state, masks, and shape complexity. Compare end-to-end cycle cost, acceptance/progress, memory, training and deployment burden, batching, and exactness.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="21-scheduling-batching-and-admission-control.html"><small>← Previous</small>Scheduling, Batching, and Admission Control</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><small>Next →</small>Parallel, Replicated, and Disaggregated Serving</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+<p>A standalone draft is flexible and needs no target modification, but carries separate weights/KV and consumes scheduling capacity. Multi-token heads share target computation and can draft cheaply, but require architecture-specific training and may have correlated errors. Trees provide alternative future paths and recover from top-path errors, but increase verification tokens, branch state, masks, and shape complexity. Compare end-to-end cycle cost, acceptance/progress, memory, training and deployment burden, batching, and exactness.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="21-scheduling-batching-and-admission-control.html"><small>← Previous</small>Scheduling, Batching, and Admission Control</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><small>Next →</small>Parallel, Replicated, and Disaggregated Serving</a></nav><footer><p>Engineering Large Language Models</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
 </body></html>
