@@ -18,12 +18,14 @@
 <li><a href="#compare-paired-outcomes">Compare paired outcomes</a></li>
 <li><a href="#measure-the-complete-execution-path">Measure the complete execution path</a></li>
 <li><a href="#inspect-the-evaluator">Inspect the evaluator</a></li>
+<li><a href="#calibrate-the-evaluator-before-ranking-the-candidates">Calibrate the evaluator before ranking the candidates</a></li>
+<li><a href="#assess-free-form-answers-without-confusing-diagnostics-with-judgment">Assess free-form answers without confusing diagnostics with judgment</a></li>
 <li><a href="#decide-what-the-result-warrants">Decide what the result warrants</a></li>
 <li><a href="#exercises-and-worked-answers">Exercises and worked answers</a></li>
 <li><a href="#from-foundations-to-a-training-recipe">From foundations to a training recipe</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>Evaluation tests a design claim using defined tasks, controlled comparisons, and estimates of uncertainty. Its methods apply across systems; the meaning of success comes from the task.</p></div>
+</details><div class="prose"><div class="lead"><p>An evaluator can reverse the ranking of two models simply by rewarding longer answers. Inspect the cases where the candidates disagree and check who graded them.</p></div>
 
 <h2 id="make-a-claim-that-can-be-tested">Make a claim that can be tested<a class="headerlink" href="#make-a-claim-that-can-be-tested" title="Permanent link">¶</a></h2>
 <p>Name the change and its expected effect. A larger batch may improve throughput while increasing waiting; a longer input may supply needed information while consuming more state. Measure both the intended benefit and the costs predicted by the mechanism.</p>
@@ -81,6 +83,100 @@
 <h2 id="inspect-the-evaluator">Inspect the evaluator<a class="headerlink" href="#inspect-the-evaluator" title="Permanent link">¶</a></h2>
 <p>Some properties can be checked mechanically: a record parses, a cited source exists, or generated code passes a test. More open-ended properties require judgment. In summarization, exact wording need not match a reference summary, and a faithful sentence can still omit the most important fact. A rubric should distinguish factual support, coverage, and any required format. Preserve disagreements so the rubric can be examined.</p>
 <p>An LLM judge does not make this measurement problem disappear. The <a href="https://arxiv.org/abs/2306.05685">MT-Bench judge study</a> documents position, verbosity, and self-enhancement biases in its evaluated setting. A summary judge needs the source report, task requirements, and candidate summary. Hide system identity, vary comparison order, and calibrate against held-out expert judgments, including polished but wrong outputs. A convincing explanation of a verdict is not independent evidence that the verdict is correct.</p>
+<h2 id="calibrate-the-evaluator-before-ranking-the-candidates">Calibrate the evaluator before ranking the candidates<a class="headerlink" href="#calibrate-the-evaluator-before-ranking-the-candidates" title="Permanent link">¶</a></h2>
+<p>The runnable grader laboratory, <code>examples/reliability/evaluator.py</code>, makes a ranking reversal explicit. It uses authored finite-domain cases with executable labels, not a language-model judge or a human-adjudicated benchmark. Each task requests two facts: a color and a count. A complete answer gets both right; a partial answer gets only one right. Tool failures and contradictory source revisions are separate unscored categories. The structured claims are the answer contract; decorative prose does not override them.</p>
+<p>Eighty tasks are divided into forty calibration tasks and forty confirmation tasks before selecting a grading threshold. Each candidate supplies three trials per task. A brief candidate is usually correct, while a verbose candidate frequently changes the count but adds confident explanatory prose. The construction deliberately makes task difficulty correlate repeated failures. It is a controlled diagnostic for evaluation machinery, not an estimate of how often real assistants behave this way.</p>
+<p>The flawed grader searches the answer text for reference values and adds a large verbosity bonus. It does not enforce that both required facts are correct. On the confirmation set it accepts none of the brief candidate's 120 answers and all 120 verbose answers. The independent labels show the opposite quality ordering: 94 brief answers are fully correct, compared with 59 verbose answers. A polished explanation can therefore win an evaluation whose acceptance rule rewards presentation rather than the requested result.</p>
+<p>The corrected grader checks the two structured claims. Its score is the fraction of required facts matched minus the fraction contradicted, floored at zero. Calibration compares thresholds 0, 0.5, 0.75, and 1 under a declared loss: five units for false acceptance and one for false rejection. Ties choose the stricter threshold. This small exercise separates the acceptance policy from the score calculation and freezes the selected policy before confirmation. It does not fit a probabilistic calibration model: the score is not a demonstrated probability of correctness.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Confirmation outcome</th>
+<th>Corrected grader</th>
+<th>Flawed grader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fully correct answers accepted</td>
+<td>153</td>
+<td>59</td>
+</tr>
+<tr>
+<td>Incorrect answers accepted</td>
+<td>0</td>
+<td>61</td>
+</tr>
+<tr>
+<td>Fully correct answers rejected</td>
+<td>0</td>
+<td>94</td>
+</tr>
+<tr>
+<td>Incorrect answers rejected</td>
+<td>87</td>
+<td>26</td>
+</tr>
+<tr>
+<td>Unscored diagnostic cases</td>
+<td>80</td>
+<td>80</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 80 diagnostic cases comprise 40 tool failures and 40 ambiguous source cases. They remain in the ledger. The grader's classification matrix covers the other 240 responses; it cannot be presented as an end-to-end success rate for all 320 records. A production evaluation must likewise preserve availability, ambiguity, and policy-quality denominators. Here their frequencies were authored to test the harness, not sampled from a deployment.</p>
+<p>Two metamorphic checks change presentation while holding the facts fixed. Appending irrelevant explanation changes the flawed grader's accept/reject result on all 120 brief confirmation responses; the structured grader remains unchanged. A deliberately position-biased pairwise rule adds a bonus to the first answer. Comparing a correct answer with a partially incorrect answer in both orders changes its semantic winner on all 120 checks. These pairs have unequal quality, so the test exposes more than an arbitrary tie-break between equivalent answers. For an actual model judge, repeat such tests across seeds and record the prompt, model revision, response order, and parsing failures.</p>
+<p>Repeated reliability also changes the interpretation. The brief candidate succeeds on at least one trial for 32 of 40 tasks, but succeeds on all three for only 30. The verbose candidate's corresponding counts are 20 and 19. The experiment bootstraps whole tasks, keeping their three trials together, instead of pretending that every response is an independent task. The resulting illustrative 95% intervals for trial correctness are approximately 0.65–0.90 and 0.325–0.65. With only forty confirmation tasks, the uncertainty is substantial; a large response count does not erase the small task population.</p>
+<p>Example status: runnable standard-library grader experiment; no model or service is required.</p>
+<pre><code class="language-bash">python -m examples.reliability.evaluator \
+  --output output/experiments/my-evaluator
+</code></pre>
+<p>The next step for open-ended answers is independently adjudicated calibration data, a versioned rubric, disagreement review, and a separate confirmation set. This fixture provides the executable mechanics but does not replace human judgments about meaning. Practical agent-evaluation guidance similarly distinguishes tasks, trials, trajectories, and outcomes, and recommends calibrating model-based graders against human judgments. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Agent evaluation guidance</a>.</p>
+<p>The corrected conclusion here is to prefer the brief candidate on the declared facts. That conclusion comes from the answer contract and confirmation labels, not from choosing the grader whose ranking seems more attractive.</p>
+<h2 id="assess-free-form-answers-without-confusing-diagnostics-with-judgment">Assess free-form answers without confusing diagnostics with judgment<a class="headerlink" href="#assess-free-form-answers-without-confusing-diagnostics-with-judgment" title="Permanent link">¶</a></h2>
+<p>The finite-domain grader above can compare structured facts with executable truth. A documentation assistant creates a different problem: a paragraph may contain a correct API name, a wrong qualification, a valid citation, and an unsupported recommendation at the same time. The natural-language experiment in Part VI therefore records a vector of evidence rather than turning one convenient automatic check into a correctness score. Its implementation is <code>examples/natural_language/assessment.py</code>.</p>
+<p>The application and assessment paths receive different inputs. The application reads the question, requested documentation version, eligible source passages, and its own generated continuation. The assessment path separately reads an answer outline and source anchors authored before model execution. The references are never used to rank passages, construct the prompt, or constrain the output vocabulary. This separation prevents direct answer leakage. It does not make an author-written reference an independent human judgment, and it does not rule out the pretrained model having seen public Python documentation.</p>
+<p>Four automated checks answer narrow questions. Source-anchor coverage asks whether the required reference passages survived retrieval and prompt packing. Citation membership asks whether an emitted marker identifies a passage actually supplied to that answer. Term coverage checks whether expected words or API names occur. Exact abstention detection recognizes the declared <code>INSUFFICIENT EVIDENCE</code> response. Each can be useful without establishing semantic correctness. Missing citations and unsupported citations are also different: a valid marker can point to text that contradicts the generated claim.</p>
+<p>A deliberately false control makes this limitation executable: “JSON is not framed, so repeated dump calls always produce valid JSON.” The statement contains the expected framing vocabulary but reverses the conclusion. A term-presence diagnostic accepts it. Likewise, an answer saying that a connection context manager closes the connection can carry a valid citation to a passage saying that it does not. The citation checker accepts the reference identity, not the claim. Tests preserve both counterexamples so future code changes cannot quietly rename these diagnostics as correctness.</p>
+<p>The human review packet separates four dimensions on an ordinal zero-to-two scale:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Full-credit requirement</th>
+<th>Common partial or failed case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Factual correctness</td>
+<td>Claims are correct for the requested version, or abstention is justified</td>
+<td>Correct API name with a false behavioral claim</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>All requested parts and necessary qualifications are addressed</td>
+<td>Answers only one half of a two-document question</td>
+</tr>
+<tr>
+<td>Grounding</td>
+<td>Substantive claims are supported by the cited supplied passages</td>
+<td>Real citation, unsupported conclusion; correct but uncited knowledge</td>
+</tr>
+<tr>
+<td>Abstention</td>
+<td>Answering or withholding an answer matches the evidence contract</td>
+<td>Confident answer when the required source is absent</td>
+</tr>
+</tbody>
+</table></div>
+<p>These dimensions should not be silently averaged into a universal quality number. The knowledge-only ablation has no supplied passages; it can be factually correct while failing documentation grounding. That difference is intentional. Comparing it with RAG helps identify when retrieval contributes evidence and when the model merely recalls an answer. An application requiring supported answers can reject an otherwise correct but uncited response without redefining that response as factually false.</p>
+<p>The packet randomizes response order and replaces method names with opaque response IDs. It removes timing and automatic-score columns. Reviewers see the question, requested version, answer, reference outline, reference passages, and the passages supplied to that answer. Method identity can still be inferred from style or the presence of evidence, so this is partial blinding, not a guarantee of perfect masking. The separate key must remain unopened until independent submissions have been collected.</p>
+<p>Two reviewers should inspect the same prespecified questions independently, record a short rationale for every scored response, and flag any error in the reference itself. The static <code>review.html</code> runs offline and exports JSON. Its twelve-answer starter sample covers four confirmation questions; the full confirmation packet has sixty answers. A starter sample validates the workflow and reveals disagreements. It does not support a precise system ranking or a claim about all questions.</p>
+<p>The importer checks the packet hash, distinct self-reported reviewer identifiers, explicit personal-review attestations, known response IDs, complete scores, and nonempty rationales. Empty cells remain unreviewed. Two files signed with different names are not technical proof that two different people reviewed independently; reviewer recruitment and the collection procedure are part of the evidence. The importer reports each reviewer's scores, overlapping coverage, dimension-specific agreement, and disagreement IDs. It never silently averages away disagreements or grants a release decision.</p>
+<p>A final adjudication should revisit the source passages and the requested version, distinguish ambiguous questions from actual errors, and preserve both initial judgments. If adjudication changes the reference, version that change and rerun the affected assessments; do not overwrite the original evidence. For a later automated model grader, use separate human-reviewed calibration and confirmation families, select its decision rule on calibration only, and inspect false acceptances and false rejections. No model judge is fitted in this experiment. Practical evaluation guidance similarly recommends matching grader types to the task and calibrating model-based judgments with humans. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Agent evaluation guidance</a>.</p>
+<p>The recorded application run has no submitted human scores. Its semantic quality status is therefore pending, while its automatic diagnostics and generated outputs are available for inspection. This is a required boundary on the result, not permission to substitute another language model's opinion and label it human assessment. The ready packet makes the remaining work concrete.</p>
+<p>Repeated paraphrases are grouped by underlying task family. A missing-document variant shares its family's identity with the original framing question. When enough reviewed families are available, compare systems on the same families and resample whole families rather than individual answers. With a small authored set and one greedy generation per question, the defensible result is a detailed failure analysis and a reproducible evaluation procedure; repeated-trial reliability and population-level accuracy require additional sampling.</p>
 <h2 id="decide-what-the-result-warrants">Decide what the result warrants<a class="headerlink" href="#decide-what-the-result-warrants" title="Permanent link">¶</a></h2>
 <p>Before running the comparison, state the minimum useful quality gain, the tolerated latency and cost, and the failures that block deployment. There is no universal choice for those thresholds. A draft suggestion that a person reviews and a record written automatically into another system need different acceptance conditions.</p>
 <p>If longer inputs improve summaries of long reports but violate the interactive latency requirement, the evidence supports a narrower decision than “increase the limit everywhere.” We might test routing long reports to a separate queue or processing them offline. If required facts were already present and still omitted, the result does not support another input-length increase. Inspect the instructions, model behavior, and evaluation rubric instead.</p>

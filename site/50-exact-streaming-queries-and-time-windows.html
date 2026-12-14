@@ -35,7 +35,7 @@
 <li><a href="#check-your-design-exact-queries">Check your design: exact queries</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A streaming query must update its answer as events arrive, without retaining the entire history. This chapter implements exact top-k and time-window queries, including expiration and duplicate handling.</p></div>
+</details><div class="prose"><div class="lead"><p>A late event changes yesterday's busiest five minutes. Which records are still available to correct the answer, and when may you discard them?</p></div>
 
 <aside class="callout note"><p class="callout-title">Optional telemetry track</p><p>This chapter and the next three develop event-time windows, sampling, tail estimates and mergeable summaries. Read them when implementing telemetry; their derivations are not prerequisites for the preceding retrieval and agent applications.</p></aside>
 

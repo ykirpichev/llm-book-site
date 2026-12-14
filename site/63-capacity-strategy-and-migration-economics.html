@@ -20,7 +20,7 @@
 <li><a href="#sensitivity-before-a-migration-commitment">Sensitivity before a migration commitment</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>Capacity planning chooses replicas, placement and migration timing under workload, failure and quality constraints. The economic comparison must include useful output, idle reserve, dual operation and the cost of recovery.</p></div>
+</details><div class="prose"><div class="lead"><p>A migration pays back only during hours when it saves useful work. Include the weeks when both fleets run and the spare capacity needed to survive a failure.</p></div>
 
 <h2 id="size-capacity-for-a-declared-failure-model">Size capacity for a declared failure model<a class="headerlink" href="#size-capacity-for-a-declared-failure-model" title="Permanent link">¶</a></h2>
 <p>Let peak offered rate be <code>lambda</code>, per-replica sustainable capacity be <code>mu</code>, and the target utilization ceiling be <code>u</code>. Suppose the service must survive loss of any <code>f</code> identical replicas. An initial bound is <code>(n-f)*mu*u &gt;= lambda</code>, giving <code>n &gt;= f + ceil(lambda/(mu*u))</code>. Use measured capacity at the required shape mix and SLO; peak device FLOP/s is not <code>mu</code>. The bound assumes remaining replicas can share the work, dependencies retain capacity and sufficient request state fits.</p>

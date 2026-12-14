@@ -23,7 +23,7 @@
 <li><a href="#executable-image-coordinate-transform">Executable image-coordinate transform</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A multimodal model must turn signals with space and time into a representation that a language system can learn from and act on. The encoder, alignment objective, sequence layout, and output contract are as important as the language backbone.</p></div>
+</details><div class="prose"><div class="lead"><p>Cropping an image changes both the token budget and the meaning of a predicted coordinate. Video and speech add a clock. Preserve enough of each transform to interpret the output.</p></div>
 
 <h2 id="from-pixels-to-language-model-inputs">From pixels to language-model inputs<a class="headerlink" href="#from-pixels-to-language-model-inputs" title="Permanent link">¶</a></h2>
 <figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/multimodal_path.svg" width="430" height="312" alt="A common conceptual arrangement maps visual, audio, and text representations into language-model context. Position and time metadata preserve meaning across the interfaces; the exact encoder, projection, and fusion arrangement is model-specific." loading="lazy"></div><a class="figure-open" href="assets/multimodal_path.svg">Open full diagram ↗</a><figcaption><p>A common conceptual arrangement maps visual, audio, and text representations into language-model context. Position and time metadata preserve meaning across the interfaces; the exact encoder, projection, and fusion arrangement is model-specific.</p></figcaption></figure>

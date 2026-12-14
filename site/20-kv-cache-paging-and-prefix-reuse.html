@@ -34,7 +34,7 @@
 </li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>KV state is the working set of autoregressive inference. Its lifetime follows requests, not batches, so allocation, sharing, eviction, placement, and security are first-class serving decisions.</p></div>
+</details><div class="prose"><div class="lead"><p>A 500-token prefix is shared by thousands of requests. Work out which complete pages they can reuse, who may see them and when the last reader releases them.</p></div>
 
 <p>At 131 kB per token on the running replica, a 500-token system prefix occupies about 65 MB. Storing it once for compatible requests can save substantial capacity. This chapter follows that state from allocation through sharing, eviction, and release.</p>
 <h2 id="logical-state-and-physical-storage">Logical state and physical storage<a class="headerlink" href="#logical-state-and-physical-storage" title="Permanent link">¶</a></h2>

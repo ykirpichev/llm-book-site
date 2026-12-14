@@ -18,7 +18,7 @@
 </ul>
 </div>
 </details><div class="prose"><h2 id="alphabetical-glossary">Alphabetical glossary<a class="headerlink" href="#alphabetical-glossary" title="Permanent link">¶</a></h2>
-<p><strong>Accelerator ecosystems:</strong> Operator concepts are in <strong>Accelerator Ecosystems Beyond CUDA and NVIDIA</strong>; model placement is in <strong>Model Portability and Compiled State</strong>. The optional accelerator platform notes contain the TPU/Pallas and Neuron/NKI setup details.</p>
+<p><strong>Accelerator ecosystems:</strong> Chapter 36 compares GB300, AMD Instinct, TPU and Trainium. Operator concepts are in <strong>Accelerator Ecosystems Beyond CUDA and NVIDIA</strong>; model placement is in <strong>Model Portability and Compiled State</strong>. The optional accelerator platform notes contain the TPU/Pallas and Neuron/NKI setup details.</p>
 <p><strong>Arithmetic intensity:</strong> useful operations per byte moved across a specified memory boundary.</p>
 <p><strong>Behavior policy:</strong> the distribution that actually sampled an action. It may differ from both the current learner and a fixed reference model.</p>
 <p><strong>BPE:</strong> byte-pair encoding; a tokenizer family that repeatedly merges units under learned merge rules. Its vocabulary and normalization are part of checkpoint compatibility.</p>
@@ -29,6 +29,7 @@
 <p><strong>DiT:</strong> a diffusion transformer architecture operating on noisy latent patches; the backbone does not by itself specify a noise or velocity target.</p>
 <p><strong>DPO:</strong> direct preference optimization using chosen/rejected responses and a reference policy, without an online rollout loop in the basic objective.</p>
 <p><strong>Euler step:</strong> a first-order ODE update <code>x_next=x+dt*v(x,t)</code>; multiple steps approximate a continuous trajectory.</p>
+<p><strong>FlashAttention:</strong> a family of tiled attention algorithms. Chapter 32 compares FA1 through FA4, Chapter 33 covers Blackwell and Chapter 55 estimates service impact.</p>
 <p><strong>Flow matching:</strong> regression onto velocities along specified probability paths, followed by integration of the learned vector field for generation.</p>
 <p><strong>Forward KL:</strong> in this book's teacher/student convention, <code>KL(teacher || student)</code>, weighted by the teacher distribution and penalizing missing its supported outcomes.</p>
 <p><strong>Gated DeltaNet:</strong> recurrent matrix memory that combines decay with an error-correcting write along the current key direction.</p>
@@ -39,6 +40,7 @@
 <p><strong>KV cache:</strong> stored attention keys and values for prior tokens, avoiding recomputation during autoregressive decode.</p>
 <p><strong>Late interaction:</strong> retrieval that precomputes document-token representations and combines them with query-token representations at query time.</p>
 <p><strong>LoRA / QLoRA:</strong> low-rank adaptation; QLoRA trains such adapters through a frozen quantized base. Reduced trainable parameters do not equal the same reduction in all training memory.</p>
+<p><strong>Masking policy:</strong> the rule that selects which positions a diffusion sampler reveals or revises. A stochastic selector can contribute its own policy gradient.</p>
 <p><strong>MLA:</strong> Multi-head Latent Attention; compressed cached representations and projection algebra reduce attention-state storage under a specific architecture.</p>
 <p><strong>NFE:</strong> number of neural-network function evaluations during sampling; include solver stages and separate conditional/unconditional guidance evaluations.</p>
 <p><strong>Operational intensity:</strong> a practical form of arithmetic intensity, sometimes including algorithm- and cache-specific byte assumptions.</p>

@@ -36,7 +36,7 @@
 <li><a href="#carry-one-tensor-through-tensor-parallel-ownership">Carry one tensor through tensor-parallel ownership</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>Intra-layer parallelism partitions the tensor dimensions of one model replica. It makes large layers or long activations fit, but puts communication inside every transformer block and can shrink local kernels below efficient shapes.</p></div>
+</details><div class="prose"><div class="lead"><p>Two ranks each return a tensor of the expected shape. Should the next layer add their values or concatenate them? Trace the partitioned axis through the projection and its backward pass.</p></div>
 
 <h2 id="column-parallel-linear-layers">Column-parallel linear layers<a class="headerlink" href="#column-parallel-linear-layers" title="Permanent link">¶</a></h2>
 <p>For a linear operation <code>Y = X A</code>, column parallelism partitions output columns of <code>A</code> across <code>p</code> ranks. Each rank computes a shard <code>Y_i = X A_i</code>. The input <code>X</code> is replicated across the tensor-parallel group, while the output feature dimension is sharded.</p>

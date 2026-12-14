@@ -35,9 +35,9 @@
 </li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A serving fleet places model parameters, KV state, and request phases across failure domains. Parallelism is useful only when its memory or throughput gain exceeds communication, synchronization, and scheduling cost at the target shapes.</p></div>
+</details><div class="prose"><div class="lead"><p>Moving a 2,000-token prompt from four prefill ranks to two decode ranks moves 250 MiB of KV in the running model. Will separating the queues save enough time to pay for that handoff?</p></div>
 
-<p>One replica is no longer enough: a model may not fit one device, traffic exceeds one accelerator, and phases interfere. This section places weights, KV, and phases across devices and pools. Two communication facts drive everything below. A <strong>collective</strong> is a synchronized exchange, such as an all-reduce, whose time is roughly a fixed latency per step plus bytes divided by link bandwidth, and it completes at the pace of the slowest participant. Decode sends small messages every few milliseconds, so the latency term and the slowest peer dominate exactly where training-style large-message efficiency does not apply.</p>
+<p>A <strong>collective</strong> is a synchronized exchange, such as an all-reduce, whose time is roughly a fixed latency per step plus bytes divided by link bandwidth, and it completes at the pace of the slowest participant. Decode sends small messages every few milliseconds, so the latency term and the slowest peer dominate exactly where training-style large-message efficiency does not apply.</p>
 <h2 id="replicas-and-model-parallel-groups">Replicas and model-parallel groups<a class="headerlink" href="#replicas-and-model-parallel-groups" title="Permanent link">¶</a></h2>
 <p><strong>Data-parallel serving replicas</strong> hold equivalent model state and process different requests. They scale aggregate capacity and isolate failures but do not make one request faster unless the request can be divided at a higher level.</p>
 <p><strong>Tensor parallelism</strong> shards large layer operations across devices and introduces collectives in each layer. It reduces parameters per device and can lower single-request compute time, but small decode messages may underutilize links and every step waits for the slowest peer.</p>

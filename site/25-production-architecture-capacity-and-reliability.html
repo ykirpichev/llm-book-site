@@ -38,9 +38,8 @@
 <li><a href="#final-inference-principle">Final Inference Principle</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A fast engine becomes a dependable service only when artifacts, control planes, observability, overload, failure recovery, security, and rollout are designed around its stateful streaming behavior.</p></div>
+</details><div class="prose"><div class="lead"><p>A replica has loaded its weights. Can it take a burst of long prompts yet? Check warmup, free cache space and the traffic the remaining fleet can carry if rollout stops.</p></div>
 
-<p>The earlier chapters examined request phases, individual mechanisms, and fleet layouts. Now the service must meet its two SLOs through bursts, failures, and rollouts. Use the lifecycle's timestamps to assign ownership and reserve capacity at each boundary. The following engine chapter then shows where these responsibilities appear in real implementations.</p>
 <h2 id="data-plane-and-control-plane">Data plane and control plane<a class="headerlink" href="#data-plane-and-control-plane" title="Permanent link">¶</a></h2>
 <p>The <strong>data plane</strong> handles live requests: gateway, tokenizer, router, scheduler, model workers, KV transfer, sampling, and stream transport. The <strong>control plane</strong> manages model and adapter artifacts, placement, configuration, health, rollout, autoscaling, quotas, and policy.</p>
 <p>Keep routine placement and rollout management off the synchronous hot path. Workers can consume versioned configuration snapshots during a temporary management-plane outage. This does not permit stale authorization: a revocation-sensitive service still needs the authoritative check or fail-closed mechanism defined by its disclosure contract. The control plane, in turn, needs enough data-plane telemetry to stop routing to unhealthy or incompatible workers.</p>

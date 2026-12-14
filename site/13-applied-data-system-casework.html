@@ -19,7 +19,7 @@
 <li><a href="#release-decision">Release decision</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A release that passes its original checks can become unacceptable after a source revocation, a filter change, or a failed partition. These cases reuse the preceding mechanisms under changed constraints.</p></div>
+</details><div class="prose"><div class="lead"><p>A revoked source, a missing language and a failed partition all put a release on hold. Each requires a different repair. Decide which artifacts can survive the next build.</p></div>
 
 <h2 id="revocation-crosses-synthetic-descendants">Revocation crosses synthetic descendants<a class="headerlink" href="#revocation-crosses-synthetic-descendants" title="Permanent link">¶</a></h2>
 <p>Assume the lineage graph <code>raw:A -&gt; norm:A -&gt; synth:B -&gt; pack:C -&gt; release:1 -&gt; checkpoint:1</code>. The packed sample also includes an unrelated source, <code>norm:D</code>. Revoking <code>raw:A</code> marks every descendant for action, including the synthetic derivative. It does not revoke <code>norm:D</code> itself, although rebuilding <code>pack:C</code> may be necessary to separate its valid contribution.</p>

@@ -24,7 +24,7 @@
 <li><a href="#design-exercises">Design Exercises</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A technical decision record makes an engineering choice reproducible: it binds a workload, candidate configurations, measured evidence, acceptance constraints, and the state transition that follows. Its short summary must preserve those semantics.</p></div>
+</details><div class="prose"><div class="lead"><p>A reader deciding whether to move an index needs the scope of the change, the evidence for it and the condition that stops it. Keep all three when compressing the review to a paragraph.</p></div>
 
 <h2 id="express-the-decision-as-a-constrained-comparison">Express the decision as a constrained comparison<a class="headerlink" href="#express-the-decision-as-a-constrained-comparison" title="Permanent link">¶</a></h2>
 <p>Let <code>c</code> identify a complete candidate configuration and <code>w</code> a versioned workload. Define total cost <code>C(c,w)</code>, verified successes <code>V(c,w)</code>, a latency distribution, and policy outcomes. Compare <code>C/V</code> only when <code>V &gt; 0</code> and the candidate satisfies the required quality, latency, authority, and recovery constraints. A weighted average cannot compensate for violating a hard permission boundary.</p>

@@ -1,16 +1,22 @@
 # Engineering Large Language Models
 
-By Yury Kirpichev · Public edition, October 12, 2026
+By Yury Kirpichev · Public edition, December 13, 2026
 
 [Read the book](https://ykirpichev.github.io/llm-book-site/) · [Download the PDF](https://ykirpichev.github.io/llm-book-site/engineering-large-language-models.pdf)
 
-68 chapters on model foundations, training, inference, accelerators, distributed systems and application engineering, including diffusion transformers and flow matching. The reader includes diagrams, typeset mathematics, search and five optional companions.
+68 chapters on model foundations, training, inference, accelerators, distributed systems and application engineering, including diffusion transformers and flow matching. The reader includes diagrams, typeset mathematics, offline search and five optional companions.
 
-This repository contains the generated reading site and its 505-page PDF. It does not contain the private authoring repository or its history. Corrections are welcome through [Issues](https://github.com/ykirpichev/llm-book-site/issues).
+The December edition compares FlashAttention 1–4, works through GPU, TPU and Trainium deployment choices, and explores reinforcement learning for diffusion models. Three chapters now open with a concrete failure and put the full experiments in separate sections.
+
+- [Chapter 35](https://ykirpichev.github.io/llm-book-site/35-kernel-engineering-profiling-and-correctness.html) investigates a correct kernel that runs slower than the baseline.
+- [Chapter 48](https://ykirpichev.github.io/llm-book-site/48-rag-vector-search-and-evaluation-pipelines.html) traces a wrong answer back through retrieval and generation.
+- [Chapter 57](https://ykirpichev.github.io/llm-book-site/57-diffusion-transformers-flow-matching-and-parallel-generation.html) follows the decisions that earn a reward during denoising.
+
+This repository contains the generated reading site and its 564-page PDF. It does not contain the private authoring repository or its history. Corrections are welcome through [Issues](https://github.com/ykirpichev/llm-book-site/issues).
 
 ## Review and validation
 
-The edition received chapter-by-chapter AI-assisted technical and editorial review. It has not received independent human technical review or professional copy editing. Document and CPU reference checks pass; CUDA/NCCL and multi-GPU performance remain unverified on target hardware. The learned-flow experiment trains a small two-dimensional MLP, not a diffusion transformer. [Read the validation summary](https://ykirpichev.github.io/llm-book-site/#about-this-edition).
+The edition received chapter-by-chapter AI-assisted technical and editorial review. It has not received independent human technical review or professional copy editing. Document and CPU reference checks pass; CUDA/NCCL and multi-GPU performance remain unverified on target hardware. The learned-flow experiment trains a small two-dimensional MLP. The token revision experiment uses synthetic data. [Read the validation summary](https://ykirpichev.github.io/llm-book-site/#about-this-edition).
 
 ## Hosting
 

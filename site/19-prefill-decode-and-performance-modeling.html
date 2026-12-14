@@ -36,9 +36,8 @@
 </li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A request moves through phases with different shapes and bottlenecks. Prefill exposes token parallelism and often high arithmetic intensity; decode is sequential across time and repeatedly reads weights and growing KV state.</p></div>
+</details><div class="prose"><div class="lead"><p>At eight sequences and 4,096 tokens each, the running decoder reads about 4.3 GB of KV per step on top of its weight traffic. How much longer can context grow before those reads cost as much as the weights?</p></div>
 
-<p>The lifecycle defined where time can go; this section models how much the model itself must cost. The tool is the same resource ledger used throughout the book: count the bytes each phase must move and the FLOPs it must execute, and let the running service make the quantities concrete.</p>
 <h2 id="phase-anatomy">Phase anatomy<a class="headerlink" href="#phase-anatomy" title="Permanent link">¶</a></h2>
 <p>Text-only autoregressive serving has two primary model phases:</p>
 <ul>
@@ -103,7 +102,8 @@
 <h3 id="the-running-services-step-floor">The running service's step floor<a class="headerlink" href="#the-running-services-step-floor" title="Permanent link">¶</a></h3>
 <p>Plug in the numbers. Weights are approximately 14 GB in FP16 and the replica sustains roughly 3 TB/s from HBM, so a small-batch decode step cannot beat:</p>
 <p><code>t_weights &gt;= 14e9 / 3e12 = 4.7 ms</code></p>
-<p>That is a weight-only ceiling near 210 steps per second, shared by every sequence in the batch. At batch 8 with 4,096-token contexts, a step additionally reads about <code>8 * 4096 * 131 kB = 4.3 GB</code> of KV, raising the shared-HBM floor to about 6.1 ms before other costs. Weight and KV byte counts are equal when the batch holds about 107,000 cached tokens (<code>14 GB / 131 kB</code>) - for example, eight sequences of about 13,000 tokens each. This is a traffic crossover, not a guarantee about which kernel controls latency. It reappears in the KV, quantization, and disaggregation sections.</p>
+<p>That is a weight-only ceiling near 210 steps per second, shared by every sequence in the batch. At batch 8 with 4,096-token contexts, a step additionally reads about <code>8 * 4096 * 131 kB = 4.3 GB</code> of KV, raising the shared-HBM floor to about 6.1 ms before other costs. Weight and KV byte counts are equal when the batch holds about 107,000 cached tokens (<code>14 GB / 131 kB</code>) - for example, eight sequences of about 13,000 tokens each. This is a traffic crossover, not a guarantee about which kernel controls latency.</p>
+<p>At batch eight, the crossover is about <code>14e9 / (8 × 131072) = 13,351</code> positions per sequence. A faster HBM interface shortens both reads in this model and leaves that crossover unchanged. Halve only the weight bytes and KV reaches parity near 6,676 positions. This is why a weight-only port can shift the next optimization toward the cache.</p>
 <h2 id="kv-cache-accounting">KV-cache accounting<a class="headerlink" href="#kv-cache-accounting" title="Permanent link">¶</a></h2>
 <p>For layers <code>L</code>, batch <code>B</code>, cached sequence length <code>S</code>, KV heads <code>H_kv</code>, head dimension <code>d</code>, and element bytes <code>b</code>:</p>
 <p><code>KV_bytes = 2 L B S H_kv d b</code></p>

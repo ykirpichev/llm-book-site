@@ -26,7 +26,9 @@
 <li><a href="#communication">Communication</a></li>
 </ul>
 </div>
-</details><div class="prose"><h2 id="symbols-and-unit-boundaries">Symbols and unit boundaries<a class="headerlink" href="#symbols-and-unit-boundaries" title="Permanent link">¶</a></h2>
+</details><div class="prose"><div class="lead"><p>Check the denominator first. A per-chip bandwidth, a rack total and a measured transfer rate describe different paths.</p></div>
+
+<h2 id="symbols-and-unit-boundaries">Symbols and unit boundaries<a class="headerlink" href="#symbols-and-unit-boundaries" title="Permanent link">¶</a></h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -143,6 +145,7 @@
 <p><code>latent_tokens = (latent_height / patch_side) * (latent_width / patch_side)</code> for divisible spatial dimensions; each patch contains <code>channels * patch_side^2</code> scalars.</p>
 <p><code>x_t = (1-t)*x_0 + t*x_1</code>, <code>velocity_target = x_1-x_0</code>, with noise at time zero and data at time one.</p>
 <p><code>x_next = x + dt*v_theta(x,t,c)</code> is one Euler step. Network evaluations depend on the solver stages and any guidance calls, not only the number of outer steps. A changing bidirectional latent generally cannot reuse an append-only autoregressive KV cache.</p>
+<p>For a stochastic diffusion path with common support, add the new minus old conditional log probabilities of every sampled decision to obtain the path log ratio. Include stochastic edit choices. A stepwise PPO objective clips individual ratios and generally differs from clipping the product once.</p>
 <h2 id="streaming">Streaming<a class="headerlink" href="#streaming" title="Permanent link">¶</a></h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>

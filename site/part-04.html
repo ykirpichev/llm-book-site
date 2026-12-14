@@ -13,7 +13,6 @@
 <main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part IV - CUDA and Accelerator Programming</div><article><header class="chapter-header"><p class="eyebrow">Part introduction</p><h1>Part IV - CUDA and Accelerator Programming</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
 <ul>
 <li><a href="#running-example-used-throughout">Running example used throughout</a></li>
-<li><a href="#prerequisites-and-reader-contract">Prerequisites and reader contract</a></li>
 <li><a href="#map-of-this-part">Map of this part</a></li>
 </ul>
 </div>
@@ -74,8 +73,7 @@
 </ul>
 <figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/prefill_decode_kernels.svg" width="430" height="286" alt="The same attention equations appear in both regimes. Prefill wants large tiled GEMM reuse. Decode wants efficient paged KV traffic and low per-token overhead." loading="lazy"></div><a class="figure-open" href="assets/prefill_decode_kernels.svg">Open full diagram ↗</a><figcaption><p>The same attention equations appear in both regimes. Prefill wants large tiled GEMM reuse. Decode wants efficient paged KV traffic and low per-token overhead.</p></figcaption></figure>
 
-<h2 id="prerequisites-and-reader-contract">Prerequisites and reader contract<a class="headerlink" href="#prerequisites-and-reader-contract" title="Permanent link">¶</a></h2>
-<p>You need matrix multiplication, reductions, and the ability to read short CUDA C++ kernels. The chapters progress from memory access and thread coordination to tiled GEMM, attention, serving kernels, profiling, and accelerator ports. Exercises and worked solutions use the running shapes above.</p>
+<p>For attention, start with the online reduction in Chapter 31. For a port, take the running shapes directly to Chapters 36 and 37.</p>
 <h2 id="map-of-this-part">Map of this part<a class="headerlink" href="#map-of-this-part" title="Permanent link">¶</a></h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>

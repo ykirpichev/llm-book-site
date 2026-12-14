@@ -29,7 +29,7 @@
 <li><a href="#check-your-design-sampling-and-moments">Check your design: sampling and moments</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>Moments, samples, and tail or window summaries answer different questions. Stable moments describe center and spread; uniform samples preserve inclusion probabilities. Each needs a contract for the quantity and time range it represents.</p></div>
+</details><div class="prose"><div class="lead"><p>A trace sampler keeps every failure and a small fraction of successes. Estimate the population failure rate without giving every retained trace the same weight.</p></div>
 
 <p>The runnable <code>examples/streaming.py</code> reference includes mergeable Welford moments and exact immutable-record top-k. Its tests compare moments against Python's independent statistics implementation and compare partitioned top-k against a full sort. The remaining algorithms below are derivations and illustrative excerpts, not implementations certified by that suite.</p>
 <h2 id="online-mean-and-variance">Online mean and variance<a class="headerlink" href="#online-mean-and-variance" title="Permanent link">¶</a></h2>

@@ -45,7 +45,7 @@
 <li><a href="#production-readiness-checklist">Production readiness checklist</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A data pipeline becomes a training platform when it can reproduce releases, absorb partial failure, enforce policy, explain examples, and connect every selected sequence to the models and evaluations that consumed it.</p></div>
+</details><div class="prose"><div class="lead"><p>A shard upload succeeds just as its worker times out. Can a retry change the dataset a training job sees? Follow the release from staged files to the manifest a reader can open.</p></div>
 
 <h2 id="data-pipeline-system-design">Data pipeline system design<a class="headerlink" href="#data-pipeline-system-design" title="Permanent link">¶</a></h2>
 <figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/data_release.svg" width="430" height="310" alt="Immutable objects carry payloads; a lineage catalog records how they were acquired and transformed. Selection combines versioned features with policy and mixture rules, then publishes a manifest that identifies the training inputs." loading="lazy"></div><a class="figure-open" href="assets/data_release.svg">Open full diagram ↗</a><figcaption><p>Immutable objects carry payloads; a lineage catalog records how they were acquired and transformed. Selection combines versioned features with policy and mixture rules, then publishes a manifest that identifies the training inputs.</p></figcaption></figure>

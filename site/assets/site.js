@@ -48,10 +48,8 @@
   if (!query) return;
   const terms = query.toLocaleLowerCase().split(/\s+/u).filter(Boolean);
   status.textContent = 'Searching…';
-  fetch('search-index.json').then(response => {
-    if (!response.ok) throw new Error('Search index unavailable');
-    return response.json();
-  }).then(pages => {
+  try {
+    const pages = JSON.parse(document.getElementById('search-index').textContent);
     const matches = pages.map(page => {
       const title = page.title.toLocaleLowerCase();
       const text = page.text.toLocaleLowerCase();
@@ -76,7 +74,7 @@
       snippet.textContent = (start ? '…' : '') + page.text.slice(start, start + 260) + (page.text.length > start + 260 ? '…' : '');
       article.append(part, heading, snippet); results.append(article);
     });
-  }).catch(() => {
+  } catch {
     status.textContent = 'Search could not load. Try again, or use the chapter contents to browse the book.';
-  });
+  }
 })();

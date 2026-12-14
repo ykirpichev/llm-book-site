@@ -39,7 +39,7 @@
 <li><a href="#final-distributed-systems-principle">Final Distributed Systems Principle</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A distributed job is a coordinated tenant of accelerators, network, storage, CPUs, and control-plane services. Production performance depends on placement, reproducibility, and the ability to identify the first rank or resource that diverges.</p></div>
+</details><div class="prose"><div class="lead"><p>Two ranks time out in a collective while a third is still decoding a large sample. Line up the traces by step and collective sequence to find the earliest divergence.</p></div>
 
 <figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/system_design.svg" width="430" height="302" alt="The distributed system has a control loop: placement and policy shape execution; telemetry, failures, and checkpoints feed the next scheduling decision." loading="lazy"></div><a class="figure-open" href="assets/system_design.svg">Open full diagram ↗</a><figcaption><p>The distributed system has a control loop: placement and policy shape execution; telemetry, failures, and checkpoints feed the next scheduling decision.</p></figcaption></figure>
 

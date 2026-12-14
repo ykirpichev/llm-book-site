@@ -39,7 +39,7 @@
 <li><a href="#check-your-design-approximation">Check your design: approximation</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A sketch trades retained state for a precisely defined error. Frequency, cardinality, membership, and rank are different queries; their guarantees and merge operations cannot be interchanged.</p></div>
+</details><div class="prose"><div class="lead"><p>To check whether 99% of requests finish within two seconds, two counters may suffice. Estimating the latency at the 99th percentile requires different state and a different error bound.</p></div>
 
 <h2 id="deterministic-heavy-hitters-with-misra-gries">Deterministic heavy hitters with Misra-Gries<a class="headerlink" href="#deterministic-heavy-hitters-with-misra-gries" title="Permanent link">¶</a></h2>
 <p>For an insertion-only stream of length <code>N</code>, a <code>phi</code>-heavy hitter is a key with frequency greater than <code>phi N</code>. Exact counts may require one counter per distinct key. Misra-Gries provides deterministic candidates with bounded error.</p>

@@ -31,7 +31,7 @@
 </li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>Operator correctness is only one boundary. Model state, compiled variants, and serving behavior determine whether a platform can run the actual workload.</p></div>
+</details><div class="prose"><div class="lead"><p>A port passes its operator tests, then recompiles on an unfamiliar request length. Count how often each shape returns and what state can move between compiled variants.</p></div>
 
 <h2 id="port-the-running-model-before-comparing-devices">Port the running model before comparing devices<a class="headerlink" href="#port-the-running-model-before-comparing-devices" title="Permanent link">¶</a></h2>
 <p>Keep the service's checkpoint, tokenizer, GQA geometry, and quality evaluation fixed. With 32 layers, eight KV heads, head dimension 128, and two-byte cached elements, one token's K and V require <code>2 * 32 * 8 * 128 * 2 = 131,072</code> bytes across the model. Eight sequences at context 4096 therefore occupy 4 GiB of logical KV state. This is independent of vendor; physical allocation can be larger because of padding, replication, alignment, and reserved pools.</p>

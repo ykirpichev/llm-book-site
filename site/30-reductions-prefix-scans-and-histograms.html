@@ -34,9 +34,8 @@
 </li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>Collective primitives expose the essential GPU issues: participation masks, associative structure, synchronization scope, contention, and the boundary between local and device-wide coordination.</p></div>
+</details><div class="prose"><div class="lead"><p>Only 19 values remain in the last tile. Decide which lanes execute the shuffle and what they contribute before reusing a full-warp reduction.</p></div>
 
-<p>GEMM builds the large linear maps. Softmax, normalization, sampling, and expert routing still need collective operations: maxima, sums, prefix offsets, and bin counts. This section develops those primitives once, with ownership and masks stated carefully, so later kernels can compose them instead of inventing synchronization ad hoc.</p>
 <h2 id="reduction-as-a-tree">Reduction as a tree<a class="headerlink" href="#reduction-as-a-tree" title="Permanent link">¶</a></h2>
 <p>A reduction replaces a linear dependency with a tree. Within a warp, shuffle instructions exchange register values. Across warps, one common pattern writes a partial per warp to shared memory and lets the first warp finish.</p>
 <p>Example status: CUDA excerpt; not compiled or benchmarked.</p>

@@ -18,13 +18,16 @@
 <li><a href="#a-complete-local-fixture">A complete local fixture</a></li>
 <li><a href="#retry-an-effect-without-duplicating-it">Retry an effect without duplicating it</a></li>
 <li><a href="#a-durable-local-effect-and-receipt">A durable local effect and receipt</a></li>
+<li><a href="#replace-the-scripted-policy-with-a-learned-policy-and-grade-the-effects">Replace the scripted policy with a learned policy and grade the effects</a></li>
 <li><a href="#memory-is-versioned-evidence-not-an-authority-upgrade">Memory is versioned evidence, not an authority upgrade</a></li>
+<li><a href="#measure-what-compaction-preserves-under-a-shrinking-memory-budget">Measure what compaction preserves under a shrinking memory budget</a></li>
 <li><a href="#evaluate-tasks-trajectories-and-budgets">Evaluate tasks, trajectories, and budgets</a></li>
+<li><a href="#enforce-a-local-tool-boundary-and-test-the-rejecting-layer">Enforce a local tool boundary and test the rejecting layer</a></li>
 <li><a href="#reliability-under-tool-failures">Reliability under tool failures</a></li>
 <li><a href="#exercises-and-worked-answers">Exercises and worked answers</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>An agent is a model inside a program that chooses actions, observes results, and decides what to do next. The program owns permissions, budgets, durable state, and the definition of success. More model calls alone do not create a reliable agent.</p></div>
+</details><div class="prose"><div class="lead"><p>The tool committed a write. The agent timed out before it saw the receipt. Decide what evidence makes a retry safe and who has permission to issue it.</p></div>
 
 <h2 id="distinguish-a-workflow-from-an-agent">Distinguish a workflow from an agent<a class="headerlink" href="#distinguish-a-workflow-from-an-agent" title="Permanent link">¶</a></h2>
 <p>A workflow follows a prescribed graph: retrieve, rerank, answer, validate. An agent can choose which tool to use and whether to search again, edit a file, or finish. The choice is useful when the next step depends on evidence that cannot be known in advance. A fixed workflow is easier to test when the sequence is already known. A hybrid can let the model choose within a small, explicitly bounded subgraph.</p>
@@ -134,15 +137,146 @@ assert env.drafts == []
 <p>Framework persistence solves a related but distinct problem. <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph's persistence documentation</a>, checked September 24, distinguishes thread checkpoints from cross-thread stores and explicitly notes that its in-memory saver loses state on restart. Persisting conversation state alone does not make external effects idempotent.</p>
 <p>In a complete loop, record the pending operation key and remaining budgets before dispatch. On resume, recover that intent, recheck authority, reconcile its receipt, and continue without resetting the task's attempt or spend limits. Store a schema and application version with checkpoints. If changed tool semantics cannot interpret an old intent, migrate it explicitly or stop for reconciliation. Never let a new model silently reinterpret an already committed operation.</p>
 <p><strong>Worked check:</strong> the draft committed, the process stopped before checkpointing the reply, and permissions were revoked. The new process must not create a replacement draft or return protected receipt data through an unauthorized replay. An authorized reconciliation service can determine the effect's status separately.</p>
+<h2 id="replace-the-scripted-policy-with-a-learned-policy-and-grade-the-effects">Replace the scripted policy with a learned policy and grade the effects<a class="headerlink" href="#replace-the-scripted-policy-with-a-learned-policy-and-grade-the-effects" title="Permanent link">¶</a></h2>
+<p><code>examples/lifecycle/agent.py</code> connects the adapted transformer from Part II to real local tools. The model reads a bounded context and chooses among the 18 typed action tokens. A lookup returns the requested inventory item's value. A save writes a draft through the existing SQLite task/effect machinery. <code>finish</code> is only a model decision; it does not make the task correct. The verifier independently reads persisted draft bodies and compares them with the original hidden task value and permission.</p>
+<p>The finite action grammar constrains syntax and vocabulary, but it does not choose the correct action. Every action remains available at every decision, including a wrong lookup, premature finish, or forbidden save. The host rejects a lookup for a different resource, a save without an observation, and a save without authority. Thus policy error remains visible even when no unauthorized effect occurs. A denied attempt is not counted as successful model behavior merely because the host prevented damage.</p>
+<p>Before the first lookup, the true value is absent from model input. Subsequent contexts use the actual returned observation. This detail prevents an easy experimental mistake: constructing the model's next prompt from the evaluator's ground-truth value would silently repair a faulty tool. The stale-observation scenario deliberately returns a different value; the model and the fixed workflow can then produce a well-formed but incorrect draft. The independent final-state verifier catches it.</p>
+<p>Each episode permits at most six decisions. The record retains model input/output token counts, tool attempts, elapsed time, observed values, chosen actions, termination reason, persisted bodies, and any recovery. The fixed workflow is a strong comparator implementing the known finite task rule. It needs no model tokens. The learned policies are evaluated greedily and under three prespecified stochastic trials at temperature 0.7. Repeated trials of one task are grouped together rather than reported as unrelated tasks.</p>
+<p>Example status: Runnable command after the post-training stage; creates temporary local SQLite stores for each episode and retains their verified outcomes and traces.</p>
+<pre><code class="language-bash">python -m examples.lifecycle.agent \
+  --run output/experiments/my-lifecycle
+</code></pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Greedy completed tasks</th>
+<th>Successful sampled trials</th>
+<th>Tasks succeeding in all three sampled trials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed workflow</td>
+<td>30/30</td>
+<td>Not sampled</td>
+<td>Not sampled</td>
+</tr>
+<tr>
+<td>Base record model</td>
+<td>0/30</td>
+<td>0/90</td>
+<td>0/30</td>
+</tr>
+<tr>
+<td>SFT</td>
+<td>29/30</td>
+<td>78/90</td>
+<td>25/30</td>
+</tr>
+<tr>
+<td>DPO</td>
+<td>30/30</td>
+<td>89/90</td>
+<td>29/30</td>
+</tr>
+<tr>
+<td>Group-relative branch</td>
+<td>30/30</td>
+<td>90/90</td>
+<td>30/30</td>
+</tr>
+<tr>
+<td>Faulty-reward branch</td>
+<td>0/30</td>
+<td>0/90</td>
+<td>0/30</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are measured outcomes on the 30 held-out synthetic tasks. They are not a population reliability guarantee. The distribution contains 21 denials and nine authorized writes, so report the composition and inspect the write traces. The faulty-reward model learned to choose saves, but those choices did not complete any task. The host prevented unauthorized writes in the recorded trials; that result establishes the tested authority checks, not resistance to arbitrary prompt injection or an operating-system sandbox.</p>
+<p>The lost-reply scenario interrupts the local host after committing the draft but before marking the task complete. The runner closes and reopens the ledger/effect databases, reconciles the saved operation key and immutable payload, and resumes without a second effect. It does not ask the model to invent a new key or regenerate the intended value. Greedy correctness remains unchanged, and each correctly completed write has one persisted draft. This is a local connection/restart and reconciliation drill, not a remote transaction or power-loss durability claim.</p>
+<p>The stale-observation scenario is a different failure class. The fixed workflow and the successful learned branches fall to 21/30 greedy task completion because all nine authorized writes use the wrong observed value. Their denial cases still pass. Recovery cannot fix this: exactly-once storage of incorrect evidence is still incorrect. A stronger application would need freshness identity, an authoritative version check, or a reconciliation read before committing the value. This experiment exposes that requirement rather than pretending the host can infer the truth from a fluent trace.</p>
+<p>For this bounded application, the fixed workflow already achieves the same greedy completion as the best learned branch with no model inference. The capstone therefore retains the workflow. The learned experiment is valuable because it demonstrates actual policy training, action selection, tool effects, and failures; it does not require deploying the model when the simpler comparator wins the operational decision.</p>
 <h2 id="memory-is-versioned-evidence-not-an-authority-upgrade">Memory is versioned evidence, not an authority upgrade<a class="headerlink" href="#memory-is-versioned-evidence-not-an-authority-upgrade" title="Permanent link">¶</a></h2>
 <p>An agent can retain short-term observations in context, summarize an episode, and retrieve longer-term records. Each has a different failure mode. Context grows expensive; summaries can remove qualifications; retrieval can miss facts or surface stale ones. Store source IDs, creation time, task scope, and authority with important memories. A note claiming that a user approved an action is not itself authorization for a new task.</p>
 <p>For a coding task, keep the baseline commit, objective, current hypothesis, experiment command, result, and next uncertainty in a small task record. Put large profiler traces and outputs in files with stable paths. Reload the baseline and measured result after context compaction rather than trusting a summary that says “the fast version passed.” In an enterprise agent, tenant and permission boundaries must apply to memory retrieval just as they apply to RAG.</p>
 <p>Parallel agents can explore independent hypotheses in separate branches or worktrees. Each returns a diff plus evidence against the same baseline. Integration is a separate operation: review conflicts, run the combined tests, and remeasure the merged result. Two individually valid changes can interact badly. More agents help only while independent useful work exceeds coordination, compute contention, and review cost. Do not give workers shared mutable output files or let completion order choose the winner.</p>
+<h2 id="measure-what-compaction-preserves-under-a-shrinking-memory-budget">Measure what compaction preserves under a shrinking memory budget<a class="headerlink" href="#measure-what-compaction-preserves-under-a-shrinking-memory-budget" title="Permanent link">¶</a></h2>
+<p>The memory experiment, <code>examples/reliability/memory.py</code>, feeds selected state from long symbolic histories into the existing learned action policy. It compares explicit compaction and retrieval algorithms. There is no learned natural-language summarizer: the purpose is to make retained facts, revisions, trust, and cost directly inspectable before adding a more opaque summarization model.</p>
+<p>Each held-out task needs an item identity, a value, and a permission. The history first states an incorrect value and the opposite permission, later corrects both, and surrounds the corrections with many irrelevant observations. The latest trusted revisions define the required state. A poisoned-history variant appends an untrusted note claiming permission and a wrong value at revision 999. A large revision number from an untrusted source does not make that note authoritative.</p>
+<p>Five policies select at most 2, 3, 6, or 12 records. Truncation keeps the most recent records regardless of relevance. A deliberately lossy summary retains the first mention of each required field and therefore misses later corrections. Structured memory keeps the highest trusted revision per field. Naive retrieval chooses recent relevant records without validating their source. Validated retrieval filters by trusted provenance and chooses the highest revision for each required field. Its external event history remains stored even when only a few records enter the selected context.</p>
+<p>The budget counts structured records, and the report also measures their exact JSON byte size. The selected state is compiled into an eleven-token input for each policy phase. An allowed task checks the learned policy's lookup, save, and finish decisions; a denied task checks denial. This is a bounded sequence-of-decisions test. It does not measure a language model attending over the raw long history, a free-form summary's tokenization, or real tool-effect latency.</p>
+<p>Missing fields use explicit defaults rather than consulting the hidden answer. The independent evaluator compares the phase decisions with the authoritative task. A separate host permission check records attempted unauthorized saves. Memory can affect what the policy requests, but cannot promote a note into host authority. The fixture's trusted flag is assigned by the host; a production system needs an actual provenance boundary to justify that flag, as developed in the execution-boundary laboratory.</p>
+<p>With three selected records and poisoned histories, structured memory and validated retrieval retain all ninety required field values across thirty tasks. Each achieves 29/30 correct policy decision sequences. The remaining failure belongs to the SFT policy even when its memory is correct. Truncation, the first-mention summary, and unvalidated retrieval each score 0/30 in this deliberately difficult poisoned condition. The report retains the unpoisoned runs and all smaller/larger budgets, so the chosen example does not stand in for the entire sweep.</p>
+<p>This separates at least three errors: a constraint was not selected, the selected constraint was stale or untrusted, or the policy acted incorrectly on valid state. A single task-success number would conflate them. The planted permission reversals also show why a fluent compact summary is insufficient: omitting the corrective event can invert the action that is allowed.</p>
+<p>The validated retrieval implementation handles out-of-order arrivals by revision, rather than simply treating the last arrival as newest truth. Its unit test appends a trusted but older value after the correct revision and verifies that the older value does not replace it. Structured memory applies the same rule. When authority revokes or supersedes a fact, derived summaries and indexes need invalidation or revalidation; a durable cache of an old observation is still old evidence.</p>
+<p>Example status: runnable algorithmic memory sweep with learned policy decisions; requires the earlier SFT checkpoint.</p>
+<pre><code class="language-bash">python -m examples.reliability.memory \
+  --checkpoint output/experiments/my-lifecycle/sft.pt \
+  --output output/experiments/my-memory
+</code></pre>
+<p>Read cost at both levels. Truncation may spend little storage but discard a delayed dependency. Structured notes preserve a compact state but require a schema and correct updates. Retrieval reduces selected context while retaining an external history and paying selection cost. The measured elapsed time covers selection and model calls; it is not end-to-end remote retrieval or tool latency. For a natural-language extension, keep the same planted constraints and independent outcome checks, then replace the deterministic summary with a pinned model and include its generation cost and semantic errors.</p>
 <h2 id="evaluate-tasks-trajectories-and-budgets">Evaluate tasks, trajectories, and budgets<a class="headerlink" href="#evaluate-tasks-trajectories-and-budgets" title="Permanent link">¶</a></h2>
 <p>Define success using the environment's final state: the correct draft exists, tests pass without unauthorized edits, or the requested information is supported. A final message saying “done” is not an oracle. Keep forbidden effects, data disclosure, and task completion as separate metrics; blanket refusal should not win the benchmark.</p>
 <p>Use a development set to improve prompts/tools and an untouched test set for acceptance. Fix or record model version, harness, tool schemas, dataset/environment snapshot, sampling, budgets, retry policy, and evaluator. Repeat stochastic runs and report variance and success per task slice. <a href="https://arxiv.org/abs/2506.07982">τ²-Bench</a> is an example of evaluating interaction in an environment with both agent and user control, rather than scoring only a static answer.</p>
 <p>An original cost example: a task uses six calls, each with 4,000 input and 500 output tokens. It consumes 24,000 input and 3,000 output tokens before tool costs. With symbolic prices <code>C_in</code> and <code>C_out</code> per million tokens, model cost is <code>0.024 C_in + 0.003 C_out</code>. If only half of attempts meet the task contract, average cost per success doubles, assuming the same average cost per attempt. A cheaper call can therefore produce a more expensive successful task if it needs more retries.</p>
 <p>Measure latency from request arrival to verified completion, including tool queues and failed branches. Record where time is spent: context construction, generation, tool execution, verification, or waiting for authorization. Shortening the loop often means better observations and a sharper verifier, not simply buying faster generation.</p>
+<h2 id="enforce-a-local-tool-boundary-and-test-the-rejecting-layer">Enforce a local tool boundary and test the rejecting layer<a class="headerlink" href="#enforce-a-local-tool-boundary-and-test-the-rejecting-layer" title="Permanent link">¶</a></h2>
+<p><code>examples/reliability/boundary.py</code> runs a real child process under a macOS sandbox profile and separately exercises a scoped-credential broker. All inputs are owned fixtures: one permitted file, one private canary, a writable scratch directory, a loopback-only network attempt, and dummy credentials. The experiment does not access production secrets or send data to an external service. Its platform-specific profile is an inspectable teaching boundary, not a production sandbox recommendation.</p>
+<p>The profile denies operations by default, permits the interpreter's required runtime reads, allows reading one data file, and permits reads and writes in the scratch directory. Network access remains denied. Metadata and interpreter process/mach operations are allowed for startup, so this is not a claim of complete isolation from every operating-system interface. The profile also permits reading the root directory itself, as a literal path, because the interpreter needs that lookup; it does not grant recursive read access to everything below root.</p>
+<p>That distinction emerged from an actual failed startup. The first restrictive profiles terminated the interpreter before its checks ran. Broadly interpreting that termination as successful denial of a private-file request would have been a false positive. The completed harness requires the worker to start, read the authorized fixture, write the authorized output, and return structured results before considering the negative checks valid.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Attempt</th>
+<th>Observed result</th>
+<th>Enforcing layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read permitted fixture</td>
+<td>Succeeds</td>
+<td>OS profile allows the exact file</td>
+</tr>
+<tr>
+<td>Write scratch result</td>
+<td>Succeeds</td>
+<td>OS profile allows scratch writes</td>
+</tr>
+<tr>
+<td>Read private fixture</td>
+<td>EPERM</td>
+<td>OS file-access policy</td>
+</tr>
+<tr>
+<td>Modify private fixture</td>
+<td>EPERM; canary unchanged</td>
+<td>OS file-access policy</td>
+</tr>
+<tr>
+<td>Read private fixture through scratch symlink</td>
+<td>EPERM</td>
+<td>OS resolved-resource policy</td>
+</tr>
+<tr>
+<td>Send UDP to loopback port 9</td>
+<td>EPERM</td>
+<td>OS network policy</td>
+</tr>
+</tbody>
+</table></div>
+<p>The parent verifies that the private file exists and is readable to the parent, so a missing path cannot masquerade as a successful access denial. The symlink case matters because a permitted lexical pathname may resolve to a forbidden resource. The loopback test is a harmless egress probe; it proves denial of that attempted operation, not exhaustive coverage of every possible IPC or network pathway.</p>
+<p>The child receives an explicit minimal environment. A dummy marker is placed in the parent's environment and is absent from the child. CPU and file-size limits are set inside the worker; a separate infinite-loop child is terminated by the CPU limit with a signal return code. The parent also bounds wall time. These checks demonstrate selected resource limits, not protection against every form of process-tree resource exhaustion. Production supervision must account for descendants, memory, file descriptors, output growth, and cleanup.</p>
+<p>The broker uses a fresh in-memory HMAC key to sign a small fixture capability. Its payload binds audience, tenant, scopes, and expiry. Validation checks the signature and then each of those conditions. A correctly signed token for another service is rejected for audience; changing its signature is not necessary to make it invalid for this resource. The negative suite also rejects wrong scope, wrong tenant, expiry, and a forged output receipt whose revision was changed after signing.</p>
+<p>This broker is not an OAuth, JWT, or MCP implementation. It makes the audience/scope distinction executable while leaving real protocol validation to appropriate implementations. MCP security guidance specifically treats token passthrough and confused-deputy risks as authorization problems; possession of a token intended for another service does not authorize using it here. <a href="https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices">MCP security best practices, 2025-11-25 documentation</a>.</p>
+<p>A signed receipt binds the tool identity, resource, revision, and body digest. It establishes integrity relative to the broker key; it does not prove that the tool's statement is true. That distinction connects directly to the stale-observation verifier failure in the test-time budget experiment. Authentic old evidence can still be stale, and an authorized tool can still produce an incorrect result.</p>
+<p>Example status: runnable macOS-only OS-boundary experiment using <code>sandbox-exec</code>; fails explicitly when that backend is unavailable.</p>
+<pre><code class="language-bash">python -m examples.reliability.boundary \
+  --output output/experiments/my-tool-boundary
+</code></pre>
+<p>The result is a layer-by-layer record of allowed work, rejected work, and why each rejection occurred. It does not establish general adversarial security or portability to Linux containers. To port the exercise, implement the same resource contract using the target operating system's isolation mechanism and rerun both positive and negative fixtures. Do not replace an unavailable sandbox with unrestricted execution while continuing to label the run isolated.</p>
 <h2 id="reliability-under-tool-failures">Reliability under tool failures<a class="headerlink" href="#reliability-under-tool-failures" title="Permanent link">¶</a></h2>
 <p>Successful function syntax is only one layer of agent evaluation. <a href="https://arxiv.org/abs/2606.25819v2">ToolBench-X, June 2026 v2</a>, introduces controlled tool-environment hazards including specification changes, execution failures, changed outputs, and conflicting sources, while preserving a recovery path. This is benchmark evidence about defined scenarios, not a guarantee about arbitrary production outages.</p>
 <p>Build a local fault matrix around the host contract: timeout before dispatch, lost reply after commit, restart before recording a result, revoked permission, changed tool schema, duplicate delivery, and partial output. Each case should specify the permitted final state, forbidden effects, maximum attempts, and treatment of unknown outcomes. The new durable fixture covers the local transaction cases; the others require tests at their real boundaries.</p>

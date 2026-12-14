@@ -19,20 +19,52 @@
 <li><a href="#scope-and-evidence">Scope and evidence</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>How language models are trained, executed, and incorporated into systems whose behavior and cost we can explain.</p></div>
+</details><div class="prose"><div class="lead"><p>An attention kernel gets faster. The service barely moves. Where did the time go?</p></div>
 
 <h2 id="preface">Preface<a class="headerlink" href="#preface" title="Permanent link">¶</a></h2>
-<p>Large language models turn sequences of tokens into predictions. Software uses those predictions to complete text, summarize documents, extract records, write programs, or choose actions. These tasks can use similar model computations while demanding very different systems. A completion must arrive while someone is typing. An overnight extraction job must finish a collection of records. A coding tool must check whether a proposed change works.</p>
-<p>The central question of this book is how to turn a language model into a useful, reliable system under constraints on data, time, memory, and cost. Answering it requires more than choosing a model or writing a prompt. We need to understand what the model computes, how its behavior is learned, how that computation is executed, and how the surrounding application establishes whether the result is acceptable.</p>
-<p>Those questions are connected. Supplying a longer document may give a summarizer the information it needs, but it also creates more computation and request state. A smaller model may reduce the cost of one attempt while increasing the number of unusable results. Batching requests can improve device utilization while making an interactive user wait. Each design decision changes several quantities, and the preferred choice depends on what the system is meant to accomplish.</p>
-<p>This book develops a method for reasoning about those choices. Start with the required behavior and workload. Follow the data and computation through the components responsible for producing the result. Estimate the resources they need, identify a likely limitation, and test a proposed change against the original requirements. The chapters supply the model mechanics, implementation techniques, and experimental tools needed to carry out that process.</p>
-<p>Examples serve particular explanations. Text completion makes next-token prediction visible; summarization exposes the effects of long inputs; structured extraction and code generation give us different ways to check outputs. Parts III-V reuse an illustrative model configuration so their resource calculations can be compared. Part VI develops a documentation assistant as an integrated application case study. No single application supplies the requirements for the whole book.</p>
+<p>Suppose attention takes 30 milliseconds of a 100-millisecond request. A kernel that runs twice as fast saves 15 milliseconds if it handles every attention call. If it handles only the shortest calls, it might save less than one. A trace can settle the question before a team spends weeks on a port.</p>
+<p>This book follows decisions like that from the model to the user. Sometimes the missing time is in a queue. Sometimes the faster model needs a second attempt to produce a usable answer. The examples keep the workload visible so you can tell the difference.</p>
 <h2 id="who-this-book-is-for">Who this book is for<a class="headerlink" href="#who-this-book-is-for" title="Permanent link">¶</a></h2>
-<p>The intended reader is a practicing engineer familiar with Python, tensor operations, probability, differentiation and ordinary distributed systems. Part I deliberately works through the computation rather than assuming that familiarity with model names establishes understanding. The accelerator path assumes that you can read short C++ kernels and understand threads and synchronization; it explains device-specific mechanisms and includes a complete executed Metal example. Readers seeking language syntax should use the platform tutorials referenced in the optional accelerator notes.</p>
-<p>Part I develops the computation at two scales: hand calculations make individual operations inspectable, and a small attention decoder connects them to training, cached generation and recovery. Experienced readers can use the executable equivalence checks as a readiness test and move directly to the relevant systems part. The detailed explanations remain available when a later failure requires tracing the computation backward.</p>
-<p>You do not need to master every part before building an application. An application engineer can reason about input length and output checks while using a hosted model. A kernel engineer can study the shapes that arise during generation without designing the complete product. The shared foundation helps each understand how a local choice affects the larger system.</p>
+<p>The examples assume you can read Python, follow tensor shapes and reason about probability, gradients and distributed systems. Part IV also uses short C++ kernels. If you already work with transformers, start with the failure closest to your own.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>What changed?</th>
+<th>Start here</th>
+<th>What to bring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training diverged after a restart</td>
+<td>Chapters 4, 39 and 45</td>
+<td>One batch, its supervised-token count and the last committed step</td>
+</tr>
+<tr>
+<td>A faster kernel barely moved latency</td>
+<td>Chapters 19, 32, 33 and 55</td>
+<td>A trace split by phase, shape and actual dispatch</td>
+</tr>
+<tr>
+<td>A model needs a new accelerator</td>
+<td>Chapters 36–38 and 63</td>
+<td>Peak bytes per rank, group placement and the cost of running both fleets</td>
+</tr>
+<tr>
+<td>A cited answer is wrong</td>
+<td>Chapters 7, 48 and 49</td>
+<td>The eligible documents, packed prompt and final outcome</td>
+</tr>
+<tr>
+<td>A diffusion sampler earns more reward</td>
+<td>Chapters 17, 44 and 57</td>
+<td>The sequence of edits, sampling probabilities and a fixed inference budget</td>
+</tr>
+</tbody>
+</table></div>
+<p>Part I is a useful check when a later result looks implausible. Can you reproduce a full pass with cached chunks, count the targets in an update and explain the memory that remains after prefill? If so, go straight to the relevant systems chapter.</p>
 <h2 id="how-the-parts-fit-together">How the parts fit together<a class="headerlink" href="#how-the-parts-fit-together" title="Permanent link">¶</a></h2>
-<p>The book moves through the system in three passes. First, Parts I-III explain model computation, training, and serving. Next, Parts IV-V examine how those computations execute on an accelerator and across multiple devices. Finally, Parts VI-VIII assemble applications, examine newer techniques, and consider how teams maintain and change a working system. Part IX contains the executable learning path, reference material, and capstone.</p>
+<p>Parts III–V share a 7B-class decoder. Part VI follows a documentation assistant from source revisions to verified actions.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -89,15 +121,14 @@
 </tr>
 </tbody>
 </table></div>
-<p>The order follows dependencies. A training recipe needs a definition of the prediction and its loss. A serving design needs the resulting computation and state. Kernel and distributed designs need the shapes, transfers, and dependencies imposed by that workload. Application evaluation closes the loop by asking whether the complete system does useful work. A failure at one boundary need not be solved at the same boundary: a latency problem might require a shorter input, a different scheduler, or a faster kernel. The analysis should establish which.</p>
-<p>For a continuous reading, follow Parts I-III in sequence. After that, choose the path closest to your work. Application builders can continue to Part VI and return to accelerator details when a measured bottleneck calls for them. Systems engineers can continue through Parts IV-V. Part VII is more useful after the underlying mechanisms are familiar; it is not an alternative introduction to them.</p>
+<p>The first seven chapters supply the notation. Use the table to return to a dependency when you need it.</p>
 <p>Part VI puts the design method, retrieval service and bounded agent loop first. Its four detailed telemetry chapters form an optional implementation track afterward. Classical-ML refreshers, platform-specific setup, career exercises and the dated release catalogue remain companions. This keeps the reasoning visible without discarding the longer derivations.</p>
 <h2 id="working-with-the-examples">Working with the examples<a class="headerlink" href="#working-with-the-examples" title="Permanent link">¶</a></h2>
 <p>We use three scales of example. Hand calculations expose a single operation, such as a softmax or an attention row. Runnable CPU programs connect several operations while keeping every intermediate inspectable. A recurring illustrative 7B decoder then gives the byte and runtime calculations realistic dimensions. The small programs do not establish the quality or performance of that larger model.</p>
 <p>Code panels identify runnable examples and illustrative excerpts. Run the Python examples from the repository root; <code>examples/README.md</code> lists commands, expected results, and limitations. <code>make test</code> checks the reference programs and document tooling. The Part IX lab links them into a training-to-generation exercise. A <code>&gt;</code> in a printed code panel's left gutter indicates a wrapped source line, not an extra character to type.</p>
 <p>The exercises ask you to change an assumption, calculate its consequence, or diagnose a failure. Work them before reading their answers. If a result surprises you, inspect which quantity was held fixed: sequence length, number of requests, number of training tokens, or total memory. Many apparent disagreements about LLM performance are comparisons of different workloads.</p>
 <h2 id="scope-and-evidence">Scope and evidence<a class="headerlink" href="#scope-and-evidence" title="Permanent link">¶</a></h2>
-<p>This October 12 public edition preserves the detailed manuscript and incorporates a sequential technical review of all 68 chapters, with corrections to mathematical assumptions, operational models and source references. It is AI-assisted and has not received independent human technical review or professional copy editing. CPU, Gloo, local-model and compiled Metal experiments have recorded results; CUDA and multi-GPU execution remain unmeasured. Calculations, local measurements and source-reported results are distinguished throughout.</p>
-<p>Research claims retain their individual dates: Part VI's research revision runs through September 24, Part VII's catalogue through September 23, and other parts through September 13 unless explicitly dated. The revision date does not imply a new literature census. The edition ledger maps selected assertions to source versions and manuscript locations. The <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning">MCP versioning policy</a>, for example, permits compatible updates while a version is current. Its date-bearing URL is classified as mutable; reviewed page bytes are retained separately.</p>
+<p>The December 13, 2026 edition includes the October experiments and shorter explanations in Chapters 35, 48 and 57. The December research update covers attention kernels, accelerator platforms and diffusion, including reinforcement learning. Earlier results keep their individual source dates. The September research companion is historical.</p>
+<p>The book was written and edited with AI assistance. Independent human technical review and professional copy editing remain outstanding. The examples distinguish calculations, recorded experiments and published results. The CPU, Gloo, local-model and Metal examples have recorded runs. We have no local CUDA or multi-GPU performance measurements.</p>
 <p><a href="index.html#contents">Explore the core chapters and optional supplements</a>.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="index.html"><small>← Back</small>Book overview</a><a href="part-01.html"><small>Next →</small>Part I - Understanding a Language Model System</a></nav><footer><p>Engineering Large Language Models · Yury Kirpichev</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
 </body></html>

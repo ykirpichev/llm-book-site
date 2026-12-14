@@ -69,7 +69,7 @@
 <h2 id="layernorm-drill">LayerNorm drill<a class="headerlink" href="#layernorm-drill" title="Permanent link">¶</a></h2>
 <p>Compute mean and variance or Welford state, normalize, apply scale and bias. Explain accumulation dtype, row width, vectorized IO, residual fusion, and backward reductions.</p>
 <h2 id="attention-drill">Attention drill<a class="headerlink" href="#attention-drill" title="Permanent link">¶</a></h2>
-<p>Contrast naive score materialization with tiled online softmax. Derive rescaling. Cover causal masking, ragged lengths, GQA, backward recomputation, and tile selection.</p>
+<p>For FA1, count the score traffic you avoid. For FA2, draw the query rows each warp owns. For FA3, mark which transfer and matrix products overlap softmax. For FA4, trace tensor memory and the rescaling condition. Compare outputs and gradients on ragged, causal and fully masked rows. Record the fallback path and its share of baseline time.</p>
 <h2 id="common-cuda-implementation-bugs">Common CUDA implementation bugs<a class="headerlink" href="#common-cuda-implementation-bugs" title="Permanent link">¶</a></h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>

@@ -18,6 +18,7 @@
 <li><a href="#execute-an-unequal-count-accumulation-window">Execute an unequal-count accumulation window</a></li>
 <li><a href="#memory-accounting">Memory accounting</a></li>
 <li><a href="#carry-the-running-model-across-the-training-boundary">Carry the running model across the training boundary</a></li>
+<li><a href="#execute-a-two-by-two-data-and-tensor-parallel-training-plan">Execute a two-by-two data and tensor parallel training plan</a></li>
 <li><a href="#zero-stages">ZeRO stages</a></li>
 <li><a href="#fully-sharded-execution">Fully sharded execution</a></li>
 <li><a href="#read-a-current-training-implementation">Read a current training implementation</a></li>
@@ -25,6 +26,7 @@
 <li><a href="#reshard-after-forward-decisions">Reshard-after-forward decisions</a></li>
 <li><a href="#activation-checkpointing-and-offload">Activation checkpointing and offload</a></li>
 <li><a href="#mixed-precision-and-global-numerical-state">Mixed precision and global numerical state</a></li>
+<li><a href="#compute-the-clipping-norm-over-logical-parameters">Compute the clipping norm over logical parameters</a></li>
 <li><a href="#uneven-inputs-and-join-semantics">Uneven inputs and join semantics</a></li>
 <li><a href="#design-exercises">Design Exercises</a></li>
 <li><a href="#worked-solutions">Worked Solutions</a><ul>
@@ -39,7 +41,7 @@
 <li><a href="#two-process-evidence-and-its-boundary">Two-process evidence and its boundary</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>Data parallelism scales independent examples. Sharded variants reduce replicated model state, but replace simple gradient synchronization with a schedule of parameter gathers, gradient partitions, prefetches, and memory-lifetime decisions.</p></div>
+</details><div class="prose"><div class="lead"><p>One rank sees one supervised token and another sees eight. Equal weight per rank gives the first token half the update. Preserve the intended average while sharding the model.</p></div>
 
 <h2 id="replicated-data-parallelism">Replicated data parallelism<a class="headerlink" href="#replicated-data-parallelism" title="Permanent link">¶</a></h2>
 <p>Each data-parallel rank owns a complete model and optimizer replica and processes different local examples. Backward produces local gradients, and an all-reduce makes the reduced gradient identical before every rank performs the same optimizer update.</p>
@@ -71,6 +73,20 @@
 <p>Use the same nominal seven-billion-parameter model as Parts III and IV, but change the task from inference to full-parameter training. Under an explicitly chosen convention of two-byte weights, two-byte gradients, four-byte master weights, and two four-byte Adam moments, persistent model state is <code>7e9 * 16 = 112 GB</code> in decimal units. This excludes activations, temporary buffers, communication buckets, and allocator reserve. Different optimizers or gradient dtypes change the result.</p>
 <p>Ordinary data parallelism replicates those 112 GB on each rank; adding replicas does not make the per-rank state fit. Ideal eight-way full sharding reduces the resident shard to <code>112 / 8 = 14 GB</code> per rank, before transient all-gathers and the other excluded allocations. That number happens to equal the running model's two-byte inference weight size, but the allocations have different meanings. Training does not become a 14 GB job merely because its persistent state is sharded.</p>
 <p>The inference request's KV budget also does not transfer into training unchanged. Its 32 layers, eight KV heads, head dimension 128, and two-byte elements give 128 KiB per cached token, or 250 MiB for a 2,000-token prompt. Training instead retains or recomputes the forward tensors needed by backward; use the chosen microbatch, sequence length, and checkpoint policy to budget those activations. The arithmetic is checked in <code>tests/test_resource_models.py</code>; neither calculation establishes measured GPU capacity.</p>
+<h2 id="execute-a-two-by-two-data-and-tensor-parallel-training-plan">Execute a two-by-two data and tensor parallel training plan<a class="headerlink" href="#execute-a-two-by-two-data-and-tensor-parallel-training-plan" title="Permanent link">¶</a></h2>
+<p><code>examples/reliability/distributed.py</code> runs four real CPU processes arranged as two data replicas, each containing two tensor shards. It trains a gated MLP rather than claiming to reproduce a complete FSDP transformer. This bounded plan makes parameter ownership, gradient reduction, clipping, optimizer state, and checkpoint resharding inspectable in one executed experiment.</p>
+<p>The unpartitioned block maps eight input channels through twelve hidden channels to four outputs. Its up and gate matrices are split along their output rows, giving each tensor rank six hidden channels. The down matrix is split along its input columns. Each rank computes its local gated hidden features and a partial four-channel output; an all-reduce sums those partial outputs. Tensor ranks 0 and 1 form one replica, ranks 2 and 3 the other. Data-reduction groups connect ranks 0 with 2 and ranks 1 with 3, so each group contains matching parameter shards.</p>
+<p>The global batch contains six examples. Replica zero receives two and replica one receives four. Each replica sums its squared errors and divides by the global count of 24 scalar targets. Matching parameter gradients are summed across data replicas without an additional average. This produces the gradient of the dense global mean despite unequal local batches. Averaging already normalized local means would over-weight the smaller replica.</p>
+<p>The output all-reduce has an important backward contract. Each tensor rank evaluates the same replicated loss on the summed output, representing one logical loss. The laboratory's custom autograd operation sums outputs in forward and passes the local upstream gradient unchanged in backward. Summing that already replicated upstream gradient again would multiply the gradient by the tensor-parallel degree. This choice depends on the loss ownership used here; it is not a universal backward rule for every use of all-reduce. PyTorch's distributed primitives supply communication operations, while the model decomposition determines the correct derivative and normalization. <a href="https://docs.pytorch.org/docs/2.8/distributed.html">PyTorch 2.8 distributed communication</a>.</p>
+<p>Before clipping, each rank sums squared gradients for its unique shard, then reduces that scalar across its tensor group. Data reduction has already made matching replica gradients equal. Including both data replicas in the norm sum would count each logical parameter twice. Every shard applies the same clipping coefficient and performs AdamW with the same update index, learning rate, and decay. The optimizer's first and second moments are sharded with the parameters; data replicas retain duplicate copies of their corresponding shards.</p>
+<p>The experiment executes sixteen updates and compares the merged final model with an unpartitioned FP64 reference using the identical six-example batches. Maximum parameter disagreement is approximately 1.39e-16. Matching data replicas agree exactly. The result validates this decomposition and normalization in the tested environment; it does not establish network efficiency or scalability.</p>
+<p>After update eight, one data replica writes both tensor shards, including weights, named Adam moments, optimizer step counters, and the next update index. A manifest containing file hashes becomes visible only after both shards exist. The restore path validates those identities, concatenates the up/gate rows and down columns, concatenates their moments along the same axes, and resumes in one process. Resharded continuation reaches the same final reference within about 1.39e-16. Recovering weights without their corresponding moments would be a different continuation.</p>
+<p>A separate checkpoint-writer process then stages an incomplete next generation and exits with code 17 before publication. The committed manifest remains unchanged and the prior checkpoint still restores. This is a real process-death test at the publication boundary. It is not a failure of a rank inside an active collective, and it does not demonstrate elastic group reconstruction. A live training failure additionally needs timeout, group teardown, consistent restart, and data-position recovery.</p>
+<p>Example status: runnable four-process CPU/Gloo experiment; local socket permission is required.</p>
+<pre><code class="language-bash">python -m examples.reliability.distributed \
+  --output output/experiments/my-hybrid-training
+</code></pre>
+<p>Per-rank records include owned parameter bytes, optimizer moment bytes, collective payload sizes, local normalized loss, gradient norm, and elapsed time. Payload bytes describe the tensors passed to collectives, not wire traffic after the collective algorithm expands them; the ledger explicitly excludes barriers and scalar norm traffic. The records are not allocator peaks. CPU Gloo measurements cannot be relabeled NCCL, FSDP, or accelerator-memory evidence. The transferable result is the ownership and continuation contract, together with an executed reference against which a more complex implementation can be checked.</p>
 <h2 id="zero-stages">ZeRO stages<a class="headerlink" href="#zero-stages" title="Permanent link">¶</a></h2>
 <figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/zero_shards.svg" width="430" height="297" alt="A four-rank ownership sketch. Ordinary data parallelism retains every model-state partition; successive ZeRO stages shard optimizer state, gradients, then parameters. Cells encode ownership, not equal byte sizes across state types." loading="lazy"></div><a class="figure-open" href="assets/zero_shards.svg">Open full diagram ↗</a><figcaption><p>A four-rank ownership sketch. Ordinary data parallelism retains every model-state partition; successive ZeRO stages shard optimizer state, gradients, then parameters. Cells encode ownership, not equal byte sizes across state types.</p></figcaption></figure>
 
@@ -133,6 +149,59 @@
 <h2 id="mixed-precision-and-global-numerical-state">Mixed precision and global numerical state<a class="headerlink" href="#mixed-precision-and-global-numerical-state" title="Permanent link">¶</a></h2>
 <p>Ranks must agree on loss-scaling overflow, skipped optimizer steps, gradient clipping norm, and scheduler progress. A local overflow decision that only one rank follows will desynchronize parameters and future collectives.</p>
 <p>Global norm clipping usually reduces partial squared norms across the appropriate parameter ownership group. Avoid double-counting replicated tensors or omitting shards. Optimizer-state sharding changes who owns the update but not the mathematical parameter set.</p>
+<h2 id="compute-the-clipping-norm-over-logical-parameters">Compute the clipping norm over logical parameters<a class="headerlink" href="#compute-the-clipping-norm-over-logical-parameters" title="Permanent link">¶</a></h2>
+<p>The norm belongs to the gradient of the declared global objective after data-parallel aggregation. Suppose that gradient is <code>[3,4]</code>, sharded over two tensor-parallel ranks and replicated over two data-parallel groups. The physical layout has four ranks:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Data replica</th>
+<th style="text-align: right;">Tensor shard</th>
+<th style="text-align: right;">Stored gradient</th>
+<th style="text-align: right;">Contribution counted in one logical norm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">Replica of 9</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">Replica of 16</td>
+</tr>
+</tbody>
+</table></div>
+<p>The correct norm is <code>sqrt(9+16) = 5</code>. A world-wide sum of all four squared values gives <code>sqrt(50)</code>, counting the same parameters twice. With maximum norm 2.5, the correct clipping coefficient is 0.5 and the update sees <code>[1.5,2]</code>. Double counting instead uses about 0.354 and over-clips. Clipping each shard independently gives <code>[2.5,2.5]</code>, whose norm is about 3.54 and exceeds the intended limit.</p>
+<p>Construct the reduction from ownership: sum contributions from disjoint parameter shards once, then make the resulting coefficient available to every replica that applies the update. Parameters replicated within a tensor-parallel group need their own ownership rule; a blanket division by world size cannot repair a mixture of sharded and replicated tensors. Pipeline stages and expert groups may own other disjoint parameter sets, so the full-model norm must include those sets as well. Collective order must agree across the participating ranks.</p>
+<p>The order of operations also matters. Finish accumulation and objective normalization, complete the required gradient reductions, unscale mixed-precision gradients, check nonfinite values, compute the logical norm, then clip and update. Combining these steps differently requires a proof of equivalence. Local clipping before averaging is generally different because clipping is nonlinear: two scalar rank gradients 10 and -2 average to 4 and clip to 1 at threshold 1; clipping first produces 1 and -1, which average to zero.</p>
+<p>Example status: Runnable logical-gradient counterexample; standard library only, without distributed execution.</p>
+<pre><code class="language-python">from math import sqrt
+gradient = [3.0, 4.0]
+limit = 2.5
+norm = sqrt(sum(g * g for g in gradient))
+scale = min(1.0, limit / norm) if norm else 1.0
+clipped = [g * scale for g in gradient]
+assert clipped == [1.5, 2.0]
+assert sqrt(sum(g * g for g in clipped)) == limit
+assert sqrt(sum(g * g for g in gradient * 2)) &gt; norm
+</code></pre>
+<p>For a real hybrid plan, compare one clipped optimizer update with an unsharded reference using identical logical gradients and optimizer state. Include replicated parameters, a zero-gradient shard, and a nonfinite gradient on one rank. Every affected rank must take the same skip/update decision. The arithmetic reference above checks the ownership principle; it does not execute that collective protocol.</p>
 <h2 id="uneven-inputs-and-join-semantics">Uneven inputs and join semantics<a class="headerlink" href="#uneven-inputs-and-join-semantics" title="Permanent link">¶</a></h2>
 <p>If one data rank exhausts input early while others continue, ordinary synchronized training hangs or changes the effective gradient. Prefer globally constructed batches with equal step counts. When uneven-input support is deliberate, participating ranks must shadow collectives or adjust normalization, and additional model collectives may require stricter termination handling.</p>
 <p>Input failures are distributed failures. A corrupt sample on one rank, data-service timeout, or divergent filtering decision can leave peers waiting in gradient reduction. Log sample/shard identity and fail the group coherently.</p>

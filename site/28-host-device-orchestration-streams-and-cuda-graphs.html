@@ -33,9 +33,8 @@
 </li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A fast kernel can sit inside a slow application. Transfers, allocations, launch submission, synchronization, and shape management determine whether kernel speed reaches the user.</p></div>
+</details><div class="prose"><div class="lead"><p>A staging buffer is ready for a kernel to read. When can the host overwrite it? Trace the last consumer through stream events, then decide where overlap is safe.</p></div>
 
-<p>The previous section gave a resource model inside one kernel. The running example does not live there. A decode step is a short sequence of kernels, copies, and sampling work submitted from the host or a captured graph. This section is the shell around that sequence: how work is ordered, overlapped, and kept off the global critical path.</p>
 <h2 id="the-asynchronous-execution-contract">The asynchronous execution contract<a class="headerlink" href="#the-asynchronous-execution-contract" title="Permanent link">¶</a></h2>
 <p>CUDA calls usually enqueue work into streams. Operations in one stream execute in order. Independent operations in different streams may overlap if dependencies, resources, and hardware engines allow it. "May overlap" is important: concurrency is permitted, not guaranteed.</p>
 <p>An event records progress in a stream. Another stream can wait on that event without forcing the host to synchronize the whole device. This builds a dependency graph while preserving unrelated concurrency.</p>

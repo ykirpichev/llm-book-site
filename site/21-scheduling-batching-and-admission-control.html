@@ -33,9 +33,8 @@
 </li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>The scheduler allocates compute time, KV memory, and latency slack across requests whose work is revealed incrementally. It is a policy engine with explicit invariants, not a queue attached to a GPU.</p></div>
+</details><div class="prose"><div class="lead"><p>A long prompt arrives just before the next decode step. The scheduler has 100 milliseconds between streamed tokens. Decide how much of that prompt can run now and how much memory to reserve for later.</p></div>
 
-<p>With phase costs and KV lifetime established, the scheduler is where they collide. Every iteration must divide the replica between the token cadence promised to active requests and the first-token latency promised to queued ones - the running service's two SLOs are exactly that tension, and its roughly 200-conversation KV capacity is the budget being divided.</p>
 <h2 id="iteration-level-scheduling">Iteration-level scheduling<a class="headerlink" href="#iteration-level-scheduling" title="Permanent link">¶</a></h2>
 <p>Autoregressive requests finish at different output lengths. A static batch keeps completed slots idle until the batch finishes; an implementation that also waits to return results can delay short responses further. Iteration-level scheduling rebuilds the active batch at token or bounded-chunk boundaries. Finished and cancelled requests leave; newly admitted work can enter.</p>
 <figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/continuous_batching.svg" width="430" height="284" alt="Continuous batching fills freed decode slots over time. The scheduler gains efficiency but must decide admission, phase mixing, fairness, and shape compatibility at every boundary." loading="lazy"></div><a class="figure-open" href="assets/continuous_batching.svg">Open full diagram ↗</a><figcaption><p>Continuous batching fills freed decode slots over time. The scheduler gains efficiency but must decide admission, phase mixing, fairness, and shape compatibility at every boundary.</p></figcaption></figure>
