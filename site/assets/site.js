@@ -1,5 +1,37 @@
 /* Progressive enhancement: reading and chapter navigation work without JavaScript. */
 (() => {
+  document.querySelectorAll('.activity-kind').forEach(label => { label.hidden = false; });
+  const filters = document.querySelector('.filters');
+  if (filters) {
+    filters.hidden = false;
+    const parts = document.querySelectorAll('.part-row');
+    const buttons = filters.querySelectorAll('button');
+    const expanded = new Set();
+    let filtering = false;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(!button.dataset.kind));
+      button.addEventListener('click', () => {
+        const kind = button.dataset.kind;
+        if (!filtering && !kind) return;
+        for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+        let total = 0;
+        for (const part of parts) {
+          if (!filtering && part.open) expanded.add(part);
+          let count = 0;
+          for (const item of part.querySelectorAll('li')) {
+            item.hidden = !!kind && item.querySelector('.activity-kind').textContent !== kind;
+            if (!item.hidden) count++;
+          }
+          part.hidden = count === 0;
+          part.open = kind ? count > 0 : expanded.has(part);
+          total += count;
+        }
+        filtering = Boolean(kind);
+        if (!filtering) expanded.clear();
+        filters.querySelector('[role=status]').textContent = kind ? total + ' chapters' : '';
+      });
+    }
+  }
   const menu = document.querySelector('.menu-toggle');
   const closeMenu = () => {
     document.body.classList.remove('nav-open');
