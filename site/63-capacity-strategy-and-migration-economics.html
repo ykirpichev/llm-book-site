@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/63-capacity-strategy-and-migration-economics.html">
 <meta property="og:title" content="Capacity Strategy and Migration Economics"><meta property="og:description" content="Capacity Strategy and Migration Economics. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=c6e353d9b760"><script src="assets/site.js?v=ff1ec3ab71f1" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -82,5 +82,6 @@
 </tr>
 </tbody>
 </table></div>
+<p>What if <a href="62-incident-leadership-and-high-risk-change.html#set-a-queue-limit-before-rollback">the rollback plan</a> needs dedicated warm capacity? Suppose the reserve costs another 60 units per day. Daily savings fall to <code>20*h - 180</code>. At nine useful hours the migration earns nothing. At twelve it saves 60 per day, extending payback from about 83 to about 167 days. A 120-day contract now ends before payback. Include only incremental reserve costs if both designs already share a standby pool.</p>
 <p>A migration memo should therefore specify the utilization range, when support is billed, overlap duration, verified yield and rollback capacity. The decision is conditional: proceed at the twelve-hour workload only if the useful-output floor holds and the expected operating horizon exceeds the payback interval with room for uncertainty. A shorter contract or a six-hour workload warrants keeping the incumbent, even though the same kernel benchmark still favors the candidate.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="62-incident-leadership-and-high-risk-change.html"><small>← Previous</small>Incident Leadership and High-Risk Change</a><a href="part-09.html"><small>Next →</small>Part IX - Field Reference</a></nav><footer><p>Engineering Large Language Models</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
 </body></html>

@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/19-prefill-decode-and-performance-modeling.html">
 <meta property="og:title" content="Prefill, Decode, and Performance Modeling"><meta property="og:description" content="Prefill, Decode, and Performance Modeling. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=c6e353d9b760"><script src="assets/site.js?v=ff1ec3ab71f1" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -22,7 +22,10 @@
 <li><a href="#the-running-services-step-floor">The running service's step floor</a></li>
 </ul>
 </li>
-<li><a href="#kv-cache-accounting">KV-cache accounting</a></li>
+<li><a href="#kv-cache-accounting">KV-cache accounting</a><ul>
+<li><a href="#when-one-token-costs-two-slots">When one token costs two slots</a></li>
+</ul>
+</li>
 <li><a href="#batch-as-a-reuse-and-latency-control">Batch as a reuse and latency control</a></li>
 <li><a href="#long-prompts-and-chunked-prefill">Long prompts and chunked prefill</a></li>
 <li><a href="#prefix-reuse-changes-prefill-accounting">Prefix reuse changes prefill accounting</a></li>
@@ -121,6 +124,23 @@
 <p>The factor two represents keys and values. For heterogeneous sequence lengths, replace <code>B S</code> with the sum of cached tokens across sequences. Add page-table metadata, partial blocks, allocator reserve, prefix-cache entries, speculative branches, and temporary workspaces.</p>
 <p>This equation makes architectural effects explicit. Grouped-query or multi-query attention reduces <code>H_kv</code>. Lower KV precision reduces <code>b</code>. Sliding-window attention caps effective <code>S</code> for selected layers. None of these is free: each changes model quality, kernels, or both.</p>
 <p>For the running service the equation gives <code>2 * 32 * 8 * 128 * 2 = 131072</code> bytes per cached token. An illustrative request holding 2,300 tokens occupies 301,465,600 bytes. Subtracting 14,000,000,000 weight bytes and the explicit 8 GiB reserve from 80,000,000,000 device bytes leaves 57,410,065,408 bytes: 438,004 cached tokens, or 190 complete 2,300-token requests before page rounding. Changing only the reservation to 4,096 tokens gives 106 complete requests. This is the ledger computed by <code>examples/reference_config.py</code> and used in Part I. Treating the device as 80 GiB would incorrectly add almost eleven such reservations. Every architectural lever above moves one factor of the product.</p>
+<h3 id="when-one-token-costs-two-slots">When one token costs two slots<a class="headerlink" href="#when-one-token-costs-two-slots" title="Permanent link">¶</a></h3>
+<p>Suppose a request owns whole pages of 16 tokens. Can 190 requests each grow from 2,304 to 2,305 tokens? Multiplying 190 by 2,305 gives 437,950 tokens, just under the limit. But each request now needs a new page. Fifteen spare positions on one request cannot hold another request's tail.</p>
+<p>The budget buys 27,375 full pages. At 144 pages per request the worker can reserve 190 requests. At 145 pages it can reserve only 188. If the growth was promised, accepting all 190 without an escape plan was already a mistake.</p>
+<p>Example status: Copy and run. Python 3.12.</p>
+<pre><code class="language-python">budget = 80_000_000_000 - 14_000_000_000 - 8 * 2**30
+
+def slots(length, kib=128, page=16):
+    pages = budget // (page * kib * 1024)
+    per_request = (length + page - 1) // page
+    return pages // per_request
+
+assert slots(2305, page=1) == 190
+assert [slots(n) for n in (2300, 2304, 2305)] == [190, 190, 188]
+assert slots(2305, kib=64) == 377
+assert (slots(4096), slots(8192)) == (106, 53)
+</code></pre>
+<p>This calculation reserves the same maximum length for every request, with no sharing. It assumes the reserve covers all non-payload costs. If requests can share a prefix, count distinct physical pages and budget for private growth after the fork.</p>
 <h2 id="batch-as-a-reuse-and-latency-control">Batch as a reuse and latency control<a class="headerlink" href="#batch-as-a-reuse-and-latency-control" title="Permanent link">¶</a></h2>
 <p>Increasing active decode batch can reuse weights and amortize launches, but it also:</p>
 <ul>

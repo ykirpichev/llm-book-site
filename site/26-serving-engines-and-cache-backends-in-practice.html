@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/26-serving-engines-and-cache-backends-in-practice.html">
 <meta property="og:title" content="Serving Engines and Cache Backends in Practice"><meta property="og:description" content="Serving Engines and Cache Backends in Practice. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=c6e353d9b760"><script src="assets/site.js?v=ff1ec3ab71f1" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -16,7 +16,10 @@
 <main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part III - LLM Inference Systems</div><article><header class="chapter-header"><p class="eyebrow">Chapter 26</p><h1>Serving Engines and Cache Backends in Practice</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
 <ul>
 <li><a href="#place-each-component-at-the-right-layer">Place each component at the right layer</a></li>
-<li><a href="#measure-actual-generated-streams-before-comparing-engines">Measure actual generated streams before comparing engines</a></li>
+<li><a href="#measure-actual-generated-streams-before-comparing-engines">Measure actual generated streams before comparing engines</a><ul>
+<li><a href="#how-many-attempts-could-have-met-the-deadline">How many attempts could have met the deadline?</a></li>
+</ul>
+</li>
 <li><a href="#vllm-follow-an-iteration-through-the-engine-core">vLLM: follow an iteration through the engine core</a></li>
 <li><a href="#sglang-radix-reuse-and-overlapped-execution">SGLang: radix reuse and overlapped execution</a></li>
 <li><a href="#tensorrt-llm-qualify-the-backend-before-following-a-tutorial">TensorRT LLM: qualify the backend before following a tutorial</a></li>
@@ -98,6 +101,17 @@
 </tbody>
 </table></div>
 <p>Did the service get faster? At 1,000/s only four requests enter the latency statistic. The scheduled gap is 1 ms and p95 dispatch lag exceeds five gaps. Separate admission failures from the transport or protocol error, then verify actual arrivals before estimating capacity. This short run demonstrates overload.</p>
+<h3 id="how-many-attempts-could-have-met-the-deadline">How many attempts could have met the deadline?<a class="headerlink" href="#how-many-attempts-could-have-met-the-deadline" title="Permanent link">¶</a></h3>
+<p>A buyer wants 95% of attempts to finish successfully with a first token within 10 ms. Which runs can you rule out using only the counts? Even if every successful request got its first token instantly, the second and third rows would reach only 42.5% and 10%. Counting attempts makes a stronger argument here than comparing percentiles.</p>
+<p>Example status: Copy and run. Python 3.12.</p>
+<pre><code class="language-python"># Completed, HTTP error, transport or protocol error
+rows = [(40, 0, 0), (17, 23, 0), (4, 35, 1)]
+for ok, http, other in rows:
+    attempts = ok + http + other
+    assert attempts == 40
+    print(f&quot;{ok / attempts:.1%}&quot;, ok * 100 &gt;= 95 * attempts)
+</code></pre>
+<p>The first line prints <code>100.0% True</code>. That means the count leaves the target possible. It does not certify the deadline. The reported p95 is 10.28 ms. To adjudicate this finite cohort directly, count successful attempts with scheduled-arrival TTFT at most 10 ms and require at least 38. Preserve the raw events so that a percentile interpolation rule cannot decide the outcome.</p>
 <p>The client can also target a loopback OpenAI-compatible completions endpoint, including an explicitly forwarded remote server. That mode requires an operator-supplied provenance file containing model and tokenizer revisions, engine version, device, server command, precision, and cache policy. The record labels that identity as supplied rather than independently verified. Use the target engine's <a href="https://docs.vllm.ai/en/v0.30.0/cli/bench/serve/">versioned benchmark documentation</a> to compare arrival generation and concurrency limits; a concurrency cap can reduce actual offered traffic even when a nominal request rate is set.</p>
 <p>Before making a GPU capacity claim, replace the repeated teaching prompt with a frozen workload containing several length and quality slices, run multiple sufficiently long trials, verify client headroom, and retain target profiler and cancellation evidence. The connected CPU route now measures real model generation; NVIDIA execution and production-engine conclusions remain separate acceptance gates.</p>
 <h2 id="vllm-follow-an-iteration-through-the-engine-core">vLLM: follow an iteration through the engine core<a class="headerlink" href="#vllm-follow-an-iteration-through-the-engine-core" title="Permanent link">¶</a></h2>

@@ -61,6 +61,11 @@ main{margin-left:var(--sidebar);padding:45px clamp(25px,5vw,85px) 24px;max-width
 .table-scroll{overflow-x:auto;width:100%;margin:26px 0}
 .table-scroll table{border-collapse:collapse;width:100%;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.6;min-width:470px}
 .table-scroll th{background:#e5ecdf;text-align:left;font-weight:650}
+.table-scroll :is(th,td){overflow-wrap:normal}
+@media screen and (max-width:600px){
+  .table-scroll table:not(:has(th:nth-child(4))){min-width:0}
+  .table-scroll table :is(th,td){padding:10px 6px}
+}
 .table-scroll td,.table-scroll th{padding:13px 14px;border:1px solid #dce2d6;vertical-align:top}
 .table-scroll tr:nth-child(even){background:#f2f4ed}figure{margin:32px 0;border:1px solid var(--line);background:white;border-radius:6px;overflow:hidden}
 .figure-scroll{overflow-x:auto;padding:18px}

@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/39-data-parallelism-zero-and-fully-sharded-training.html">
 <meta property="og:title" content="Data Parallelism, ZeRO, and Fully Sharded Training"><meta property="og:description" content="Data Parallelism, ZeRO, and Fully Sharded Training. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=c6e353d9b760"><script src="assets/site.js?v=ff1ec3ab71f1" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -16,7 +16,10 @@
 <main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part V - Distributed ML Systems</div><article><header class="chapter-header"><p class="eyebrow">Chapter 39</p><h1>Data Parallelism, ZeRO, and Fully Sharded Training</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
 <ul>
 <li><a href="#replicated-data-parallelism">Replicated data parallelism</a></li>
-<li><a href="#normalize-by-supervised-targets">Normalize by supervised targets</a></li>
+<li><a href="#normalize-by-supervised-targets">Normalize by supervised targets</a><ul>
+<li><a href="#when-averaging-reverses-the-step">When averaging reverses the step</a></li>
+</ul>
+</li>
 <li><a href="#gradient-reduction-and-buckets">Gradient reduction and buckets</a></li>
 <li><a href="#execute-an-unequal-count-accumulation-window">Execute an unequal-count accumulation window</a></li>
 <li><a href="#memory-accounting">Memory accounting</a></li>
@@ -58,6 +61,26 @@
 <p>Scaling <code>d</code> increases global batch unless <code>b</code> or <code>g</code> changes. That can alter optimization, learning-rate schedule, and sample order. System scaling and training semantics must be planned together.</p>
 <h2 id="normalize-by-supervised-targets">Normalize by supervised targets<a class="headerlink" href="#normalize-by-supervised-targets" title="Permanent link">¶</a></h2>
 <p>Equal weighting of rank-local means is not a global token mean when supervised counts differ. If rank A has one target with loss 4 and rank B has three targets with loss 0, the mean of local means is 2, but the global token mean is 1. With R replicas whose gradients are averaged, each rank should backpropagate <code>R * local_loss_sum / global_target_count</code> to recover the global token-mean gradient. Sum the count over the complete accumulation window; do not independently average differently sized microbatches. A rank with zero targets must still participate in collectives, and a globally empty window needs a coordinated no-update policy. The <a href="https://docs.pytorch.org/docs/2.14/generated/torch.nn.parallel.DistributedDataParallel.html">DDP reduction documentation</a> specifies the averaging assumption; custom reduction hooks can change it.</p>
+<h3 id="when-averaging-reverses-the-step">When averaging reverses the step<a class="headerlink" href="#when-averaging-reverses-the-step" title="Permanent link">¶</a></h3>
+<p>Rank A sees one scalar gradient of +4. Rank B sees eight of -1. The mean of the two local means is +1.5. The gradient for the nine equally weighted targets is -4/9. Plain gradient descent subtracts the gradient, so the first rule decreases the parameter and the second increases it. Reducing the learning rate cannot repair the sign.</p>
+<p>Example status: Copy and run. Python 3.12.</p>
+<pre><code class="language-python">from fractions import Fraction
+
+def reduced(ranks):
+    count = sum(map(len, ranks))
+    if not count:
+        return None
+    workers = len(ranks)
+    sent = [Fraction(workers * sum(r), count) for r in ranks]
+    return sum(sent) / workers
+
+a, b = [4], [-1] * 8
+assert (sum(a) / len(a) + sum(b) / len(b)) / 2 == 1.5
+assert reduced([a, b]) == Fraction(-4, 9)
+assert reduced([a, b, []]) == reduced([a, b])
+assert reduced([[], []]) is None
+</code></pre>
+<p>The empty list contributes zero while the collective still counts its worker. The final case instead tells every worker to skip the step. This is a scalar model of an averaging collective. A summing collective would omit the factor <code>workers</code> and the final division.</p>
 <h2 id="gradient-reduction-and-buckets">Gradient reduction and buckets<a class="headerlink" href="#gradient-reduction-and-buckets" title="Permanent link">¶</a></h2>
 <p>Frameworks register backward hooks and place parameters into buckets. When all gradients for a bucket are ready, its all-reduce can overlap with backward computation for earlier layers.</p>
 <p>Small buckets start early but pay more launch and latency. Large buckets use bandwidth well but may not begin until late in backward. Bucket order should track observed gradient readiness. PyTorch DDP normally launches reductions in reverse parameter-registration order, so registering parameters in approximate forward-execution order often aligns the schedule with backward; bucket rebuilding, unused parameters, and conditional paths can change the observed order and should be inspected rather than assumed.</p>

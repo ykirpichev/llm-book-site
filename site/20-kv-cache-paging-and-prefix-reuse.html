@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/20-kv-cache-paging-and-prefix-reuse.html">
 <meta property="og:title" content="KV Cache, Paging, and Prefix Reuse"><meta property="og:description" content="KV Cache, Paging, and Prefix Reuse. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=c6e353d9b760"><script src="assets/site.js?v=ff1ec3ab71f1" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -61,11 +61,13 @@
 <li><strong>Reserved slack</strong> is intentionally unallocated or pre-reserved capacity for growth and failure recovery.</li>
 </ul>
 <p>With equal fixed-size blocks, external fragmentation in the KV pool is greatly reduced, but internal waste is bounded by at most one partially filled block per independent sequence or branch. Metadata, alignment, and separate pools can reintroduce constraints. Report effective usable KV capacity from the live allocator, not free bytes from a device-wide monitor.</p>
+<p><strong>Which way should you round?</strong> With 500 matching tokens and 16-token pages, a cache that reuses only full pages can share 31 pages. Storing those same 500 tokens from scratch needs 32. The final four tokens must be computed again on a partial hit. The other twelve positions on that page are available for growth. See <a href="19-prefill-decode-and-performance-modeling.html#when-one-token-costs-two-slots">the admission calculation</a> for the cost of rounding every request separately.</p>
 <h2 id="block-size-tradeoffs">Block-size tradeoffs<a class="headerlink" href="#block-size-tradeoffs" title="Permanent link">¶</a></h2>
 <p>Smaller token blocks reduce tail waste, improve the granularity of prefix sharing, and make cancellation reclaim memory sooner. They increase block-table size, allocator operations, address translation, scatter in physical access, and scheduling metadata.</p>
 <p>Larger blocks reduce metadata and can improve contiguous access, but waste more space on short or terminated sequences and require longer exact prefix matches before a whole block is reusable. The optimum depends on the sequence-length distribution, layer layout, attention kernel, and reuse pattern. Benchmark block sizes under memory pressure, not only with an empty cache.</p>
 <h3 id="what-fits-in-one-page">What fits in one page?<a class="headerlink" href="#what-fits-in-one-page" title="Permanent link">¶</a></h3>
 <p>A 16-token block in the running service holds 2 MiB of FP16 KV across all layers. Four bits per scalar would reduce the packed payload to 512 KiB. The block table still addresses 16 tokens. If a backend expands the entire history to FP16 before attention, the allocator must also reserve that temporary space. Ask for three separate measurements. Record persistent bytes per full page, peak workspace and bytes read per decode step. Chapter 24 works through a mixed-precision TurboQuant example.</p>
+<p>A small <a href="34-cuda-kernels-for-llm-inference.html#a-page-permutation-exposes-an-address-bug">address test in Chapter 34</a> uses a deliberately shuffled page table to distinguish misplaced tokens from a wrong head assignment.</p>
 <h2 id="allocation-and-reservation-invariants">Allocation and reservation invariants<a class="headerlink" href="#allocation-and-reservation-invariants" title="Permanent link">¶</a></h2>
 <p>A robust allocator maintains:</p>
 <ul>

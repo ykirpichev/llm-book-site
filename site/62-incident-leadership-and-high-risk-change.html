@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/62-incident-leadership-and-high-risk-change.html">
 <meta property="og:title" content="Incident Leadership and High-Risk Change"><meta property="og:description" content="Incident Leadership and High-Risk Change. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=c6e353d9b760"><script src="assets/site.js?v=ff1ec3ab71f1" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -20,7 +20,10 @@
 <li><a href="#write-a-useful-incident-review">Write a useful incident review</a></li>
 <li><a href="#lead-migrations-as-products">Lead migrations as products</a></li>
 <li><a href="#incident-timeline-cache-layout-migration">Incident timeline: cache layout migration</a></li>
-<li><a href="#rollback-is-a-state-transition">Rollback is a state transition</a></li>
+<li><a href="#rollback-is-a-state-transition">Rollback is a state transition</a><ul>
+<li><a href="#set-a-queue-limit-before-rollback">Set a queue limit before rollback</a></li>
+</ul>
+</li>
 <li><a href="#incident-review">Incident review</a></li>
 <li><a href="#design-exercises">Design Exercises</a></li>
 </ul>
@@ -148,6 +151,30 @@
 <p>Suppose normal traffic is 60 requests/s and warm capacity is 80/s, but cold capacity is 45/s for two minutes. A rollback without admission control accumulates roughly <code>(60-45)*120 = 1,800</code> requests during that interval. The calculation assumes constant rates and no deadline abandonment; real service limits should reject or reroute work before that backlog forms.</p>
 <figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/rollback_backlog.svg" width="430" height="298" alt="Under the stated constant rates and no abandonment, cold capacity of 45 requests/s against 60 arrivals/s accumulates 1,800 queued requests in two minutes. Once warm capacity returns to 80/s, the 20/s surplus drains that backlog in another 90 seconds. Admission limits can prevent the buildup." loading="lazy"></div><a class="figure-open" href="assets/rollback_backlog.svg">Open full diagram ↗</a><figcaption><p>Under the stated constant rates and no abandonment, cold capacity of 45 requests/s against 60 arrivals/s accumulates 1,800 queued requests in two minutes. Once warm capacity returns to 80/s, the 20/s surplus drains that backlog in another 90 seconds. Admission limits can prevent the buildup.</p></figcaption></figure>
 
+<h3 id="set-a-queue-limit-before-rollback">Set a queue limit before rollback<a class="headerlink" href="#set-a-queue-limit-before-rollback" title="Permanent link">¶</a></h3>
+<p>Operations can divert traffic to a warm pool. How much capacity must that pool guarantee if at most 300 requests may wait locally? Start empty and keep the same constant rates. A 300-request allowance over 120 seconds permits net growth of 2.5 requests/s. Divert at least <code>15 - 2.5 = 12.5</code> requests/s on average, beginning immediately. For an integer rate held every second, round up to 13.</p>
+<p>Example status: Copy and run. Python 3.12.</p>
+<pre><code class="language-python">def rollback(divert):
+    queued = served = moved = peak = 0
+    for second in range(210):
+        cold = second &lt; 120
+        sent = divert if cold else 0
+        moved += sent
+        queued += 60 - sent
+        done = min(queued, 45 if cold else 80)
+        served += done
+        queued -= done
+        assert served + moved + queued == 60 * (second + 1)
+        peak = max(peak, queued)
+        if second &gt;= 119 and not queued:
+            return peak, second + 1 - 120, moved
+
+assert rollback(0) == (1800, 90, 0)
+assert rollback(12) == (360, 18, 1440)
+assert rollback(13) == (240, 12, 1560)
+assert rollback(15) == (0, 0, 1800)
+</code></pre>
+<p>The tuple reports peak backlog after service, warm seconds to drain and total diverted requests. At 13/s, 1,560 requests move elsewhere and the remaining queue clears in 12 warm seconds. Confirm the other pool can actually finish that work. A cap on waiting requests still leaves individual deadlines to check. These one-second counts cannot resolve spikes inside a second.</p>
 <h2 id="incident-review">Incident review<a class="headerlink" href="#incident-review" title="Permanent link">¶</a></h2>
 <p>The corrective action is versioned cache identity plus rejection tests, not “be more careful with deployments.” The contributing process defect is that the release suite exercised new allocations but never consumed old cached pages. Add the cross-version test and assign it to the component that owns the format. Separate the causal fix from mitigations such as additional reserve capacity.</p>
 <h2 id="design-exercises">Design Exercises<a class="headerlink" href="#design-exercises" title="Permanent link">¶</a></h2>

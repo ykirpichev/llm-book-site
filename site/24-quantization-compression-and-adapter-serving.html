@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/24-quantization-compression-and-adapter-serving.html">
 <meta property="og:title" content="Quantization, Compression, and Adapter Serving"><meta property="og:description" content="Quantization, Compression, and Adapter Serving. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=c6e353d9b760"><script src="assets/site.js?v=ff1ec3ab71f1" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -245,6 +245,7 @@
 </tbody>
 </table></div>
 <p>Omitting the reserve would give 1,007,080 tokens at 64 KiB each. That spends space needed elsewhere. Both rows exclude scale metadata and page rounding. Four-bit KV could halve payload again. At a fixed live-token count, each halving reduces ideal KV traffic, but increased admission can spend that saving on more state. The 107,000-token traffic crossover assumes FP16 weights and KV; it must be recomputed whenever either format changes.</p>
+<p>Change the reservation to 2,305 tokens with 16-token pages. At 64 KiB per token the payload alone still suggests 380 requests. The <a href="19-prefill-decode-and-performance-modeling.html#when-one-token-costs-two-slots">page calculation</a> gives 377, against 188 at 128 KiB. The extra request beyond twice 188 comes from unused space in the original pool. The compression ratio itself has not changed.</p>
 <h2 id="compression-shifts-the-optimum">Compression shifts the optimum<a class="headerlink" href="#compression-shifts-the-optimum" title="Permanent link">¶</a></h2>
 <p>Suppose uncompressed weights require a four-device tensor-parallel group. A weight format that fits the model plus reserve on two devices may create twice as many replicas, reduce collective degree, and change the best batch. This fleet-level gain can exceed its isolated kernel speedup.</p>
 <p>The reverse can occur: a quantized format frees memory, the scheduler admits a larger batch, and longer iterations violate token-cadence SLOs. Re-tune group size, batch, KV budget, graph shapes, and autoscaling after changing precision.</p>

@@ -82,28 +82,49 @@
   status.textContent = 'Searching…';
   try {
     const pages = JSON.parse(document.getElementById('search-index').textContent);
+    const phrase = terms.join(' ');
     const matches = pages.map(page => {
       const title = page.title.toLocaleLowerCase();
       const text = page.text.toLocaleLowerCase();
       const all = title + ' ' + text;
       if (!terms.every(term => all.includes(term))) return null;
       const score = terms.reduce((n, term) => n + (title.includes(term) ? 12 : 0), 0)
-        + (title.includes(query.toLocaleLowerCase()) ? 25 : 0);
-      return {...page, score};
+        + (title.includes(phrase) ? 25 : 0);
+      // Keep the chapter result when terms occur in separate sections.
+      let best = {...page, score};
+      const sections = page.sections || [];
+      sections.forEach(({id, title: label, start}, i) => {
+        const passage = page.text.slice(start, sections[i + 1]?.start);
+        const lower = passage.toLocaleLowerCase();
+        if (!terms.every(term => lower.includes(term))) return;
+        const heading = label.toLocaleLowerCase();
+        const rank = score + 1 + (lower.includes(phrase) ? 8 : 0)
+          + (heading.includes(phrase) ? 20 : 0)
+          + terms.filter(term => heading.includes(term)).length * 3;
+        if (rank > best.score) {
+          best = {...page, text: passage, section: label, url: page.url + '#' + id, score: rank};
+        }
+      });
+      return best;
     }).filter(Boolean).sort((a, b) => b.score - a.score);
     status.textContent = matches.length
-      ? `${matches.length} matching pages for “${query}”${matches.length > 25 ? ' · showing the first 25' : ''}`
+      ? `${matches.length} matching ${matches.length === 1 ? 'page' : 'pages'} for “${query}”${matches.length > 25 ? ' · showing the first 25' : ''}`
       : `No results for “${query}”. Try a shorter term, such as “KV cache” or “distillation”.`;
     matches.slice(0, 25).forEach(page => {
       const article = document.createElement('article'); article.className = 'search-result';
       const part = document.createElement('p'); part.className = 'result-part'; part.textContent = page.part || 'Reading guide';
       const heading = document.createElement('h2');
-      const link = document.createElement('a'); link.href = page.url; link.textContent = page.title; heading.append(link);
+      const link = document.createElement('a'); link.href = page.url;
+      link.textContent = page.section || page.title;
+      if (page.section) part.textContent += ' · ' + page.title;
+      heading.append(link);
       const snippet = document.createElement('p');
       const lower = page.text.toLocaleLowerCase();
       const positions = terms.map(term => lower.indexOf(term)).filter(n => n >= 0);
-      const start = Math.max(0, (positions.length ? Math.min(...positions) : 0) - 80);
-      snippet.textContent = (start ? '…' : '') + page.text.slice(start, start + 260) + (page.text.length > start + 260 ? '…' : '');
+      const exact = lower.indexOf(phrase);
+      const hit = exact >= 0 ? exact : (positions.length ? Math.min(...positions) : 0);
+      const start = Math.max(0, hit - 80);
+      snippet.textContent = (start ? '…' : '') + page.text.slice(start, start + 260).replace(/ ¶/g, ' ·') + (page.text.length > start + 260 ? '…' : '');
       article.append(part, heading, snippet); results.append(article);
     });
   } catch {

@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/66-cuda-engineering-checklist.html">
 <meta property="og:title" content="CUDA Engineering Checklist"><meta property="og:description" content="CUDA Engineering Checklist. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=c6e353d9b760"><script src="assets/site.js?v=ff1ec3ab71f1" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -79,6 +79,7 @@
 <p>Compute mean and variance or Welford state, normalize, apply scale and bias. Explain accumulation dtype, row width, vectorized IO, residual fusion, and backward reductions.</p>
 <h2 id="attention-drill">Attention drill<a class="headerlink" href="#attention-drill" title="Permanent link">¶</a></h2>
 <p>For FA1, count the score traffic you avoid. For FA2, draw the query rows each warp owns. For FA3, mark which transfer and matrix products overlap softmax. For FA4, trace tensor memory and the rescaling condition. Compare outputs and gradients on ragged, causal and fully masked rows. Record the fallback path and its share of baseline time.</p>
+<p>Before timing a new implementation, run the CPU references for <a href="32-flashattention-and-io-aware-exact-attention.html#test-the-merge-with-an-empty-tile">an empty tile</a> and <a href="34-cuda-kernels-for-llm-inference.html#a-page-permutation-exposes-an-address-bug">a permuted cache</a>. Reproduce the incorrect local average and the incorrect head selection deliberately. Run the same inputs through the kernel and compare the first divergent row or address.</p>
 <h2 id="common-cuda-implementation-bugs">Common CUDA implementation bugs<a class="headerlink" href="#common-cuda-implementation-bugs" title="Permanent link">¶</a></h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>

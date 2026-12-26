@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/25-production-architecture-capacity-and-reliability.html">
 <meta property="og:title" content="Production Architecture, Capacity, and Reliability"><meta property="og:description" content="Production Architecture, Capacity, and Reliability. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=c6e353d9b760"><script src="assets/site.js?v=ff1ec3ab71f1" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -85,7 +85,7 @@
 <p>At a stable high level, Little's Law relates average in-system concurrency <code>N</code>, arrival rate <code>lambda</code>, and average time in system <code>T</code>:</p>
 <p><code>N = lambda T</code></p>
 <p>It is an accounting identity, not a tail-latency guarantee. Use it to cross-check concurrency and memory, then use replay or a queueing model for variability and percentiles.</p>
-<p>For an illustrative capacity check, suppose a representative replay measures a <strong>mean</strong> time in system of 25 seconds. If the replica could maintain a mean of 200 in-system requests under the SLOs, Little's Law would give <code>lambda = N / T = 8</code> requests per second. The roughly 200-conversation KV estimate alone does not establish that rate: it is a resident-state limit based on a median-sized example, whereas Little's Law uses averages over the same population, including queued work. Measure mean residence, KV lifetime, and compute capacity before using the result as a plan.</p>
+<p>For an illustrative capacity check, suppose a representative replay measures a <strong>mean</strong> time in system of 25 seconds. If the replica could maintain a mean of 200 in-system requests under the SLOs, Little's Law would give <code>lambda = N / T = 8</code> requests per second. Suppose every request waits without KV until admission, then reserves 2,300 tokens through completion. With at most 190 resident, at least ten of the 200 must be waiting on average. At eight arrivals per second that implies at least 1.25 seconds of mean waiting, counting zero waits too. If the proposal also promises a one-second mean queue time, at least one assumption must change.</p>
 <p>For a worker, enforce:</p>
 <p><code>weights + adapters + active KV + reusable KV + workspaces + reserve &lt;= usable memory</code></p>
 <p>Use usable memory after runtime and fragmentation measurements, not device nameplate capacity. For the fleet, include at least one relevant failure or maintenance scenario and the startup delay of replacement capacity.</p>

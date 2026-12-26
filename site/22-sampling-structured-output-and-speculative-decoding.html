@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/22-sampling-structured-output-and-speculative-decoding.html">
 <meta property="og:title" content="Sampling, Structured Output, and Speculative Decoding"><meta property="og:description" content="Sampling, Structured Output, and Speculative Decoding. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=c6e353d9b760"><script src="assets/site.js?v=ff1ec3ab71f1" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -20,7 +20,10 @@
 <li><a href="#structured-and-constrained-decoding">Structured and constrained decoding</a></li>
 <li><a href="#beam-search-best-of-and-branch-state">Beam search, best-of, and branch state</a></li>
 <li><a href="#speculative-decoding">Speculative decoding</a></li>
-<li><a href="#exact-stochastic-verification">Exact stochastic verification</a></li>
+<li><a href="#exact-stochastic-verification">Exact stochastic verification</a><ul>
+<li><a href="#why-a-fresh-target-draw-is-biased">Why a fresh target draw is biased</a></li>
+</ul>
+</li>
 <li><a href="#block-verification-changes-which-prefixes-survive">Block verification changes which prefixes survive</a></li>
 <li><a href="#expected-progress-and-break-even">Expected progress and break-even</a></li>
 <li><a href="#choosing-proposal-length">Choosing proposal length</a></li>
@@ -115,6 +118,32 @@
 <p>Summing accepted mass gives <code>sum_x min(p(x),q(x)) = 1 - TV(p,q)</code>, where <code>TV(p,q) = 0.5*sum_x abs(p(x)-q(x))</code>. Thus one-position acceptance measures overlap with the actual postprocessed target distribution. This identity does not predict a multi-token accepted prefix without the conditional distributions at later histories. It also explains why improving a draft's standalone accuracy need not improve acceptance.</p>
 <p>For target <code>[0.5,0.3,0.2]</code> and proposal <code>[0.2,0.7,0.1]</code>, accepted probability mass is the elementwise minimum <code>[0.2,0.3,0.1]</code>, totaling <code>0.6</code>. Rejection occurs with probability <code>0.4</code>. The positive residual is <code>[0.3,0,0.1]</code>, normalized to <code>[0.75,0,0.25]</code>. Adding the rejected branch's mass back gives exactly the target. The tests enumerate this mass directly, including disjoint support, rather than relying only on a noisy histogram.</p>
 <p>Top-k, top-p, temperature, penalties, and constraints define the target distribution. Applying them differently in draft and verification can be legal if the exact acceptance/correction construction uses the resulting <code>p</code> and <code>q</code>, but it changes acceptance and implementation complexity. An approximation that skips correction must be declared and evaluated as a quality change.</p>
+<h3 id="why-a-fresh-target-draw-is-biased">Why a fresh target draw is biased<a class="headerlink" href="#why-a-fresh-target-draw-is-biased" title="Permanent link">¶</a></h3>
+<p>On rejection, could you simply sample from the target again? Accepted proposals have already filled the entire target mass for the second token. A fresh target draw would give it another <code>0.4 * 0.3 = 0.12</code>. The result would be 42% instead of 30%.</p>
+<p>Enumerate the branches with integer weights summing to ten. For token <code>i</code>, the probability of proposing and accepting it is <code>min(p[i], q[i])</code>. Working in mass avoids dividing by the probability of an impossible proposal.</p>
+<p>Example status: Copy and run. Python 3.12.</p>
+<pre><code class="language-python">from fractions import Fraction as F
+
+def audit(target, draft):
+    assert len(target) == len(draft) and min(target + draft) &gt;= 0
+    assert sum(target) == sum(draft) == 10
+    p = [F(x, 10) for x in target]
+    kept = [min(x, F(y, 10)) for x, y in zip(p, draft)]
+    reject = 1 - sum(kept)
+    if not reject:
+        assert kept == p
+        return kept
+    residual = [max(0, F(x-y, 10)) for x, y in zip(target, draft)]
+    correction = [x / sum(residual) for x in residual]
+    assert [k + reject*r for k, r in zip(kept, correction)] == p
+    return [k + reject*x for k, x in zip(kept, p)]
+
+naive = audit([5, 3, 2], [2, 7, 1])
+assert naive[1] == F(42, 100)
+audit([6, 4], [6, 4])
+audit([0, 10], [10, 0])
+</code></pre>
+<p>The function checks the corrected law and returns the naive law for comparison. Equality needs no correction. With disjoint support every proposal fails and the residual is the whole target. These checks apply at one fixed history. A multi-token block needs a separate argument.</p>
 <h2 id="block-verification-changes-which-prefixes-survive">Block verification changes which prefixes survive<a class="headerlink" href="#block-verification-changes-which-prefixes-survive" title="Permanent link">¶</a></h2>
 <p>Scoring a proposed block in one target pass still leaves a choice about acceptance. <a href="https://arxiv.org/abs/2403.10444">Block Verification</a> uses probabilities along the proposed path to decide how much of it to keep jointly. Here is a two-token example where seeing the second proposal helps decide the first.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
