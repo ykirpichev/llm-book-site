@@ -393,3 +393,45 @@ body:not(.home) .topbar{margin-left:calc(-1 * var(--sidebar))}
 .schedule-label{display:block;font-size:14px;margin-top:15px}
 .prose .readout{margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:560px){.schedule .cell{font-size:11px}.schedule{gap:2px}.explorer{padding:14px}}
+
+/* Agent serving, chapter 55 */
+.agent-lab{background:#eef4ef;color:var(--ink);border:1px solid #cddbd3;border-radius:10px;margin:20px 0 26px;padding:22px;font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.agent-lab button,.agent-lab select{border:1px solid #aac5bc;background:#fff;color:var(--accent);font:600 13px var(--sans);padding:7px 11px;cursor:pointer;border-radius:5px}
+.agent-lab button:hover:not(:disabled),#ag-play{background:var(--accent);color:white}
+.agent-lab button:disabled{opacity:.58;cursor:default}
+.agent-lab input{accent-color:var(--teal);cursor:pointer}
+.ag-top,.ag-player,.ag-policy,.ag-key{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.ag-top{font:12px/1.5 var(--mono)}
+.ag-inputs,.ag-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:16px 0}
+.ag-inputs output{float:right;color:var(--accent);font-weight:650}
+.ag-inputs input{display:block;width:100%;margin:4px 0;height:20px}
+.ag-policy{justify-content:flex-start;gap:8px 24px}
+.ag-totals{grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid #c4d4cd;padding-top:14px;font-size:12px}
+.ag-totals strong{display:block;font-size:clamp(16px,1.65vw,22px);letter-spacing:-.03em;white-space:nowrap}
+.ag-plot{padding:16px;background:#fff;border:1px solid #d3e0da;border-radius:6px}
+.ag-key{justify-content:flex-start;gap:4px 12px;margin:8px 0;font-size:12px}
+.ag-key span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.ag-bars{height:124px;display:flex;align-items:stretch;cursor:crosshair;background:repeating-linear-gradient(0deg,#e3ece7 0 1px,transparent 1px 25%)}
+.ag-bars div{flex:1;display:flex;flex-direction:column-reverse;box-shadow:inset -1px 0 #ffffff80}
+.ag-bars i{box-shadow:inherit}
+.ag-bars .current{outline:2px solid #153238;z-index:1;background:#edf2f0}
+.ag-key span:first-child:before,.ag-bars i:first-child{background:#178075}
+.ag-key span:nth-child(2):before,.ag-bars i:nth-child(2){background:#a2c4ed}
+.ag-key span:nth-child(3):before,.ag-bars i:nth-child(3){background:#d46b31}
+.ag-key span:nth-child(4):before,.ag-bars i:nth-child(4){background:#8661a5}
+.ag-player{margin:14px 0;flex-wrap:nowrap}
+.ag-player input{flex:1;min-width:0}
+.ag-cache{display:flex;background:#eef2f0;height:26px;margin:8px 0;font:12px/26px var(--mono);text-align:center}
+.ag-cache span{background:#b9dfd5;box-shadow:inset -1px 0 #fff;overflow:hidden}
+.ag-cache span:last-child{background:#125951;color:white}
+#ag-detail{font-size:13px;min-height:3em}
+.ag-compare{margin:14px 0 8px}
+.agent-lab summary{color:var(--accent);font-weight:600;cursor:pointer}
+@media(max-width:950px){
+ .ag-inputs{grid-template-columns:1fr;gap:4px}
+ .ag-totals{grid-template-columns:repeat(2,1fr)}
+ .agent-lab,.ag-plot{padding:12px}
+ .agent-lab button{padding:8px 6px;font-size:12px}
+ .ag-player{gap:4px}
+}
+@media print{.agent-lab{display:none}}

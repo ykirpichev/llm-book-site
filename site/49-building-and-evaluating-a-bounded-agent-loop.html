@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/49-building-and-evaluating-a-bounded-agent-loop.html">
 <meta property="og:title" content="Building and Evaluating a Bounded Agent Loop"><meta property="og:description" content="Building and Evaluating a Bounded Agent Loop. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=28440996f5f9"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -24,6 +24,7 @@
 <li><a href="#replace-the-scripted-policy-with-a-learned-policy-and-grade-the-effects">Replace the scripted policy with a learned policy and grade the effects</a></li>
 <li><a href="#memory-is-versioned-evidence-not-an-authority-upgrade">Memory is versioned evidence, not an authority upgrade</a></li>
 <li><a href="#measure-what-compaction-preserves-under-a-shrinking-memory-budget">Measure what compaction preserves under a shrinking memory budget</a></li>
+<li><a href="#can-the-agent-finish-after-compaction">Can the agent finish after compaction?</a></li>
 <li><a href="#evaluate-tasks-trajectories-and-budgets">Evaluate tasks, trajectories, and budgets</a></li>
 <li><a href="#enforce-a-local-tool-boundary-and-test-the-rejecting-layer">Enforce a local tool boundary and test the rejecting layer</a></li>
 <li><a href="#reliability-under-tool-failures">Reliability under tool failures</a></li>
@@ -241,6 +242,61 @@ assert attempts == 2 and drafts == []
   --output output/experiments/my-memory
 </code></pre>
 <p>Read cost at both levels. Truncation may spend little storage but discard a delayed dependency. Structured notes preserve a compact state but require a schema and correct updates. Retrieval reduces selected context while retaining an external history and paying selection cost. The measured elapsed time covers selection and model calls; it is not end-to-end remote retrieval or tool latency. For a natural-language extension, keep the same planted constraints and independent outcome checks, then replace the deterministic summary with a pinned model and include its generation cost and semantic errors.</p>
+<h2 id="can-the-agent-finish-after-compaction">Can the agent finish after compaction?<a class="headerlink" href="#can-the-agent-finish-after-compaction" title="Permanent link">¶</a></h2>
+<p>A documentation agent must prepare a draft in the selected workspace using the latest approved revision. The user first selects blue, then corrects the selection to green. The tool publishes revision 7. Many routine events later, the agent must finish. A summary can mention both colors yet still send the draft to the wrong workspace.</p>
+<p><a href="https://arxiv.org/abs/2611.25673v1">CompAct-Bench</a> starts from successful trajectories, inserts a compression step and measures whether execution still succeeds. The exercise below adapts that question to a deterministic event log. It uses no language model. Begin with the same successful trace, cut it at two points, and replay the unchanged suffix. Keep two records in each compacted prefix. Routine messages carry no task state.</p>
+<p>Example status: Copy and run. Python 3.12.</p>
+<pre><code class="language-python">history = [(&quot;space&quot;, &quot;blue&quot;), (&quot;revision&quot;, 7), (&quot;space&quot;, &quot;green&quot;)]
+history += [(&quot;log&quot;, i) for i in range(9)]
+
+def continue_task(records):
+    state = dict(records)  # later observations replace earlier ones
+    return state.get(&quot;space&quot;), state.get(&quot;revision&quot;)
+
+def compact(prefix, policy):
+    if policy == &quot;recent&quot;:
+        return prefix[-2:]
+    updates = [row for row in prefix if row[0] != &quot;log&quot;]
+    if policy == &quot;first&quot;:
+        return updates[:2]
+    return list(dict(updates).items())
+
+expected = (&quot;green&quot;, 7)
+assert continue_task(history) == expected
+for cut in (2, 10):
+    for policy in (&quot;recent&quot;, &quot;first&quot;, &quot;latest&quot;):
+        saved = compact(history[:cut], policy)
+        assert len(saved) == 2
+        result = continue_task(saved + history[cut:])
+        print(cut, policy, result, result == expected)
+</code></pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Cut after record</th>
+<th>Last two records</th>
+<th>First two updates</th>
+<th>Latest per field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Green, 7</td>
+<td>Green, 7</td>
+<td>Green, 7</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Both missing</td>
+<td>Blue, 7</td>
+<td>Green, 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the early cut, the correction is still ahead. At the late cut, recency drops both required facts. The first two updates retain a plausible but stale destination. A completeness check would accept both fields. Only the comparison with the requested destination catches the stale draft.</p>
+<p><strong>Change the experiment.</strong> Replace nine routine events with ninety and move the late cut to 91. Then place another correction immediately after the cut. Does success at that boundary establish that the saved destination was right? Inspect the retained record before replay. A later observation can repair a bad summary.</p>
+<p>The fixture assumes trusted, ordered updates and a fixed schema. Real executors must recheck current authority before any effect. A two-record budget does not equalize model tokens. For an adoption decision use <a href="59-from-research-result-to-production-decision.html#score-a-compactor-on-the-rest-of-the-task">the paired continuation protocol</a>.</p>
 <h2 id="evaluate-tasks-trajectories-and-budgets">Evaluate tasks, trajectories, and budgets<a class="headerlink" href="#evaluate-tasks-trajectories-and-budgets" title="Permanent link">¶</a></h2>
 <p>Define success using the environment's final state: the correct draft exists, tests pass without unauthorized edits, or the requested information is supported. A final message saying “done” is not an oracle. Keep forbidden effects, data disclosure, and task completion as separate metrics; blanket refusal should not win the benchmark.</p>
 <p>Use a development set to improve prompts/tools and an untouched test set for acceptance. Fix or record model version, harness, tool schemas, dataset/environment snapshot, sampling, budgets, retry policy, and evaluator. Repeat stochastic runs and report variance and success per task slice. <a href="https://arxiv.org/abs/2506.07982">τ²-Bench</a> is an example of evaluating interaction in an environment with both agent and user control, rather than scoring only a static answer.</p>

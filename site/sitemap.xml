@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/introduction.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-01.html</loc>
@@ -95,11 +95,11 @@
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/20-kv-cache-paging-and-prefix-reuse.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/21-scheduling-batching-and-admission-control.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/22-sampling-structured-output-and-speculative-decoding.html</loc>
@@ -220,7 +220,7 @@
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/49-building-and-evaluating-a-bounded-agent-loop.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/50-exact-streaming-queries-and-time-windows.html</loc>
@@ -247,7 +247,7 @@
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/55-serving-attention-and-memory-hierarchies.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/56-multimodal-representations-images-video-and-speech.html</loc>
@@ -259,11 +259,11 @@
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/58-multimodal-and-tool-using-systems.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/59-from-research-result-to-production-decision.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-08.html</loc>

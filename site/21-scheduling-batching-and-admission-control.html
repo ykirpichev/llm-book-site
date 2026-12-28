@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/21-scheduling-batching-and-admission-control.html">
 <meta property="og:title" content="Scheduling, Batching, and Admission Control"><meta property="og:description" content="Scheduling, Batching, and Admission Control. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=28440996f5f9"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -21,6 +21,7 @@
 <li><a href="#phase-mixing-and-chunked-prefill">Phase mixing and chunked prefill</a></li>
 <li><a href="#fairness-and-priorities">Fairness and priorities</a></li>
 <li><a href="#admission-control">Admission control</a></li>
+<li><a href="#count-sessions-that-are-waiting-for-tools">Count sessions that are waiting for tools</a></li>
 <li><a href="#cancellation-and-backpressure">Cancellation and backpressure</a></li>
 <li><a href="#executable-scheduling-and-ownership-traces">Executable scheduling and ownership traces</a></li>
 <li><a href="#overload-and-headroom">Overload and headroom</a></li>
@@ -96,6 +97,11 @@
 </ul>
 <p>Possible outcomes are admit, defer, route, downgrade under an explicit policy, truncate if the API allows it, or reject quickly with a retry signal. Do not admit unlimited work into an invisible queue. An honest overload response protects existing requests and gives upstream systems a chance to shed or reroute load.</p>
 <p>Reserve memory for at least the next scheduling horizon. Reserving maximum output for every request wastes capacity; reserving nothing risks mid-generation failure. A probabilistic growth model can improve utilization, but keep a hard safety reserve and define what happens when predictions are wrong.</p>
+<h2 id="count-sessions-that-are-waiting-for-tools">Count sessions that are waiting for tools<a class="headerlink" href="#count-sessions-that-are-waiting-for-tools" title="Permanent link">¶</a></h2>
+<p>A worker sees four calls ready to run and twelve more agents waiting on tools. At 2,048 retained tokens each, those sixteen sessions already occupy 4 GiB at 128 KiB per token. If every session grows by 512 tokens before any session ends, preserving every prefix needs another GiB. Counting only runnable calls predicts just 1 GiB of current state.</p>
+<p>When the pool fills, agent A may evict B just before B returns. Rebuilding B takes time and may evict C. A short benchmark that ends before the first eviction can miss the entire sequence. <a href="https://arxiv.org/abs/2612.29390v2">Prefix-Cache Thrashing</a> analyzes this risk under Poisson session arrivals, bounded turn counts, greedy first-come service and least-recently-used eviction of whole private contexts. In that model, increasing finite capacity can delay the loss of reuse even though the long-run stability boundary is the recompute-everything boundary. A batched engine with shared blocks needs its own analysis.</p>
+<p>Try two separate limits. Bound the number of admitted sessions, counting tool waits, and limit work dispatched per iteration for token cadence. Reserve growth explicitly if a session needs guaranteed residency. A cap alone cannot guarantee that heterogeneous contexts fit. For a session waiting outside the cap, start the user clock at arrival. Track unfinished sessions, expirations and time waiting for admission alongside successful latency.</p>
+<p><strong>Decision drill.</strong> In the <a href="55-serving-attention-and-memory-hierarchies.html#agent-serving-simulator">eight-turn experiment</a>, compare caps of two and four at 2 GiB. Predict which wins on cache hits and which finishes the burst first. Then increase tool wait without changing the arrivals. An idle worker cannot use the prefix of a session whose tool has yet to return.</p>
 <h2 id="cancellation-and-backpressure">Cancellation and backpressure<a class="headerlink" href="#cancellation-and-backpressure" title="Permanent link">¶</a></h2>
 <p>Cancellation is a capacity feature. Propagate it from disconnected client to gateway, queue, scheduler, worker, and KV allocator. If a kernel cannot be interrupted, mark the request and release resources at the next safe boundary. Avoid publishing unaccepted speculative state or streaming tokens after cancellation.</p>
 <p>A slow client can make stream buffers grow while the GPU continues generation. Set bounded buffers and a policy: pause the request, reduce its scheduling share, spill within limits, or cancel. Paused requests still occupy KV memory, so waiting indefinitely is not free.</p>

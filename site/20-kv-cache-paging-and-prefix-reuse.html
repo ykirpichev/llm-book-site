@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/20-kv-cache-paging-and-prefix-reuse.html">
 <meta property="og:title" content="KV Cache, Paging, and Prefix Reuse"><meta property="og:description" content="KV Cache, Paging, and Prefix Reuse. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=28440996f5f9"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -25,6 +25,7 @@
 <li><a href="#prefix-cache-identity">Prefix cache identity</a></li>
 <li><a href="#lookup-structures-and-partial-hits">Lookup structures and partial hits</a></li>
 <li><a href="#eviction-as-value-density">Eviction as value density</a></li>
+<li><a href="#did-the-agent-edit-the-prefix-or-lose-its-pages">Did the agent edit the prefix or lose its pages?</a></li>
 <li><a href="#routing-and-cache-locality">Routing and cache locality</a></li>
 <li><a href="#offload-and-migration">Offload and migration</a></li>
 <li><a href="#security-and-side-channels">Security and side channels</a></li>
@@ -114,6 +115,46 @@
 <p>Least-recently-used eviction is a baseline, not a universal optimum. The value of an entry depends on expected reuse probability, recomputation cost, bytes, transfer locality, and the opportunity cost of displacing active KV.</p>
 <p>A practical priority score may increase with saved prefill time and recent or known future reuse, and decrease with bytes and memory pressure. Pinning known system prompts can help, but permanent pins can crowd out active requests. Set budgets by cache class and expose why an entry survived or was evicted.</p>
 <p>Prefix caching competes with decode capacity. Under pressure, retaining a reusable prefix may force rejection of a live request or reduce batch size. Admission and eviction need one memory objective, not separate local heuristics.</p>
+<h2 id="did-the-agent-edit-the-prefix-or-lose-its-pages">Did the agent edit the prefix or lose its pages?<a class="headerlink" href="#did-the-agent-edit-the-prefix-or-lose-its-pages" title="Permanent link">¶</a></h2>
+<p>An agent sends a 4,096-token prompt, waits for a tool, then sends 4,608 tokens. The worker processes 3,584 prompt tokens on the second call. Would a larger cache help? The hit counter cannot tell you.</p>
+<p>Measure three lengths after checking model, position, adapter and tenant compatibility. Let <code>P</code> be the old prompt length, <code>M</code> the longest identical token prefix, and <code>H</code> the number of its tokens actually reused. For this example, use aligned blocks, a growing prompt, and a worker that reuses every compatible resident block. Ignore the generated suffix in both measurements.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>What changed</th>
+<th>M</th>
+<th>H</th>
+<th>Lost to edits</th>
+<th>Lost to eviction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A timestamp changed after token 1,024</td>
+<td>1,024</td>
+<td>1,024</td>
+<td>3,072</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Only the first quarter stayed resident</td>
+<td>4,096</td>
+<td>1,024</td>
+<td>0</td>
+<td>3,072</td>
+</tr>
+<tr>
+<td>Both causes occurred</td>
+<td>3,072</td>
+<td>1,024</td>
+<td>1,024</td>
+<td>2,048</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row costs the same <code>512 + (P - M) + (M - H)</code> prefill tokens. In the third row, perfect residency can save at most 2,048. Charge the rewritten suffix first so a missing block in that suffix never counts twice. For a general engine, split <code>M - H</code> further into block rounding, routing, eviction and other reuse restrictions using the lookup trace. If compaction shortens the prompt, compute work directly as new length minus H. Deleted tokens cost no prefill.</p>
+<p><a href="https://arxiv.org/abs/2612.11419v2">Residency Is Not Enough</a> distinguishes these mechanisms in agent traces. To test your own harness, replay the same serialized inputs first with enough space to keep every prefix and then with the deployed budget. Compare exact token IDs in a controlled test. Keep production telemetry to lengths, reason codes and scoped identifiers.</p>
+<p><strong>Try it.</strong> In the <a href="55-serving-attention-and-memory-hierarchies.html#agent-serving-simulator">agent serving simulator</a>, use eight agents and 8 GiB with 512 new tokens per turn. Enable history rewrites. Why does the prefill count rise even though no agent is evicted? <a href="58-multimodal-and-tool-using-systems.html#keep-the-stable-prefix-stable">Chapter 58</a> changes the prompt layout.</p>
 <h2 id="routing-and-cache-locality">Routing and cache locality<a class="headerlink" href="#routing-and-cache-locality" title="Permanent link">¶</a></h2>
 <p>In a replicated fleet, the router chooses between queue delay and cached state. Define an estimated completion score such as:</p>
 <p><code>cost = queue_time + transfer_time + uncached_prefill_time + policy_penalty</code></p>

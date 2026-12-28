@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/55-serving-attention-and-memory-hierarchies.html">
 <meta property="og:title" content="Serving, Attention, and Memory Hierarchies"><meta property="og:description" content="Serving, Attention, and Memory Hierarchies. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=e2ab413b9f2c"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=28440996f5f9"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script><script src="assets/agent-serving.js?v=174b9e5ea639" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
@@ -27,6 +27,11 @@
 <li><a href="#worked-admission-ledger-count-the-complete-worker">Worked admission ledger: count the complete worker</a></li>
 <li><a href="#runnable-load-experiment-admission-is-not-useful-throughput">Runnable load experiment: admission is not useful throughput</a></li>
 <li><a href="#from-simulation-to-a-measured-gpu-serving-run">From simulation to a measured GPU serving run</a></li>
+<li><a href="#agent-serving-simulator">Agent serving simulator</a><ul>
+<li><a href="#follow-the-first-eviction">Follow the first eviction</a></li>
+<li><a href="#compare-the-same-eight-arrivals">Compare the same eight arrivals</a></li>
+</ul>
+</li>
 <li><a href="#long-context-memory-is-becoming-hierarchical">Long-context memory is becoming hierarchical</a></li>
 <li><a href="#design-exercises">Design Exercises</a></li>
 <li><a href="#worked-solutions">Worked Solutions</a></li>
@@ -236,6 +241,84 @@
 <p>The companion <code>docs/gpu-serving-benchmark.md</code> provides the setup and evidence checklist. Pin the model and tokenizer to immutable revisions, record the exact engine build and resolved server configuration, and disable prefix caching for this baseline. The runner records the local NVIDIA inventory, workload and harness hashes, request outcomes and separate repeat summaries. Operator-supplied configuration still needs to be checked against the server startup log; a device inventory alone does not establish which GPU executed a request.</p>
 <p>Completion throughput and successful output-token throughput use the entire repeat wall time, including failures and final drain. Successful-response latency percentiles are labeled as such; HTTP errors, timeouts and invalid responses remain in the attempted-request denominator. The declared five-second completion threshold produces latency-qualified throughput, not quality-qualified goodput. Model loading and warmup are excluded. Non-streaming HTTP responses cannot establish first-token latency or inter-token gaps, and the socket-inactivity timeout is not an end-to-end deadline. With only 120 requests per repeat, the p99 estimate also has very little tail evidence.</p>
 <p><strong>Evidence status:</strong> this harness has CPU contract tests, but no measured GPU run is recorded for this addition. The development host has no NVIDIA runtime. Do not fill a performance table from the simulation, a dry-run plan or passing client tests. Publish hardware results only with the raw request records, server configuration and logs, model revisions, failures and repeated-run variation. Quality, cold-start readiness and streaming latency remain separate acceptance checks.</p>
+<h2 id="agent-serving-simulator">Agent serving simulator<a class="headerlink" href="#agent-serving-simulator" title="Permanent link">¶</a></h2>
+<p><strong>Why can four active agents finish sooner than two, even when two never lose a cached token?</strong> Start with eight agents, 200 ms of tool time, 512 new tokens per turn and a 2 GiB KV pool. In the web reader, select <strong>First eviction</strong> and advance one call. Then compare four active sessions with two. The following trace also works on paper.</p>
+<h3 id="follow-the-first-eviction">Follow the first eviction<a class="headerlink" href="#follow-the-first-eviction" title="Permanent link">¶</a></h3>
+<p>Eight agents arrive at time zero. Each makes eight calls. The first prompt is 1,024 tokens. Each return appends 512 tokens, including prior output and the tool result. We cache only the processed prompt and charge a fixed 20 ms for the response. The worker can prefill 16 tokens per millisecond. These are invented rates for a scheduling exercise.</p>
+<p>The worker serves one ready call at a time, earliest ready first, breaking ties by agent number. A tool starts on completion and runs independently. An agent keeps its admission slot during the wait. After the eighth call its pages and slot are released immediately. The next waiting agent can then enter. Only admission, tool waits and worker service consume time in this model.</p>
+<p>At 128 KiB per token the 2 GiB pool holds 16,384 tokens. During a call, grow its own entry and evict other agents in order of least recent service until the new prompt fits. Keep or drop each private entry as a whole. The strip in the reader shows the pool before releasing a finished session.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What happens</th>
+<th>Worker time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24</td>
+<td>Eight entries of 2,048 tokens now fill the pool.</td>
+<td>20 + 512/16 = 52 ms</td>
+</tr>
+<tr>
+<td>25</td>
+<td>A1 grows to 2,560 tokens. Evict A2 to make room.</td>
+<td>52 ms</td>
+</tr>
+<tr>
+<td>26</td>
+<td>A2 needs all 2,560 tokens processed again, including 2,048 replayed tokens. Evict A3.</td>
+<td>20 + 2,560/16 = 180 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Call 25 still looks fast. The next agent pays the cost. A2 waits 164 ms for the worker, so its turn takes 344 ms after the tool returns. The tool's own 200 ms also counts toward session time.</p>
+<h3 id="compare-the-same-eight-arrivals">Compare the same eight arrivals<a class="headerlink" href="#compare-the-same-eight-arrivals" title="Permanent link">¶</a></h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>KV pool and admission</th>
+<th>Evictions</th>
+<th>Replayed tokens</th>
+<th>p95 admission wait</th>
+<th>p95 session time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 GiB, all eight</td>
+<td>37</td>
+<td>112,640</td>
+<td>0</td>
+<td>10.624 s</td>
+</tr>
+<tr>
+<td>2 GiB, cap four</td>
+<td>2</td>
+<td>8,192</td>
+<td>2.396 s</td>
+<td>4.624 s</td>
+</tr>
+<tr>
+<td>2 GiB, cap two</td>
+<td>0</td>
+<td>0</td>
+<td>5.680 s</td>
+<td>7.528 s</td>
+</tr>
+<tr>
+<td>8 GiB, all eight</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>3.584 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two-session cap eliminates replay but often leaves both agents waiting on tools. Four sessions keep the worker busier. At this sample size the nearest-rank session p95 is the slowest of eight. It includes time outside the cap. Turn p95 instead measures ready-to-complete time across 64 calls. Neither statistic estimates a production tail from eight users.</p>
+<p><strong>Separate edits from eviction.</strong> Keep 8 GiB and admit all eight. On turns four and seven change the first token after the initial 256 stable tokens. The previous lengths are 2,048 and 3,584. The edit costs <code>8 × ((2048 - 256) + (3584 - 256)) = 40,960</code> replayed tokens with zero evictions. Adding these to the 36,864 new tokens gives 77,824 prefill tokens. If both causes apply, the <a href="20-kv-cache-paging-and-prefix-reuse.html#did-the-agent-edit-the-prefix-or-lose-its-pages">prefix accounting rule</a> counts only still-matching tokens as eviction losses.</p>
+<p>This finite burst always drains. It illustrates a chain of misses and cannot establish the <a href="21-scheduling-batching-and-admission-control.html#count-sessions-that-are-waiting-for-tools">long-run stability result</a>. To validate a cap, replay sustained arrivals and real tool gaps with the deployed batching and paging policies. Compare at fixed offered load and include sessions that never finish.</p>
 <h2 id="long-context-memory-is-becoming-hierarchical">Long-context memory is becoming hierarchical<a class="headerlink" href="#long-context-memory-is-becoming-hierarchical" title="Permanent link">¶</a></h2>
 <p>Chapter 43 asks when an SSD read can finish before attention consumes it. The <a href="https://arxiv.org/html/2612.09588v1">MFlashKV evaluation, section 8</a> also illustrates why that answer depends on the decoding policy. The authors replayed recorded agent sessions and simulated speculative acceptance with probability 0.8 per proposed token until rejection in their end-to-end comparison. That controls one variable across storage systems. It leaves open how a particular drafter interacts with the storage tier.</p>
 <p>For a deployment test, hold request arrivals and the model fixed. First replay identical block selections to isolate the storage path. Then enable the real drafter. Report SSD misses per committed token, the time waiting for the last required block, and p99 token gaps. A faster drafter may shorten the interval available to hide an unchanged read.</p>
