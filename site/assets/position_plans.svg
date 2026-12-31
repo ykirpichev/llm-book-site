@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="253" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 253" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>FOUR POSITION STRATEGIES / SAME TWO-LAYER DEPTH</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="253"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-253)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="253" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="202" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="240" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,480) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="221" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,442) scale(1,-1)">FOUR POSITION STRATEGIES / SAME TWO-LAYER DEPTH</text>
+			<rect x="18" y="209" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="130.1146240234375" y="191" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,382) scale(1,-1)">Layer 1</text>
+			<text x="291.1146240234375" y="191" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,382) scale(1,-1)">Layer 2</text>
+			<text x="18" y="161" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,322) scale(1,-1)">RoPE</text>
+			<rect x="85" y="152" width="120" height="25" rx="4" ry="4" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="131.77685546875" y="161" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,322) scale(1,-1)">Rotate</text>
+			<rect x="246" y="152" width="120" height="25" rx="4" ry="4" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="292.77685546875" y="161" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,322) scale(1,-1)">Rotate</text>
+			<path d="M 208,164 L 242,164 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="242 164, 237.6121 166.3971, 237.6121 161.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="18" y="125" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,250) scale(1,-1)">YaRN</text>
+			<rect x="85" y="116" width="120" height="25" rx="4" ry="4" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="114.299560546875" y="125" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,250) scale(1,-1)">Scaled rotation</text>
+			<rect x="246" y="116" width="120" height="25" rx="4" ry="4" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="275.299560546875" y="125" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,250) scale(1,-1)">Scaled rotation</text>
+			<path d="M 208,128 L 242,128 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="242 128, 237.6121 130.3971, 237.6121 125.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="18" y="89" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,178) scale(1,-1)">NoPE</text>
+			<rect x="85" y="80" width="120" height="25" rx="4" ry="4" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="122.3367919921875" y="89" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,178) scale(1,-1)">No rotation</text>
+			<rect x="246" y="80" width="120" height="25" rx="4" ry="4" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="283.3367919921875" y="89" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,178) scale(1,-1)">No rotation</text>
+			<path d="M 208,92 L 242,92 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="242 92, 237.6121 94.39713, 237.6121 89.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="18" y="53" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,106) scale(1,-1)">Hybrid</text>
+			<rect x="85" y="44" width="120" height="25" rx="4" ry="4" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="131.77685546875" y="53" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,106) scale(1,-1)">Rotate</text>
+			<rect x="246" y="44" width="120" height="25" rx="4" ry="4" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="283.3367919921875" y="53" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,106) scale(1,-1)">No rotation</text>
+			<path d="M 208,56 L 242,56 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="242 56, 237.6121 58.39713, 237.6121 53.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Every layer keeps the causal mask. Each arrow carries the updated residual stream.</text>
+		</g>
+	</g>
+</svg>

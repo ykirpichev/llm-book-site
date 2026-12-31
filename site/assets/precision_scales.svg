@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="246" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 246" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>SCALE OWNERSHIP / A ROW OF 64 ACTIVATIONS</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="246"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-246)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="246" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="195" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="233" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,466) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="214" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,428) scale(1,-1)">SCALE OWNERSHIP / A ROW OF 64 ACTIVATIONS</text>
+			<rect x="18" y="202" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="16" y="173" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,346) scale(1,-1)">FP8</text>
+			<rect x="78.0" y="167" width="333.0" height="21" rx="2" ry="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="230.7109375" y="175" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,350) scale(1,-1)">Scale 1</text>
+			<text x="78" y="154" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,308) scale(1,-1)">One FP32 scale for the tensor</text>
+			<text x="16" y="120" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,240) scale(1,-1)">MXFP8</text>
+			<rect x="78.0" y="114" width="165.0" height="21" rx="2" ry="2" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="146.7109375" y="122" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,244) scale(1,-1)">Scale 1</text>
+			<rect x="246.0" y="114" width="165.0" height="21" rx="2" ry="2" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="314.7109375" y="122" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,244) scale(1,-1)">Scale 2</text>
+			<text x="78" y="101" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,202) scale(1,-1)">32 codes per E8M0 scale</text>
+			<text x="16" y="67" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,134) scale(1,-1)">NVFP4</text>
+			<rect x="78.0" y="61" width="81.0" height="21" rx="2" ry="2" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="104.7109375" y="69" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,138) scale(1,-1)">Scale 1</text>
+			<rect x="162.0" y="61" width="81.0" height="21" rx="2" ry="2" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="188.7109375" y="69" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,138) scale(1,-1)">Scale 2</text>
+			<rect x="246.0" y="61" width="81.0" height="21" rx="2" ry="2" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="272.7109375" y="69" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,138) scale(1,-1)">Scale 3</text>
+			<rect x="330.0" y="61" width="81.0" height="21" rx="2" ry="2" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="356.7109375" y="69" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,138) scale(1,-1)">Scale 4</text>
+			<text x="78" y="48" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,96) scale(1,-1)">16 codes per E4M3 scale, plus a tensor scale</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Each row spans 64 activation values. The widths count elements, not storage bytes.</text>
+		</g>
+	</g>
+</svg>

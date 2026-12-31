@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="236" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 236" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>MIXED PRECISION / ONE OPTIMIZER UPDATE</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="236"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-236)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="236" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="185" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="223" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,446) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="204" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,408) scale(1,-1)">MIXED PRECISION / ONE OPTIMIZER UPDATE</text>
+			<rect x="18" y="192" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="16" y="151" width="114" height="30" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="44.881249999999994" y="163.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,326) scale(1,-1)">FP32 weights</text>
+			<rect x="158" y="151" width="114" height="30" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="189.33046875" y="163.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,326) scale(1,-1)">BF16 GEMM</text>
+			<rect x="300" y="151" width="114" height="30" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="336.456640625" y="163.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,326) scale(1,-1)">FP32 loss</text>
+			<path d="M 130,166 L 157,166 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="157 166, 152.6121 168.3971, 152.6121 163.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 272,166 L 299,166 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="299 166, 294.6121 168.3971, 294.6121 163.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 357,151 L 357,105 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="357 105, 359.3971 109.3879, 354.6029 109.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="259.7421875" y="127" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,254) scale(1,-1)">Backward per microbatch</text>
+			<rect x="300" y="74" width="114" height="30" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="332.0587890625" y="86.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,172) scale(1,-1)">Accumulate</text>
+			<rect x="158" y="74" width="114" height="30" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="183.946484375" y="86.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,172) scale(1,-1)">Check and clip</text>
+			<rect x="16" y="74" width="114" height="30" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="46.352929687499994" y="86.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,172) scale(1,-1)">AdamW step</text>
+			<path d="M 300,89 L 273,89 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="273 89, 277.3879 86.60287, 277.3879 91.39713" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 158,89 L 131,89 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="131 89, 135.3879 86.60287, 135.3879 91.39713" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 73,104 L 73,150 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="73 150, 70.60287 145.6121, 75.39713 145.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="82" y="126" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,252) scale(1,-1)">Next update</text>
+			<text x="18" y="27" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">FP16 variant: scale the loss before backward. Unscale once before checking and clipping.</text>
+			<text x="18" y="15" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">The optimizer advances once per successful effective batch.</text>
+		</g>
+	</g>
+</svg>

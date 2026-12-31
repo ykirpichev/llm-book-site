@@ -1,6 +1,44 @@
 /* Progressive enhancement: reading and chapter navigation work without JavaScript. */
 (() => {
   document.querySelectorAll('.activity-kind').forEach(label => { label.hidden = false; });
+  // Keep a readable scale for dense diagrams, with an overview on narrow screens.
+  const visualObserver = new ResizeObserver(entries => {
+    for (const {target} of entries) {
+      const tools = target.nextElementSibling;
+      if (target.matches('.figure-scroll')) {
+        const toggle = tools.querySelector('button');
+        const fits = target.clientWidth - 2 * parseFloat(getComputedStyle(target).paddingLeft) >= 680;
+        toggle.hidden = fits;
+        if (fits) target.classList.add('overview');
+        toggle.textContent = target.classList.contains('overview') ? 'Enlarge labels' : 'Fit diagram';
+      } else {
+        tools.hidden = target.scrollWidth <= target.clientWidth + 1;
+      }
+    }
+  });
+  document.querySelectorAll('.figure-scroll,.table-scroll,.equation-expression').forEach(region => {
+    const tool = document.createElement('div');
+    if (region.matches('.figure-scroll')) {
+      region.classList.add('overview');
+      const link = region.nextElementSibling;
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.hidden = true;
+      toggle.onclick = () => {
+        const fit = region.classList.toggle('overview');
+        region.scrollLeft = 0;
+        toggle.textContent = fit ? 'Enlarge labels' : 'Fit diagram';
+      };
+      tool.className = 'visual-tools';
+      tool.append(toggle, link);
+    } else {
+      tool.className = 'scroll-tip';
+      tool.hidden = true;
+      tool.textContent = region.matches('.table-scroll') ? 'Scroll sideways for more columns ↔' : 'Scroll sideways for the full equation ↔';
+    }
+    region.after(tool);
+    visualObserver.observe(region);
+  });
   const filters = document.querySelector('.filters');
   if (filters) {
     filters.hidden = false;

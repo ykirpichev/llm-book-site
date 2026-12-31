@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="261" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 261" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>TWO QUESTIONS / WHAT STAYS FIXED?</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="261"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-261)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="261" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="210" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="248" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,496) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="229" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,458) scale(1,-1)">TWO QUESTIONS / WHAT STAYS FIXED?</text>
+			<rect x="18" y="217" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="17" y="201" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,402) scale(1,-1)">Training</text>
+			<rect x="17" y="158" width="185" height="29" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="60.098828125" y="169.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,339) scale(1,-1)">Same initial parameters</text>
+			<path d="M 60,158 L 60,135 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="60 135, 62.39713 139.3879, 57.60287 139.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="17" y="105" width="87" height="29" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="49.740625" y="116.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,233) scale(1,-1)">BF16</text>
+			<path d="M 60,105 L 60,82 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="60 82, 62.39713 86.38791, 57.60287 86.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 158,158 L 158,135 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="158 135, 160.3971 139.3879, 155.6029 139.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="115" y="105" width="87" height="29" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="137.23046875" y="116.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,233) scale(1,-1)">Candidate</text>
+			<path d="M 158,105 L 158,82 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="158 82, 160.3971 86.38791, 155.6029 86.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="17" y="52" width="185" height="29" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="55.4689453125" y="63.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,127) scale(1,-1)">Common BF16 evaluation</text>
+			<text x="223" y="201" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,402) scale(1,-1)">Inference</text>
+			<rect x="223" y="158" width="185" height="29" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="268.07109375" y="169.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,339) scale(1,-1)">One frozen checkpoint</text>
+			<path d="M 266,158 L 266,135 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="266 135, 268.3971 139.3879, 263.6029 139.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="223" y="105" width="87" height="29" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="255.740625" y="116.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,233) scale(1,-1)">BF16</text>
+			<path d="M 266,105 L 266,82 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="266 82, 268.3971 86.38791, 263.6029 86.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 364,158 L 364,135 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="364 135, 366.3971 139.3879, 361.6029 139.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="321" y="105" width="87" height="29" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="343.23046875" y="116.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,233) scale(1,-1)">Candidate</text>
+			<path d="M 364,105 L 364,82 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="364 82, 366.3971 86.38791, 361.6029 86.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="223" y="52" width="185" height="29" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="255.1052734375" y="63.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,127) scale(1,-1)">Compare cached predictions</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Time the middle row. Grade outside the timer. Each host supplies its own BF16 control.</text>
+		</g>
+	</g>
+</svg>

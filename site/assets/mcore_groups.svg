@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="262" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 262" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>MEGATRON CORE / FOUR RANKS, TWO COPIES OF EACH EXPERT</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="262"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-262)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="262" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="211" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="249" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,498) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="230" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,460) scale(1,-1)">MEGATRON CORE / FOUR RANKS, TWO COPIES OF EACH EXPERT</text>
+			<rect x="18" y="218" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="17" y="200" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,400) scale(1,-1)">One attention data group spans all four ranks</text>
+			<rect x="16" y="150" width="91" height="27" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="34.8203125" y="160.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,321) scale(1,-1)">Rank 0 / 2 seq</text>
+			<path d="M 61,149 L 61,126 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="61 126, 63.39713 130.3879, 58.60287 130.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="16" y="98" width="91" height="27" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="44.1384765625" y="108.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,217) scale(1,-1)">E0 to E3</text>
+			<path d="M 20,90 L 101,90 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<rect x="118" y="150" width="91" height="27" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="136.8203125" y="160.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,321) scale(1,-1)">Rank 1 / 2 seq</text>
+			<path d="M 163,149 L 163,126 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="163 126, 165.3971 130.3879, 160.6029 130.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="118" y="98" width="91" height="27" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="146.1384765625" y="108.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,217) scale(1,-1)">E4 to E7</text>
+			<path d="M 122,90 L 203,90 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<rect x="220" y="150" width="91" height="27" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="238.8203125" y="160.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,321) scale(1,-1)">Rank 2 / 2 seq</text>
+			<path d="M 265,149 L 265,126 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="265 126, 267.3971 130.3879, 262.6029 130.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="220" y="98" width="91" height="27" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="248.1384765625" y="108.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,217) scale(1,-1)">E0 to E3</text>
+			<path d="M 224,90 L 305,90 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<rect x="322" y="150" width="91" height="27" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="340.8203125" y="160.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,321) scale(1,-1)">Rank 3 / 2 seq</text>
+			<path d="M 367,149 L 367,126 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="367 126, 369.3971 130.3879, 364.6029 130.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="322" y="98" width="91" height="27" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="350.1384765625" y="108.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,217) scale(1,-1)">E4 to E7</text>
+			<path d="M 326,90 L 407,90 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="88.861572265625" y="71" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,142) scale(1,-1)">EP group A</text>
+			<path d="M 107,112 L 117,112 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="117 112, 112.6121 114.3971, 112.6121 109.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 117,104 L 107,104 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="107 104, 111.3879 101.6029, 111.3879 106.3971" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="292.861572265625" y="71" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,142) scale(1,-1)">EP group B</text>
+			<path d="M 311,112 L 321,112 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="321 112, 316.6121 114.3971, 316.6121 109.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 321,104 L 311,104 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="311 104, 315.3879 101.6029, 315.3879 106.3971" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="115.33666992187499" y="47" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,94) scale(1,-1)">Expert gradient pairs       0 with 2       /       1 with 3</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">EP = 2. Dispatch stays inside each pair. Matching expert replicas synchronize across pairs.</text>
+		</g>
+	</g>
+</svg>

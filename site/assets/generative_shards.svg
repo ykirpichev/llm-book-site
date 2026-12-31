@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="238" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 238" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>LAYER SHARDING / ONE PREFILL CHUNK ON FOUR DEVICES</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="238"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-238)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="238" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="187" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="225" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,450) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="206" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,412) scale(1,-1)">LAYER SHARDING / ONE PREFILL CHUNK ON FOUR DEVICES</text>
+			<rect x="18" y="194" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="45.245849609375" y="174" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">GPU 0</text>
+			<rect x="13" y="117" width="90" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="33.54296875" y="141.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,282) scale(1,-1)">Layers 0 to 6</text>
+			<text x="38.43359375" y="129.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,258) scale(1,-1)">2,048 rows</text>
+			<rect x="13" y="55" width="90" height="38" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="40.884765625" y="77.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,154) scale(1,-1)">Local KV</text>
+			<text x="36.880859375" y="65.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,130) scale(1,-1)">7 GiB at 1M</text>
+			<path d="M 58,93 L 58,117 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 104,138 L 116,138 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="116 138, 111.6121 140.3971, 111.6121 135.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="149.245849609375" y="174" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">GPU 1</text>
+			<rect x="117" y="117" width="90" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="135.318359375" y="141.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,282) scale(1,-1)">Layers 7 to 13</text>
+			<text x="142.43359375" y="129.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,258) scale(1,-1)">2,048 rows</text>
+			<rect x="117" y="55" width="90" height="38" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="144.884765625" y="77.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,154) scale(1,-1)">Local KV</text>
+			<text x="140.880859375" y="65.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,130) scale(1,-1)">7 GiB at 1M</text>
+			<path d="M 162,93 L 162,117 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 208,138 L 220,138 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="220 138, 215.6121 140.3971, 215.6121 135.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="253.245849609375" y="174" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">GPU 2</text>
+			<rect x="221" y="117" width="90" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="237.09375" y="141.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,282) scale(1,-1)">Layers 14 to 20</text>
+			<text x="246.43359375" y="129.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,258) scale(1,-1)">2,048 rows</text>
+			<rect x="221" y="55" width="90" height="38" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="248.884765625" y="77.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,154) scale(1,-1)">Local KV</text>
+			<text x="244.880859375" y="65.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,130) scale(1,-1)">7 GiB at 1M</text>
+			<path d="M 266,93 L 266,117 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 312,138 L 324,138 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="324 138, 319.6121 140.3971, 319.6121 135.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="357.245849609375" y="174" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">GPU 3</text>
+			<rect x="325" y="117" width="90" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="341.09375" y="141.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,282) scale(1,-1)">Layers 21 to 27</text>
+			<text x="350.43359375" y="129.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,258) scale(1,-1)">2,048 rows</text>
+			<rect x="325" y="55" width="90" height="38" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="352.884765625" y="77.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,154) scale(1,-1)">Local KV</text>
+			<text x="348.880859375" y="65.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,130) scale(1,-1)">7 GiB at 1M</text>
+			<path d="M 370,93 L 370,117 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 416,132 L 422,132 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 422,132 L 422,40 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 422,40 L 7,40 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 7,40 L 7,132 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 7,132 L 12,132 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="12 132, 7.612087 134.3971, 7.612087 129.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">The final hidden row returns to GPU 0 for the vocabulary projection. KV stays in place.</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="241" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 241" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>TOP-2 ROUTING / ONE TOKEN UPDATES TWO EXPERTS</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="241"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-241)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="241" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="190" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="228" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,456) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="209" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,418) scale(1,-1)">TOP-2 ROUTING / ONE TOKEN UPDATES TWO EXPERTS</text>
+			<rect x="18" y="197" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="38.772705078125" y="180" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,360) scale(1,-1)">Expert</text>
+			<text x="112.075439453125" y="180" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,360) scale(1,-1)">Output</text>
+			<text x="185.8367919921875" y="180" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,360) scale(1,-1)">Weight</text>
+			<text x="258.6849365234375" y="180" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,360) scale(1,-1)">Output grad</text>
+			<text x="352.2252197265625" y="180" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,360) scale(1,-1)">Logit grad</text>
+			<rect x="17" y="143" width="396" height="26" rx="3" ry="3" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="48.9307861328125" y="152" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">A</text>
+			<text x="123.6363525390625" y="152" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">2</text>
+			<text x="191.728271484375" y="152" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">0.75</text>
+			<text x="275.6766357421875" y="152" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">-1.5</text>
+			<text x="364.6099853515625" y="152" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,304) scale(1,-1)">+1.5</text>
+			<rect x="17" y="109" width="396" height="26" rx="3" ry="3" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="48.9307861328125" y="118" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,236) scale(1,-1)">B</text>
+			<text x="123.6363525390625" y="118" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,236) scale(1,-1)">6</text>
+			<text x="191.728271484375" y="118" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,236) scale(1,-1)">0.25</text>
+			<text x="275.6766357421875" y="118" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,236) scale(1,-1)">-0.5</text>
+			<text x="365.6766357421875" y="118" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,236) scale(1,-1)">-1.5</text>
+			<rect x="17" y="75" width="396" height="26" rx="3" ry="3" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="48.9307861328125" y="84" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,168) scale(1,-1)">C</text>
+			<text x="109.468994140625" y="84" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,168) scale(1,-1)">Skipped</text>
+			<text x="197.6363525390625" y="84" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,168) scale(1,-1)">0</text>
+			<text x="280.6363525390625" y="84" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,168) scale(1,-1)">0</text>
+			<text x="370.6363525390625" y="84" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,168) scale(1,-1)">0</text>
+			<text x="19" y="51" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,102) scale(1,-1)">Mixture = 3</text>
+			<path d="M 85,54 L 132,54 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="132 54, 127.6121 56.39713, 127.6121 51.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="144" y="51" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,102) scale(1,-1)">Target = 5</text>
+			<path d="M 207,54 L 254,54 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="254 54, 249.6121 56.39713, 249.6121 51.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="266" y="51" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,102) scale(1,-1)">Upstream gradient = -2</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">The selected logits get opposite gradients. The negative gradient increases B's logit.</text>
+		</g>
+	</g>
+</svg>

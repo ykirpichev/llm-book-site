@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="248" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 248" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>ONE MILLION TOKENS / KEEP THE PREFIX VISIBLE</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="248"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-248)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="248" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="197" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="235" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,470) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="216" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,432) scale(1,-1)">ONE MILLION TOKENS / KEEP THE PREFIX VISIBLE</text>
+			<rect x="18" y="204" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="45" y="154" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<polygon points="45 154, 75 154, 45 184" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,34%,2%); fill-rule: evenodd;"/>
+			<rect x="77" y="154" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="109" y="154" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="141" y="154" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="20.6611328125" y="164" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,328) scale(1,-1)">Q1</text>
+			<text x="54.8016357421875" y="42" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,84) scale(1,-1)">K1</text>
+			<rect x="45" y="122" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="45" y="122" width="30" height="30" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="77" y="122" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<polygon points="77 122, 107 122, 77 152" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,34%,2%); fill-rule: evenodd;"/>
+			<rect x="109" y="122" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="141" y="122" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="20.6611328125" y="132" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,264) scale(1,-1)">Q2</text>
+			<text x="86.8016357421875" y="42" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,84) scale(1,-1)">K2</text>
+			<rect x="45" y="90" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="45" y="90" width="30" height="30" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="77" y="90" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="77" y="90" width="30" height="30" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="109" y="90" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<polygon points="109 90, 139 90, 109 120" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,34%,2%); fill-rule: evenodd;"/>
+			<rect x="141" y="90" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="20.6611328125" y="100" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,200) scale(1,-1)">Q3</text>
+			<text x="118.8016357421875" y="42" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,84) scale(1,-1)">K3</text>
+			<rect x="45" y="58" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="45" y="58" width="30" height="30" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="77" y="58" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="77" y="58" width="30" height="30" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="109" y="58" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="109" y="58" width="30" height="30" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="141" y="58" width="30" height="30" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<polygon points="141 58, 171 58, 141 88" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,34%,2%); fill-rule: evenodd;"/>
+			<text x="20.6611328125" y="68" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,136) scale(1,-1)">Q4</text>
+			<text x="150.8016357421875" y="42" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,84) scale(1,-1)">K4</text>
+			<rect x="206" y="153" width="10" height="10" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="226" y="155" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,310) scale(1,-1)">Six complete prefix blocks</text>
+			<rect x="206" y="122" width="10" height="10" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(56%,34%,2%); fill-rule: evenodd;"/>
+			<text x="226" y="124" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,248) scale(1,-1)">Four causal triangles</text>
+			<rect x="206" y="91" width="10" height="10" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(85%,89%,92%); fill-rule: evenodd;"/>
+			<text x="226" y="93" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,186) scale(1,-1)">Future keys masked</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Each block spans 256K queries by 256K keys. The last row reads all four chunks.</text>
+		</g>
+	</g>
+</svg>

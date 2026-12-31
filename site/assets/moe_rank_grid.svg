@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="267" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 267" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>EXPERT PARALLELISM / TWO COPIES OF EIGHT EXPERTS</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="267"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-267)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="267" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="216" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="254" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,508) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="235" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,470) scale(1,-1)">EXPERT PARALLELISM / TWO COPIES OF EIGHT EXPERTS</text>
+			<rect x="18" y="223" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="45.139404296875" y="208" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,416) scale(1,-1)">Experts 0, 1</text>
+			<rect x="30" y="148" width="78" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="54.57109375" y="172.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,344) scale(1,-1)">Rank 0</text>
+			<text x="46.9849609375" y="160.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,320) scale(1,-1)">EP group 0</text>
+			<path d="M 110,173 L 125,173 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="125 173, 120.6121 175.3971, 120.6121 170.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 125,165 L 110,165 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="110 165, 114.3879 162.6029, 114.3879 167.3971" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="30" y="62" width="78" height="42" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="54.57109375" y="86.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,172) scale(1,-1)">Rank 4</text>
+			<text x="46.9849609375" y="74.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,148) scale(1,-1)">EP group 1</text>
+			<path d="M 110,87 L 125,87 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="125 87, 120.6121 89.39713, 120.6121 84.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 125,79 L 110,79 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="110 79, 114.3879 76.60287, 114.3879 81.39713" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 69,106 L 69,146 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="142.139404296875" y="208" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,416) scale(1,-1)">Experts 2, 3</text>
+			<rect x="127" y="148" width="78" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="151.57109375" y="172.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,344) scale(1,-1)">Rank 1</text>
+			<text x="143.9849609375" y="160.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,320) scale(1,-1)">EP group 0</text>
+			<path d="M 207,173 L 222,173 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="222 173, 217.6121 175.3971, 217.6121 170.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 222,165 L 207,165 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="207 165, 211.3879 162.6029, 211.3879 167.3971" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="127" y="62" width="78" height="42" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="151.57109375" y="86.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,172) scale(1,-1)">Rank 5</text>
+			<text x="143.9849609375" y="74.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,148) scale(1,-1)">EP group 1</text>
+			<path d="M 207,87 L 222,87 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="222 87, 217.6121 89.39713, 217.6121 84.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 222,79 L 207,79 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="207 79, 211.3879 76.60287, 211.3879 81.39713" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 166,106 L 166,146 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="239.139404296875" y="208" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,416) scale(1,-1)">Experts 4, 5</text>
+			<rect x="224" y="148" width="78" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="248.57109375" y="172.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,344) scale(1,-1)">Rank 2</text>
+			<text x="240.9849609375" y="160.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,320) scale(1,-1)">EP group 0</text>
+			<path d="M 304,173 L 319,173 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="319 173, 314.6121 175.3971, 314.6121 170.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 319,165 L 304,165 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="304 165, 308.3879 162.6029, 308.3879 167.3971" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="224" y="62" width="78" height="42" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="248.57109375" y="86.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,172) scale(1,-1)">Rank 6</text>
+			<text x="240.9849609375" y="74.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,148) scale(1,-1)">EP group 1</text>
+			<path d="M 304,87 L 319,87 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="319 87, 314.6121 89.39713, 314.6121 84.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 319,79 L 304,79 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="304 79, 308.3879 76.60287, 308.3879 81.39713" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 263,106 L 263,146 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="336.139404296875" y="208" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,416) scale(1,-1)">Experts 6, 7</text>
+			<rect x="321" y="148" width="78" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="345.57109375" y="172.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,344) scale(1,-1)">Rank 3</text>
+			<text x="337.9849609375" y="160.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,320) scale(1,-1)">EP group 0</text>
+			<rect x="321" y="62" width="78" height="42" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="345.57109375" y="86.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,172) scale(1,-1)">Rank 7</text>
+			<text x="337.9849609375" y="74.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,148) scale(1,-1)">EP group 1</text>
+			<path d="M 360,106 L 360,146 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="18" y="27" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,54) scale(1,-1)">Each row dispatches tokens among four ranks. Dashed columns join expert replicas.</text>
+			<text x="18" y="15" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,30) scale(1,-1)">Horizontal arrows show group membership. A source can send directly to any row peer.</text>
+		</g>
+	</g>
+</svg>
