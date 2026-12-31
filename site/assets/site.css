@@ -458,3 +458,16 @@ body:not(.home) .topbar{margin-left:calc(-1 * var(--sidebar))}
  .ag-player{gap:4px}
 }
 @media print{.agent-lab{display:none}}
+
+/* The BookLM panels work offline and keep long digests inside the column. */
+.bl,.bl-guide{margin:1.6rem 0;padding:clamp(.8rem,3vw,1.6rem);border:1px solid #b6ceca;border-radius:14px;background:#f3f9f6;color:#153f3c;overflow-wrap:anywhere}
+.bl h2,.bl-guide h2{margin-top:0}
+.bl label,.bl output{display:block;margin:.85rem 0;font-variant-numeric:tabular-nums}
+.bl label output{display:inline-block;margin:0 .5em}
+.bl input{max-width:100%;accent-color:#11695f;vertical-align:middle}
+.bl select,.bl button{max-width:100%;padding:.48em .72em;border-radius:.5em;font:inherit;color:#123e38;background:white;border:1px solid #70a39b}
+.bl button:first-child,.bl #bl-download{background:#155950;color:white}
+.bl svg{display:block;width:100%;max-width:510px;background:white;border-radius:.6em}
+.bl #bl-result{font-family:monospace;max-height:24rem;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:.85rem;padding:.8rem}
+.bl-guide a,.bl a{color:#165b53}
+.bl-guide li{margin-block:.45rem}

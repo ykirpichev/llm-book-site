@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="192" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 192" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>RESAMPLE A WHOLE START</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="192"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-192)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="192" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="141" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="179" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,358) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="160" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,320) scale(1,-1)">RESAMPLE A WHOLE START</text>
+			<rect x="18" y="148" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="15" y="77" width="100" height="46" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="52.55078125" y="97.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,194) scale(1,-1)">Start 2</text>
+			<rect x="315" y="77" width="100" height="46" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="342.9921875" y="103.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,206) scale(1,-1)">One cluster</text>
+			<text x="341.205078125" y="91.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,182) scale(1,-1)">Average both</text>
+			<rect x="148" y="111" width="134" height="44" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="188.115234375" y="136.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,272) scale(1,-1)">Left then right</text>
+			<text x="188.76171875" y="124.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,248) scale(1,-1)">One difference</text>
+			<path d="M 117,100 L 146,133 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="146 133, 141.3028 131.2863, 144.9041 128.1216" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,34%,2%); fill-rule: evenodd;"/>
+			<path d="M 284,133 L 313,100 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="313 100, 311.9041 104.8784, 308.3028 101.7137" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,34%,2%); fill-rule: evenodd;"/>
+			<rect x="148" y="45" width="134" height="44" rx="5" ry="5" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="188.115234375" y="70.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,140) scale(1,-1)">Right then left</text>
+			<text x="188.76171875" y="58.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,116) scale(1,-1)">One difference</text>
+			<path d="M 117,100 L 146,67 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="146 67, 144.9041 71.87843, 141.3028 68.71367" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<path d="M 284,67 L 313,100 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="313 100, 308.3028 98.28633, 311.9041 95.12157" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Draw four starting squares with replacement and retain both orders.</text>
+		</g>
+	</g>
+</svg>

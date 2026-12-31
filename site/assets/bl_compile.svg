@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="172" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 172" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>COMPILE A READOUT</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="172"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-172)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="172" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="121" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="159" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,318) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="140" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,280) scale(1,-1)">COMPILE A READOUT</text>
+			<rect x="18" y="128" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="16" y="56" width="86" height="48" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="34.560546875" y="83.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,166) scale(1,-1)">Hidden input</text>
+			<text x="43.654296875" y="71.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,142) scale(1,-1)">32 by 32</text>
+			<rect x="120" y="56" width="86" height="48" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="143.8828125" y="83.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,166) scale(1,-1)">Normalize</text>
+			<text x="140.107421875" y="71.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,142) scale(1,-1)">row statistics</text>
+			<path d="M 104,80 L 118,80 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="118 80, 113.6121 82.39713, 113.6121 77.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="224" y="56" width="86" height="48" rx="5" ry="5" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="242.31640625" y="83.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,166) scale(1,-1)">Class scores</text>
+			<text x="253.87890625" y="71.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,142) scale(1,-1)">32 by 8</text>
+			<path d="M 208,80 L 222,80 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="222 80, 217.6121 82.39713, 217.6121 77.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="328" y="56" width="86" height="48" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="351.66015625" y="83.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,166) scale(1,-1)">Mean loss</text>
+			<text x="356.994140625" y="71.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,142) scale(1,-1)">1 scalar</text>
+			<path d="M 312,80 L 326,80 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="326 80, 321.6121 82.39713, 321.6121 77.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Check the input gradient as well as the scalar result.</text>
+		</g>
+	</g>
+</svg>

@@ -2,387 +2,463 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/introduction.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-01.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/01-the-model-and-the-system.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/02-text-tokens-and-the-prediction-objective.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/03-inside-a-transformer-decoder.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/04-how-training-changes-the-model.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/05-what-the-model-keeps-during-generation.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/06-estimating-memory-and-runtime.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/07-evaluating-a-change-to-the-system.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-02.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/08-designing-a-training-recipe.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/09-data-contracts-provenance-and-normalization.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/10-deduplication-quality-and-contamination.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/11-synthetic-data-and-mixture-design.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/12-training-data-platform-and-release-engineering.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/13-applied-data-system-casework.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/14-distillation-kl-divergence-and-model-sizing.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/15-supervised-adaptation-and-low-rank-training.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/16-post-training-and-alignment.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/17-reinforcement-learning-for-reasoning-and-tool-use.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-03.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/18-request-lifecycle-metrics-and-workload-models.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/19-prefill-decode-and-performance-modeling.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/20-kv-cache-paging-and-prefix-reuse.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/21-scheduling-batching-and-admission-control.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/22-sampling-structured-output-and-speculative-decoding.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/23-parallel-replicated-and-disaggregated-serving.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/24-quantization-compression-and-adapter-serving.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/25-production-architecture-capacity-and-reliability.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/26-serving-engines-and-cache-backends-in-practice.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-04.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/27-gpu-execution-memory-and-resource-accounting.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/28-host-device-orchestration-streams-and-cuda-graphs.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/29-hierarchical-matrix-multiplication.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/30-reductions-prefix-scans-and-histograms.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/31-softmax-normalization-top-k-and-sampling.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/32-flashattention-and-io-aware-exact-attention.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/33-blackwell-pipelines-and-modern-attention-kernels.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/34-cuda-kernels-for-llm-inference.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/35-kernel-engineering-profiling-and-correctness.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/36-accelerator-ecosystems-beyond-cuda-and-nvidia.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/37-model-portability-and-compiled-state.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-05.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/38-communication-models-collectives-and-topology.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/39-data-parallelism-zero-and-fully-sharded-training.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/40-tensor-sequence-and-context-parallelism.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/41-pipeline-parallelism-and-hybrid-plans.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/42-mixture-of-experts-and-sparse-communication.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/43-distributed-inference-and-stateful-placement.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/44-distributed-reinforcement-learning-and-policy-freshness.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/45-distributed-checkpoints-recovery-and-elasticity.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/46-cluster-scheduling-observability-and-distributed-diagnosis.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-06.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/47-an-engineering-system-design-and-review-method.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/48-rag-vector-search-and-evaluation-pipelines.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/49-building-and-evaluating-a-bounded-agent-loop.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/50-exact-streaming-queries-and-time-windows.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/51-online-statistics-and-sampling.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/52-heavy-hitters-and-probabilistic-sketches.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/53-building-a-streaming-telemetry-service.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-07.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/54-efficient-frontier-models-and-reasoning-training.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/55-serving-attention-and-memory-hierarchies.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/56-multimodal-representations-images-video-and-speech.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/57-diffusion-transformers-flow-matching-and-parallel-generation.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/58-multimodal-and-tool-using-systems.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/59-from-research-result-to-production-decision.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-08.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/60-executive-technical-communication.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/61-operating-mechanisms-for-ml-systems.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/62-incident-leadership-and-high-risk-change.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/63-capacity-strategy-and-migration-economics.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-09.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/64-end-to-end-learning-lab-and-capstone.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/65-formula-and-capacity-sheet.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/66-cuda-engineering-checklist.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/67-diagnostic-question-bank.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/68-glossary-and-decision-index.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-10.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/69-from-a-language-model-to-a-decision-process.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/70-policy-gradients-and-variance-reduction.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/71-clipping-group-baselines-and-preference-optimization.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/72-reward-models-and-counterfactual-credit-assignment.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/73-distributed-rollouts-and-policy-updates.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/74-agents-observations-and-long-horizon-credit.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/75-diagnosing-reinforcement-learning-runs.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/part-11.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/76-discrete-diffusion-from-the-forward-process.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/77-training-a-masked-language-diffusion-model.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/78-parallel-sampling-and-the-order-of-commitments.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/79-accelerating-diffusion-inference.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/80-policy-gradients-for-diffusion-language-models.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/81-learning-to-reveal-remask-and-stop.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/82-continuous-diffusion-flow-matching-and-reward.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/83-three-experiments-in-learning-from-reward.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/part-12.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/84-from-scalar-derivatives-to-a-learning-system.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/85-scaling-laws-as-predictions-you-can-test.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/86-from-state-spaces-to-selective-recurrence.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/87-causal-experiments-inside-a-transformer.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/88-tokenization-as-an-experimental-variable.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/part-13.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/89-reasoning-under-a-computation-budget.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/90-continual-learning-when-the-rules-change.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/91-coordination-between-learned-agents.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/92-learning-a-world-model-from-images-and-actions.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/part-14.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/93-designing-experiments-that-could-change-a-decision.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/94-from-a-pytorch-graph-to-a-compiled-gradient.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/95-learning-the-geometry-of-retrieval.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/96-privacy-robustness-and-the-training-record.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/part-15.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/97-building-booklm-from-corpus-to-checkpoint.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/98-an-executable-research-record.html</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://ykirpichev.github.io/llm-book-site/supplement-accelerator-platform-notes.html</loc>
