@@ -317,6 +317,74 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/part-10.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/69-from-a-language-model-to-a-decision-process.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/70-policy-gradients-and-variance-reduction.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/71-clipping-group-baselines-and-preference-optimization.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/72-reward-models-and-counterfactual-credit-assignment.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/73-distributed-rollouts-and-policy-updates.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/74-agents-observations-and-long-horizon-credit.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/75-diagnosing-reinforcement-learning-runs.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/part-11.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/76-discrete-diffusion-from-the-forward-process.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/77-training-a-masked-language-diffusion-model.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/78-parallel-sampling-and-the-order-of-commitments.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/79-accelerating-diffusion-inference.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/80-policy-gradients-for-diffusion-language-models.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/81-learning-to-reveal-remask-and-stop.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/82-continuous-diffusion-flow-matching-and-reward.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://ykirpichev.github.io/llm-book-site/83-three-experiments-in-learning-from-reward.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://ykirpichev.github.io/llm-book-site/supplement-accelerator-platform-notes.html</loc>
   </url>
   <url>

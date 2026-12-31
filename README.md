@@ -4,7 +4,9 @@ By Yury Kirpichev · Public edition, December 30, 2026
 
 [Read the book](https://ykirpichev.github.io/llm-book-site/) · [Download the PDF](https://ykirpichev.github.io/llm-book-site/engineering-large-language-models.pdf)
 
-68 chapters on model foundations, training, inference, accelerators, distributed systems and application engineering, including diffusion transformers and flow matching. The reader includes diagrams, typeset mathematics, offline search and five optional companions.
+83 chapters on model foundations, training, inference, accelerators, distributed systems and application engineering, including diffusion transformers and flow matching. The reader includes diagrams, typeset mathematics, offline search and five optional companions.
+
+[Part X](https://ykirpichev.github.io/llm-book-site/part-10.html) develops reinforcement learning for language models. [Part XI](https://ykirpichev.github.io/llm-book-site/part-11.html) follows masked diffusion from training to reward optimization.
 
 The December 30 revision follows gradients from [softmax and attention](https://ykirpichev.github.io/llm-book-site/04-how-training-changes-the-model.html#differentiate-one-softmax-row) to [FlashAttention backward](https://ykirpichev.github.io/llm-book-site/32-flashattention-and-io-aware-exact-attention.html#flashattention-backward-one-tile-at-a-time) and [Ring Attention and Ulysses](https://ykirpichev.github.io/llm-book-site/40-tensor-sequence-and-context-parallelism.html#distributed-flashattention-backward). It expands the coverage of long contexts, mixture-of-experts training and serving, and low-precision arithmetic.
 
@@ -20,7 +22,7 @@ The December edition compares FlashAttention 1–4, works through GPU, TPU and T
 - [Chapter 48](https://ykirpichev.github.io/llm-book-site/48-rag-vector-search-and-evaluation-pipelines.html) traces a wrong answer back through retrieval and generation.
 - [Chapter 57](https://ykirpichev.github.io/llm-book-site/57-diffusion-transformers-flow-matching-and-parallel-generation.html) follows the decisions that earn a reward during denoising.
 
-This repository contains the generated reading site and its 688-page PDF. It does not contain the private authoring repository or its history. Corrections are welcome through [Issues](https://github.com/ykirpichev/llm-book-site/issues).
+This repository contains the generated reading site and its 745-page PDF. It does not contain the private authoring repository or its history. Corrections are welcome through [Issues](https://github.com/ykirpichev/llm-book-site/issues).
 
 ## Review and validation
 
