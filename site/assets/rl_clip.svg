@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="226" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 226" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>CLIPPED SURROGATE / THE SIGN SETS THE FLAT REGION</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="226"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-226)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="226" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="175" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="213" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,426) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="194" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,388) scale(1,-1)">CLIPPED SURROGATE / THE SIGN SETS THE FLAT REGION</text>
+			<rect x="18" y="182" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="25" y="160" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,320) scale(1,-1)">Advantage +1</text>
+			<path d="M 25,58 L 185,58 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="19.7869873046875" y="44" style="font-family: Arial, sans-serif; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,88) scale(1,-1)">0.6</text>
+			<text x="59.786987304687514" y="44" style="font-family: Arial, sans-serif; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,88) scale(1,-1)">0.8</text>
+			<path d="M 65,58 L 65,143 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="99.7869873046875" y="44" style="font-family: Arial, sans-serif; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,88) scale(1,-1)">1.0</text>
+			<text x="139.7869873046875" y="44" style="font-family: Arial, sans-serif; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,88) scale(1,-1)">1.2</text>
+			<path d="M 145,58 L 145,143 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="179.7869873046875" y="44" style="font-family: Arial, sans-serif; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,88) scale(1,-1)">1.4</text>
+			<path d="M 25,68 L 145,122 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 145,122 L 185,122 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="95" y="136" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,272) scale(1,-1)">Cap at 1.2</text>
+			<text x="230" y="160" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,320) scale(1,-1)">Advantage -1</text>
+			<path d="M 230,58 L 390,58 Z" style="stroke: rgb(32%,40%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="224.7869873046875" y="44" style="font-family: Arial, sans-serif; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,88) scale(1,-1)">0.6</text>
+			<text x="264.7869873046875" y="44" style="font-family: Arial, sans-serif; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,88) scale(1,-1)">0.8</text>
+			<path d="M 270,58 L 270,143 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="304.7869873046875" y="44" style="font-family: Arial, sans-serif; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,88) scale(1,-1)">1.0</text>
+			<text x="344.7869873046875" y="44" style="font-family: Arial, sans-serif; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,88) scale(1,-1)">1.2</text>
+			<path d="M 350,58 L 350,143 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="384.7869873046875" y="44" style="font-family: Arial, sans-serif; font-size: 7.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,88) scale(1,-1)">1.4</text>
+			<path d="M 230,122 L 270,122 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 270,122 L 390,68 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="300" y="136" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,272) scale(1,-1)">Cap at -0.8</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Horizontal axis is the probability ratio. Higher means a larger surrogate in each panel.</text>
+		</g>
+	</g>
+</svg>
