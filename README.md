@@ -6,7 +6,7 @@ By Yury Kirpichev · Public edition, December 31, 2026
 
 98 chapters on model foundations, training, inference, accelerators, distributed systems and application engineering, including diffusion transformers and flow matching. The reader includes diagrams, typeset mathematics, offline search and five optional companions.
 
-Explore the [BookLM laboratory](https://ykirpichev.github.io/llm-book-site/98-an-executable-research-record.html#workbench) and [download the PyTorch companion](https://ykirpichev.github.io/llm-book-site/98-an-executable-research-record.html#registry). Chapters 84–98 follow a single learning task from gradient checks to a reproducible experiment.
+Explore the [SmolLM2 memory estimator](https://ykirpichev.github.io/llm-book-site/98-an-executable-research-record.html#workbench) and [download the PyTorch companion](https://ykirpichev.github.io/llm-book-site/98-an-executable-research-record.html#registry). Chapters 84–98 include 15 reproducible CPU studies with six pretrained checkpoints.
 
 [Part X](https://ykirpichev.github.io/llm-book-site/part-10.html) develops reinforcement learning for language models. [Part XI](https://ykirpichev.github.io/llm-book-site/part-11.html) follows masked diffusion from training to reward optimization.
 

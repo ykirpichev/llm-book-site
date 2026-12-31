@@ -63,29 +63,36 @@
   el('reset').onclick = reset;
   for (const name of ['rule','rate','extra']) el(name).oninput = reset;
   function budget() {
-    const [d,l] = el('size').value.split(' × ').map(Number);
-    const n = l*(8*d*d+11*d)+530*d+256, b = +el('streams').value;
+    const [d,l,k,m] = el('size').value.split(' ').map(Number);
+    const n = 49152*d+l*(2*d*d+2*d*k+3*d*m+2*d)+d, b = +el('streams').value;
     const mib = x => (x/1048576).toFixed(3)+' MiB';
     el('cost').textContent = n.toLocaleString('en-US')+' parameters · BF16 '+mib(2*n)+
-      ' · Training '+mib(16*n)+' · KV for '+b+(b===1?' stream ':' streams ')+mib(4*b*16*l*d);
+      ' · Training '+mib(16*n)+' · KV for '+b+(b===1?' stream ':' streams ')+mib(4*b*Number(el('length').value)*l*k);
   }
-  el('size').onchange = el('streams').oninput = budget;
-  for (const row of data.runs['7']) {
-    el('chapter').add(new Option(row.chapter+' · '+row.experiment,row.chapter));
+  el('size').onchange = el('length').onchange = el('streams').oninput = budget;
+  function collection() {
+    const selector=el('chapter'), previous=selector.value, seed=+el('seed').value;
+    selector.replaceChildren();
+    for (const row of seed ? data.runs[seed] : data.studies) {
+      selector.add(new Option(row.chapter+' · '+(row.study || row.experiment),row.chapter));
+    }
+    if (seed) selector.add(new Option('97 · Sparse and masked variants','variants'));
+    if (previous && (seed || previous!=='variants')) selector.value=previous;
+    show();
   }
-  el('chapter').add(new Option('97 · Sparse and masked variants','variants'));
   function show() {
     const k=el('chapter').value, s=+el('seed').value;
     const row=k==='variants' ? data.runs.variants.find(r=>r.seed===s)
-      : data.runs[s].find(r=>r.chapter===+k);
+      : (s ? data.runs[s] : data.studies).find(r=>r.chapter===+k);
     el('result').textContent=JSON.stringify(row,null,2);
   }
-  el('chapter').onchange = el('seed').onchange = show;
+  el('chapter').onchange = show;
+  el('seed').onchange = collection;
   el('download').onclick = () => {
     const bytes = Uint8Array.from(atob(data.archive), c => c.charCodeAt(0));
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([bytes],{type:'application/zip'}));
-    link.download = 'BookLM.zip';
+    link.download = 'ModelStudies.zip';
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href), 10000);
   };
@@ -109,5 +116,5 @@
   el('attend').onclick=()=>attend(true);
   el('clear').onclick=()=>{query=[0,0,0];attend();};
   el('target').onchange=el('temp').oninput=()=>attend();
-  attend(); reset(); budget(); show();
+  attend(); reset(); budget(); collection();
 })();
