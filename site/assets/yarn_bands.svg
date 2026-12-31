@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="230" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 230" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>YaRN / WHICH PAIRS CHANGE SPEED?</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="230"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-230)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="230" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="179" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="217" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,434) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="198" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,396) scale(1,-1)">YaRN / WHICH PAIRS CHANGE SPEED?</text>
+			<rect x="18" y="186" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="18" y="164" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,328) scale(1,-1)">Frequency retained after a 4× extension</text>
+			<text x="28.26025390625" y="140" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,280) scale(1,-1)">100%</text>
+			<path d="M 60,143 L 408,143 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="32.987548828125" y="74.0" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,148) scale(1,-1)">25%</text>
+			<path d="M 60,77 L 408,77 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="45.272705078125" y="52" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,104) scale(1,-1)">0</text>
+			<path d="M 60,55 L 408,55 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 60,77 L 68.6,77 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 68.6,77 L 335.2,143 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 335.2,143 L 404,143 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 68.6,55 L 68.6,76 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="66.2363525390625" y="42" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,84) scale(1,-1)">1</text>
+			<path d="M 146,55 L 146,95.16129 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="141.272705078125" y="42" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,84) scale(1,-1)">10</text>
+			<path d="M 232,55 L 232,116.451613 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="227.272705078125" y="42" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,84) scale(1,-1)">20</text>
+			<path d="M 335.2,55 L 335.2,142 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="330.472705078125" y="42" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,84) scale(1,-1)">32</text>
+			<path d="M 404,55 L 404,142 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="399.272705078125" y="42" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,84) scale(1,-1)">40</text>
+			<text x="173" y="129" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,258) scale(1,-1)">Blend</text>
+			<text x="343" y="125" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(56%,34%,2%); stroke:none;" transform="translate(0,250) scale(1,-1)">Keep</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Horizontal axis: turns in 256K tokens. Pairs below one turn run at quarter speed.</text>
+		</g>
+	</g>
+</svg>

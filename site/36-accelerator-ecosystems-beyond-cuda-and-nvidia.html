@@ -5,17 +5,21 @@
 <link rel="canonical" href="https://ykirpichev.github.io/llm-book-site/36-accelerator-ecosystems-beyond-cuda-and-nvidia.html">
 <meta property="og:title" content="Accelerator Ecosystems Beyond CUDA and NVIDIA"><meta property="og:description" content="Accelerator Ecosystems Beyond CUDA and NVIDIA. Read the free systems engineering book by Yury Kirpichev, with worked examples, diagrams, and runnable code.">
 <meta property="og:type" content="article"><meta name="theme-color" content="#142e36">
-<link rel="stylesheet" href="assets/site.css?v=28440996f5f9"><script src="assets/site.js?v=988a3228492a" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=153a8be22527"><script src="assets/site.js?v=045116252bc6" defer></script><script src="assets/activities.js?v=68a3e3b460a5" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><a class="brand" href="index.html" aria-label="Engineering LLMs home"><svg width="36" height="36" viewBox="0 0 36 36" stroke="#142e36" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
 <path d="M2 25l16-8 16 8-16 8Z" fill="#83a7db"/><path d="M2 18l16-8 16 8-16 8Z" fill="#53b89f"/><path d="M2 11l16-8 16 8-16 8Z" fill="#ff8949"/></svg><span class="wordmark">Engineering LLMs</span></a>
 <nav class="links" aria-label="Overview"><a href="index.html#contents">Contents</a><a href="introduction.html">Reading guide</a></nav>
 <form action="search.html" role="search"><label class="sr-only" for="book-search">Search the book</label><input id="book-search" name="q" type="search" placeholder="Search the book" required><button type="submit" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button></form>
 <a class="header-pdf" href="engineering-large-language-models.pdf">Download PDF <span aria-hidden="true">↓</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="booknav">Contents</button></header>
-<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Understanding a Language Model System</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details open><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html" aria-current="page"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><a class="nav-top mobile-pdf" href="engineering-large-language-models.pdf">Download PDF ↓</a><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
+<aside class="sidebar" id="booknav"><div class="sidebar-label">THE BOOK</div><nav aria-label="Book chapters"><a class="nav-top" href="index.html">Book overview</a><a class="nav-top" href="introduction.html">Introduction &amp; reading guide</a><details><summary>Part I · Foundations of Large Language Model Systems</summary><a class="part-intro" href="part-01.html">Part introduction</a><a href="01-the-model-and-the-system.html"><span>01</span>The Model and the System</a><a href="02-text-tokens-and-the-prediction-objective.html"><span>02</span>Text, Tokens, and the Prediction Objective</a><a href="03-inside-a-transformer-decoder.html"><span>03</span>Inside a Transformer Decoder</a><a href="04-how-training-changes-the-model.html"><span>04</span>How Training Changes the Model</a><a href="05-what-the-model-keeps-during-generation.html"><span>05</span>What the Model Keeps During Generation</a><a href="06-estimating-memory-and-runtime.html"><span>06</span>Estimating Memory and Runtime</a><a href="07-evaluating-a-change-to-the-system.html"><span>07</span>Evaluating a Change to the System</a></details><details><summary>Part II · Training Systems, Data, and Adaptation</summary><a class="part-intro" href="part-02.html">Part introduction</a><a href="08-designing-a-training-recipe.html"><span>08</span>Designing a Training Recipe</a><a href="09-data-contracts-provenance-and-normalization.html"><span>09</span>Data Contracts, Provenance, and Normalization</a><a href="10-deduplication-quality-and-contamination.html"><span>10</span>Deduplication, Quality, and Contamination</a><a href="11-synthetic-data-and-mixture-design.html"><span>11</span>Synthetic Data and Mixture Design</a><a href="12-training-data-platform-and-release-engineering.html"><span>12</span>Training Data Platform and Release Engineering</a><a href="13-applied-data-system-casework.html"><span>13</span>Applied Data-System Casework</a><a href="14-distillation-kl-divergence-and-model-sizing.html"><span>14</span>Distillation, KL Divergence, and Model Sizing</a><a href="15-supervised-adaptation-and-low-rank-training.html"><span>15</span>Supervised Adaptation and Low-Rank Training</a><a href="16-post-training-and-alignment.html"><span>16</span>Post-Training and Alignment</a><a href="17-reinforcement-learning-for-reasoning-and-tool-use.html"><span>17</span>Reinforcement Learning for Reasoning and Tool Use</a></details><details><summary>Part III · LLM Inference Systems</summary><a class="part-intro" href="part-03.html">Part introduction</a><a href="18-request-lifecycle-metrics-and-workload-models.html"><span>18</span>Request Lifecycle, Metrics, and Workload Models</a><a href="19-prefill-decode-and-performance-modeling.html"><span>19</span>Prefill, Decode, and Performance Modeling</a><a href="20-kv-cache-paging-and-prefix-reuse.html"><span>20</span>KV Cache, Paging, and Prefix Reuse</a><a href="21-scheduling-batching-and-admission-control.html"><span>21</span>Scheduling, Batching, and Admission Control</a><a href="22-sampling-structured-output-and-speculative-decoding.html"><span>22</span>Sampling, Structured Output, and Speculative Decoding</a><a href="23-parallel-replicated-and-disaggregated-serving.html"><span>23</span>Parallel, Replicated, and Disaggregated Serving</a><a href="24-quantization-compression-and-adapter-serving.html"><span>24</span>Quantization, Compression, and Adapter Serving</a><a href="25-production-architecture-capacity-and-reliability.html"><span>25</span>Production Architecture, Capacity, and Reliability</a><a href="26-serving-engines-and-cache-backends-in-practice.html"><span>26</span>Serving Engines and Cache Backends in Practice</a></details><details open><summary>Part IV · CUDA and Accelerator Programming</summary><a class="part-intro" href="part-04.html">Part introduction</a><a href="27-gpu-execution-memory-and-resource-accounting.html"><span>27</span>GPU Execution, Memory, and Resource Accounting</a><a href="28-host-device-orchestration-streams-and-cuda-graphs.html"><span>28</span>Host-Device Orchestration, Streams, and CUDA Graphs</a><a href="29-hierarchical-matrix-multiplication.html"><span>29</span>Hierarchical Matrix Multiplication</a><a href="30-reductions-prefix-scans-and-histograms.html"><span>30</span>Reductions, Prefix Scans, and Histograms</a><a href="31-softmax-normalization-top-k-and-sampling.html"><span>31</span>Softmax, Normalization, Top-K, and Sampling</a><a href="32-flashattention-and-io-aware-exact-attention.html"><span>32</span>FlashAttention and IO-Aware Exact Attention</a><a href="33-blackwell-pipelines-and-modern-attention-kernels.html"><span>33</span>Blackwell Pipelines and Modern Attention Kernels</a><a href="34-cuda-kernels-for-llm-inference.html"><span>34</span>CUDA Kernels for LLM Inference</a><a href="35-kernel-engineering-profiling-and-correctness.html"><span>35</span>Kernel Engineering, Profiling, and Correctness</a><a href="36-accelerator-ecosystems-beyond-cuda-and-nvidia.html" aria-current="page"><span>36</span>Accelerator Ecosystems Beyond CUDA and NVIDIA</a><a href="37-model-portability-and-compiled-state.html"><span>37</span>Model Portability and Compiled State</a></details><details><summary>Part V · Distributed ML Systems</summary><a class="part-intro" href="part-05.html">Part introduction</a><a href="38-communication-models-collectives-and-topology.html"><span>38</span>Communication Models, Collectives, and Topology</a><a href="39-data-parallelism-zero-and-fully-sharded-training.html"><span>39</span>Data Parallelism, ZeRO, and Fully Sharded Training</a><a href="40-tensor-sequence-and-context-parallelism.html"><span>40</span>Tensor, Sequence, and Context Parallelism</a><a href="41-pipeline-parallelism-and-hybrid-plans.html"><span>41</span>Pipeline Parallelism and Hybrid Plans</a><a href="42-mixture-of-experts-and-sparse-communication.html"><span>42</span>Mixture-of-Experts and Sparse Communication</a><a href="43-distributed-inference-and-stateful-placement.html"><span>43</span>Distributed Inference and Stateful Placement</a><a href="44-distributed-reinforcement-learning-and-policy-freshness.html"><span>44</span>Distributed Reinforcement Learning and Policy Freshness</a><a href="45-distributed-checkpoints-recovery-and-elasticity.html"><span>45</span>Distributed Checkpoints, Recovery, and Elasticity</a><a href="46-cluster-scheduling-observability-and-distributed-diagnosis.html"><span>46</span>Cluster Scheduling, Observability, and Distributed Diagnosis</a></details><details><summary>Part VI · Application Architecture and Verification</summary><a class="part-intro" href="part-06.html">Part introduction</a><a href="47-an-engineering-system-design-and-review-method.html"><span>47</span>An Engineering System Design and Review Method</a><a href="48-rag-vector-search-and-evaluation-pipelines.html"><span>48</span>RAG, Vector Search, and Evaluation Pipelines</a><a href="49-building-and-evaluating-a-bounded-agent-loop.html"><span>49</span>Building and Evaluating a Bounded Agent Loop</a><a href="50-exact-streaming-queries-and-time-windows.html"><span>50</span>Exact Streaming Queries and Time Windows</a><a href="51-online-statistics-and-sampling.html"><span>51</span>Online Statistics and Sampling</a><a href="52-heavy-hitters-and-probabilistic-sketches.html"><span>52</span>Heavy Hitters and Probabilistic Sketches</a><a href="53-building-a-streaming-telemetry-service.html"><span>53</span>Building a Streaming Telemetry Service</a></details><details><summary>Part VII · Architectural Alternatives and Adoption</summary><a class="part-intro" href="part-07.html">Part introduction</a><a href="54-efficient-frontier-models-and-reasoning-training.html"><span>54</span>Efficient Frontier Models and Reasoning Training</a><a href="55-serving-attention-and-memory-hierarchies.html"><span>55</span>Serving, Attention, and Memory Hierarchies</a><a href="56-multimodal-representations-images-video-and-speech.html"><span>56</span>Multimodal Representations: Images, Video, and Speech</a><a href="57-diffusion-transformers-flow-matching-and-parallel-generation.html"><span>57</span>Diffusion Transformers, Flow Matching, and Parallel Generation</a><a href="58-multimodal-and-tool-using-systems.html"><span>58</span>Multimodal and Tool-Using Systems</a><a href="59-from-research-result-to-production-decision.html"><span>59</span>From Research Result to Production Decision</a></details><details><summary>Part VIII · Engineering Decisions and Operations</summary><a class="part-intro" href="part-08.html">Part introduction</a><a href="60-executive-technical-communication.html"><span>60</span>Executive Technical Communication</a><a href="61-operating-mechanisms-for-ml-systems.html"><span>61</span>Operating Mechanisms for ML Systems</a><a href="62-incident-leadership-and-high-risk-change.html"><span>62</span>Incident Leadership and High-Risk Change</a><a href="63-capacity-strategy-and-migration-economics.html"><span>63</span>Capacity Strategy and Migration Economics</a></details><details><summary>Part IX · Field Reference</summary><a class="part-intro" href="part-09.html">Part introduction</a><a href="64-end-to-end-learning-lab-and-capstone.html"><span>64</span>End-to-End Learning Lab and Capstone</a><a href="65-formula-and-capacity-sheet.html"><span>65</span>Formula and Capacity Sheet</a><a href="66-cuda-engineering-checklist.html"><span>66</span>CUDA Engineering Checklist</a><a href="67-diagnostic-question-bank.html"><span>67</span>Diagnostic Question Bank</a><a href="68-glossary-and-decision-index.html"><span>68</span>Glossary and Decision Index</a></details></nav><a class="nav-top mobile-pdf" href="engineering-large-language-models.pdf">Download PDF ↓</a><div class="sidebar-foot"><a href="https://github.com/ykirpichev/llm-book-site">Site repository ↗</a><span>Free to read. Free to build on.</span></div></aside>
 <main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part IV - CUDA and Accelerator Programming</div><article><header class="chapter-header"><p class="eyebrow">Chapter 36</p><h1>Accelerator Ecosystems Beyond CUDA and NVIDIA</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
 <ul>
 <li><a href="#what-fits-on-one-device-in-december-2026">What fits on one device in December 2026?</a></li>
+<li><a href="#compare-nvidia-amd-and-google-tpu-hardware">Compare NVIDIA, AMD and Google TPU hardware</a></li>
+<li><a href="#how-much-fits-next-to-the-arithmetic-units">How much fits next to the arithmetic units?</a></li>
+<li><a href="#read-bandwidth-estimates-from-the-inside-out">Read bandwidth estimates from the inside out</a></li>
+<li><a href="#budget-the-network-for-distributed-computation">Budget the network for distributed computation</a></li>
 <li><a href="#first-separate-the-layers">First separate the layers</a></li>
 <li><a href="#carry-one-operation-across-the-boundary">Carry one operation across the boundary</a></li>
 <li><a href="#triton-change-the-kernel-language-not-necessarily-the-gpu">Triton: change the kernel language, not necessarily the GPU</a></li>
@@ -26,9 +30,10 @@
 </li>
 <li><a href="#parameterize-subgroup-participation-explicitly">Parameterize subgroup participation explicitly</a></li>
 <li><a href="#other-execution-models">Other execution models</a></li>
+<li><a href="#what-travels-across-accelerators">What travels across accelerators</a></li>
 </ul>
 </div>
-</details><div class="prose"><div class="lead"><p>A model that fits on one accelerator may need two on another. Check the memory each rank owns, then test a port on a row whose width exposes padding errors.</p></div><details open id="activity" class="lab" hidden>
+</details><div class="prose"><div class="lead"><p>A kernel design often reflects assumptions about the machine on which it was developed. The number of cooperating threads, the storage available to them, and the cost of moving a tile can all change when the operation moves to another accelerator.</p></div><details open id="activity" class="lab" hidden>
 <summary><span class="kicker"><i></i>Calculator <b>/</b> Device sizing</span>
 <span class="lab-title">Does another shard make the model fit?</span></summary>
 <p>Split 140 GiB of weights evenly across ranks. Every rank also reserves 12 GiB of local state and has an 80 GiB budget.</p>
@@ -36,8 +41,9 @@
 <script type="application/json" id="activity-data">{"kind":"Calculator","topic":"Device sizing","title":"Does another shard make the model fit?","intro":"Split 140 GiB of weights evenly across ranks. Every rank also reserves 12 GiB of local state and has an 80 GiB budget.","control":"Ranks","values":[1,2,3,4,5,6,7,8],"initial":1,"unit":"GiB","labels":["Required per rank","Available per rank"],"results":[[152.0,80],[82.0,80],[58.6667,80],[47.0,80],[40.0,80],[35.3333,80],[32.0,80],[29.5,80]],"lesson":"With two ranks the weights fit, but 82 GiB of total demand exceeds capacity. Check valid shard layouts before adding a rank."}</script>
 </details>
 
+<p>We begin with the capacity of a single device and then follow one operation across programming environments. Comparing CUDA, HIP, Pallas, and other approaches helps distinguish the mathematical requirements of the operation from the choices a programmer or compiler makes to implement it.</p>
 <h2 id="what-fits-on-one-device-in-december-2026">What fits on one device in December 2026?<a class="headerlink" href="#what-fits-on-one-device-in-december-2026" title="Permanent link">¶</a></h2>
-<p>Suppose a decode worker needs 200 GB for resident weights, 40 GB for KV and 16 GB for everything else. Its first constraint is 256 GB of usable accelerator memory. Sharding changes the calculation and adds communication to each step. Start with that threshold before comparing any throughput chart.</p>
+<p>Suppose a decode worker needs 200 GB for resident weights, 40 GB for the KV cache, and 16 GB for all other allocations. Its first constraint is 256 GB of usable accelerator memory. Sharding changes the calculation and adds communication to each step. Start with that threshold before comparing any throughput chart.</p>
 <p>These are vendor specifications checked December 13, 2026. The unit in the second column matters. Bandwidth is peak memory bandwidth at that scope. A published design says little about the capacity available in a particular region or the kernels an installed runtime can dispatch.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -85,10 +91,266 @@
 <p><strong>Google.</strong> TPU 8t couples a 3D torus with a training-oriented design. TPU 8i uses Boardfly and a dedicated collectives engine. The 256 GB example already exceeds one 8t chip. For 8i, check compiler allocations and measure small reductions during decode. Google's <a href="https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max">November expansion</a> pairs 8t silicon with Boardfly and AMD EPYC hosts for confidential computing on TPU 8tx. TPU 8i Max is a dual-chip design for long contexts. Check how the runtime partitions a request before counting both chips' memory.</p>
 <p><strong>AWS.</strong> Each Trainium3 rank has 144 GB nominal. Splitting weights and KV costs <code>100 + 20 + 16 = 136 GB</code> per rank, leaving 8 GB. Replicate KV and the same rank needs 156 GB, a 12 GB deficit. Add 9 GB of temporary storage beyond the reserve and even the split plan misses by 1 GB. The <a href="https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/">Trn3SR announcement</a> separates input processing on Trainium3 from decode on SRAM-based Trainium3SR. Measure phase handoff and queueing along with token cadence. AWS places Trainium4 in the second half of 2027. Its <a href="https://aws.amazon.com/ai/machine-learning/trainium/">projected capacity and bandwidth</a> belong in a sensitivity analysis until a target can be tested.</p>
 <p>Use the smallest feasible group on each stack. Replay identical arrivals with the same quality and latency cutoffs, recording peak bytes on the busiest rank, exposed collective time, fallback kernels and cost per successful request. A lower memory bound can eliminate a plan. It cannot select a winner.</p>
+<h2 id="compare-nvidia-amd-and-google-tpu-hardware">Compare NVIDIA, AMD and Google TPU hardware<a class="headerlink" href="#compare-nvidia-amd-and-google-tpu-hardware" title="Permanent link">¶</a></h2>
+<p>Start with the row for the device that will hold a shard. Read across to see how much data it can keep locally, how quickly it can stream that data and how fast it can exchange activations with nearby peers. Then check the host network separately. A device can have several terabytes per second of local memory bandwidth and only tens of gigabytes per second to another host.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Accelerator</th>
+<th>HBM per device</th>
+<th>HBM TB/s</th>
+<th>Peer fabric</th>
+<th>Both ways GB/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA A100 SXM</td>
+<td>80 GB</td>
+<td>2.039</td>
+<td>NVLink</td>
+<td>600</td>
+</tr>
+<tr>
+<td>NVIDIA H100 SXM</td>
+<td>80 GB</td>
+<td>3.350</td>
+<td>NVLink</td>
+<td>900</td>
+</tr>
+<tr>
+<td>NVIDIA GB200 GPU</td>
+<td>186 GB</td>
+<td>8.000</td>
+<td>NVLink</td>
+<td>1,800</td>
+</tr>
+<tr>
+<td>AMD MI300X</td>
+<td>192 GB</td>
+<td>5.300</td>
+<td>Infinity Fabric</td>
+<td>896</td>
+</tr>
+<tr>
+<td>AMD MI355X</td>
+<td>288 GB</td>
+<td>8.000</td>
+<td>Infinity Fabric</td>
+<td>1,008</td>
+</tr>
+<tr>
+<td>Google TPU v5p</td>
+<td>95 GiB</td>
+<td>2.765</td>
+<td>ICI</td>
+<td>1,200</td>
+</tr>
+<tr>
+<td>Google TPU v6e</td>
+<td>32 GiB</td>
+<td>1.638</td>
+<td>ICI</td>
+<td>800</td>
+</tr>
+<tr>
+<td>Google TPU7x</td>
+<td>192 GiB</td>
+<td>7.380</td>
+<td>ICI</td>
+<td>1,200</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rates use decimal bytes per second. Capacities retain the vendor's GB or GiB label. The last column sums local fabric links in both directions per accelerator. A single transfer to one destination may have access to only a fraction of those links. Reserve headroom for runtime allocations and check the actual model variant before budgeting memory.</p>
+<p><strong>NVIDIA.</strong> The <a href="https://www.nvidia.com/en-us/data-center/a100/">A100</a> and <a href="https://www.nvidia.com/en-us/data-center/h100/">H100</a> rows use SXM configurations. The <a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/">GB200 NVL72 specifications</a> give 372 GB of GPU memory, 16 TB/s of HBM bandwidth and 3.6 TB/s of NVLink per two-GPU Superchip. Divide all three by two. The standalone B200 has a different capacity, up to 180 GB according to the <a href="https://docs.nvidia.com/cuda/blackwell-tuning-guide/index.html">Blackwell tuning guide</a>.</p>
+<p><strong>AMD.</strong> The <a href="https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html">MI300X platform</a> lists 896 GB/s of peer bandwidth. For <a href="https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html">MI355X</a>, count seven 144 GB/s scale-up links. The separate 128 GB/s scale-out link explains the larger 1,136 GB/s <a href="https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x/platform.html">platform I/O total</a>. AMD's <a href="https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/optimization/workload-optimization.html">ROCm optimization table</a> also lists 1,075.2 GB/s for a different ring calculation. The comparison uses the product page's explicit link arithmetic. Confirm the deployed link rates when modeling a particular server.</p>
+<p><strong>Google.</strong> Google's <a href="https://docs.cloud.google.com/tpu/docs/tpu7x">TPU comparison</a> reports HBM and bidirectional inter-chip interconnect (ICI) per chip. The table follows that comparison’s capacity labels. For v5p, Google reports 95 GiB out of 96 GiB of physical HBM. For v6e and TPU7x, it reports physical capacity. Use the memory available to the runtime for placement decisions. On TPU7x the six links each provide 200 GB/s bidirectional. A single directional hop on one symmetric link therefore has a nominal 100 GB/s budget. A neighbor exchange and a full-mesh all-to-all can see very different rates on that topology.</p>
+<h2 id="how-much-fits-next-to-the-arithmetic-units">How much fits next to the arithmetic units?<a class="headerlink" href="#how-much-fits-next-to-the-arithmetic-units" title="Permanent link">¶</a></h2>
+<p>The GPU table uses a single NVIDIA streaming multiprocessor (SM) or AMD compute unit (CU) for registers and first-level storage. The last column covers the whole GPU. NVIDIA shares capacity between L1, texture and shared memory. AMD provides a vector L1 and a separate local data share (LDS). On NVIDIA the combined capacity sets a ceiling on the two uses together.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>GPU</th>
+<th>Register file per unit</th>
+<th>L1 and scratchpad per unit</th>
+<th>Larger caches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A100</td>
+<td>256 KiB</td>
+<td>192 KiB combined</td>
+<td>40 MB L2</td>
+</tr>
+<tr>
+<td>H100</td>
+<td>256 KiB</td>
+<td>256 KiB combined</td>
+<td>50 MB L2</td>
+</tr>
+<tr>
+<td>GB200 GPU</td>
+<td>256 KiB</td>
+<td>256 KiB combined</td>
+<td>126 MB L2</td>
+</tr>
+<tr>
+<td>MI300X</td>
+<td>512 KiB vector, 12.5 KiB scalar</td>
+<td>32 KiB vector L1, 64 KiB LDS</td>
+<td>32 MiB L2, 256 MiB L3</td>
+</tr>
+<tr>
+<td>MI355X</td>
+<td>512 KiB vector, 12.5 KiB scalar</td>
+<td>32 KiB vector L1, 160 KiB LDS</td>
+<td>32 MiB L2, 256 MiB L3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://docs.nvidia.com/cuda/ampere-tuning-guide/index.html">Ampere</a>, <a href="https://docs.nvidia.com/cuda/hopper-tuning-guide/index.html">Hopper</a> and <a href="https://docs.nvidia.com/cuda/blackwell-tuning-guide/index.html">Blackwell</a> guides list 65,536 registers of 32 bits per SM and a limit of 255 per thread. A 256-thread block using 128 registers per thread needs 32,768 registers. Two such blocks consume the register budget. At 129 registers per thread even the unrounded demand exceeds half the file, leaving room for at most one block. Actual residency also depends on allocation granularity and shared memory.</p>
+<p><a href="https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html">AMD's architecture table</a> separates vector registers from scalar registers shared by a wave. A wave of 64 lanes using 128 vector registers per lane accounts for 32 KiB of vector storage. Placement across SIMD units and accumulator allocation constrain the available waves. A capacity ratio alone cannot predict occupancy. The 32 MiB L2 is distributed in 4 MiB slices across eight compute dies on these GPUs.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>TPU</th>
+<th>FP32 vector shape</th>
+<th>Bytes per vector</th>
+<th>VMEM per TensorCore</th>
+<th>TensorCores per chip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v5p</td>
+<td>8 by 128</td>
+<td>4,096</td>
+<td>64 MiB</td>
+<td>2</td>
+</tr>
+<tr>
+<td>v6e</td>
+<td>8 by 128</td>
+<td>4,096</td>
+<td>128 MiB</td>
+<td>1</td>
+</tr>
+<tr>
+<td>TPU7x</td>
+<td>8 by 128</td>
+<td>4,096</td>
+<td>64 MiB</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/jax-ml/jax/blob/main/jax/_src/tpu_info.py">JAX TPU hardware definitions</a> give lane geometry and vector memory (VMEM) per TensorCore. The <a href="https://docs.jax.dev/en/latest/pallas/tpu/details.html">Pallas programming guide</a> explains register tiling. A vector holds 1,024 FP32 elements. The cited interfaces do not give a comparable total allocatable vector register file. VMEM is explicitly managed SRAM. A TPU7x kernel running on one TensorCore cannot budget both cores' VMEM as a single 128 MiB buffer. <a href="https://docs.cloud.google.com/tpu/docs/ironwood-performance">Google's tuning guide</a> explains how compiler reservations further reduce the working space.</p>
+<h2 id="read-bandwidth-estimates-from-the-inside-out">Read bandwidth estimates from the inside out<a class="headerlink" href="#read-bandwidth-estimates-from-the-inside-out" title="Permanent link">¶</a></h2>
+<p>Register traffic, scratchpad traffic, cache hits and HBM transfers have different byte counts for the same kernel. For example, a vector add with two FP32 sources and one FP32 result accounts for 12 logical register bytes per lane. A fused multiply-add with three distinct FP32 sources accounts for 16. Reuse, instruction selection and operand forwarding change physical accesses. An apparent register TB/s number needs its instruction mix, clock, active units and read/write convention.</p>
+<p>For a reproducible local estimate, <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html">CUDA shared memory</a> has 32 banks with four bytes per bank per cycle. At an illustrative 1.8 GHz across 100 active SMs, a conflict-free access pattern gives a ceiling of 23.04 TB/s. This is a shared-memory calculation. An L1 hit or an L2 read follows another path. For a cache test, sweep working sets above L1 and below L2, then above L2. Record hit rates, reads and writes separately. On TPU, time a resident VMEM tile separately from its HBM transfer. The <a href="https://jax-ml.github.io/scaling-book/tpus/">JAX scaling guide</a> estimates TPU7x VMEM bandwidth at roughly seven times HBM bandwidth. Keep that estimate separate from device specifications.</p>
+<p><strong>Compare like measurements.</strong> An independent <a href="https://old.chipsandcheese.com/2024/06/25/testing-amds-giant-mi300x/">MI300X cache experiment</a> measured 11.9 TB/s at the 256 MB Infinity Cache. That is an L3 result. Comparing it directly to a GPU's L2 bandwidth would hide the difference in working-set size. The following figures illustrate how much the measurement boundary matters.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Device or model</th>
+<th>Path</th>
+<th>TB/s</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 SMs at 1.8 GHz</td>
+<td>Shared memory</td>
+<td>23.04</td>
+<td>Bank arithmetic</td>
+</tr>
+<tr>
+<td>MI300X</td>
+<td>Infinity Cache</td>
+<td>11.9</td>
+<td>Independent microbenchmark</td>
+</tr>
+<tr>
+<td>TPU7x</td>
+<td>VMEM to compute</td>
+<td>About 52</td>
+<td>Roughly seven times peak HBM</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a fair comparison, fix the useful operation, access pattern, precision and bytes counted. Report the tile size, cache residency and measured time. A kernel that reuses one HBM load through many register operations can report a high internal byte rate while moving very few bytes across the external memory bus.</p>
+<h2 id="budget-the-network-for-distributed-computation">Budget the network for distributed computation<a class="headerlink" href="#budget-the-network-for-distributed-computation" title="Permanent link">¶</a></h2>
+<p>The next table uses the RDMA ports of specific <a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm">Oracle Cloud bare-metal shapes</a> and Google's <a href="https://docs.cloud.google.com/tpu/docs/tpu7x">per-chip data center network figures</a>. It excludes general-purpose host Ethernet. Divide the advertised bit rate by eight for bytes, then divide a shared host budget by the number of participating accelerators. The final column is an ideal equal share in one direction.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Deployment</th>
+<th>Accelerators</th>
+<th>Scale-out provision</th>
+<th>GB/s each</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OCI A100-v2.8</td>
+<td>8</td>
+<td>16 by 100 Gb/s</td>
+<td>25</td>
+</tr>
+<tr>
+<td>OCI H100.8</td>
+<td>8</td>
+<td>16 by 200 Gb/s</td>
+<td>50</td>
+</tr>
+<tr>
+<td>OCI GB200.4</td>
+<td>4</td>
+<td>4 by 400 Gb/s</td>
+<td>50</td>
+</tr>
+<tr>
+<td>OCI MI300X.8</td>
+<td>8</td>
+<td>8 by 400 Gb/s</td>
+<td>50</td>
+</tr>
+<tr>
+<td>OCI MI355X.8</td>
+<td>8</td>
+<td>8 by 400 Gb/s</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Google TPU v5p</td>
+<td>1 chip</td>
+<td>50 Gb/s per chip</td>
+<td>6.25</td>
+</tr>
+<tr>
+<td>Google TPU v6e</td>
+<td>1 chip</td>
+<td>100 Gb/s per chip</td>
+<td>12.5</td>
+</tr>
+<tr>
+<td>Google TPU7x</td>
+<td>1 chip</td>
+<td>100 Gb/s per chip</td>
+<td>12.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>A host boundary need not be a fabric boundary. TPU ICI can cross hosts within a slice. A GB200 NVLink domain can span a rack. Check which path a collective actually uses. The <a href="https://docs.cloud.google.com/tpu/docs/v6e">v6e specification</a> gives 800 GB/s of bidirectional ICI per chip but only 3.2 TB/s of bisection bandwidth across a 256-chip pod. Concentrating traffic across one cut can saturate the cut before individual links reach their peaks.</p>
+<p><strong>Worked MoE dispatch.</strong> A rank has 8,192 tokens of width 4,096 in BF16. With top-two routing there are 16,384 assignments. Suppose half require an independent cross-host send. The outgoing payload is 8,192 times 4,096 times two bytes, or 64 MiB. At 50 GB/s that takes at least 1.34 ms. At 12.5 GB/s it takes at least 5.37 ms. A dependent combine of the same size doubles these bounds. The calculation excludes metadata, congestion, startup, imbalance and any reuse of rows sent to the same destination.</p>
+<p>Before enlarging an expert group, measure all-to-all at the routed message sizes and skew observed in training. Compare it with all-reduce for replicated gradients and point-to-point copies for cache handoff. Report the slowest rank and the time left exposed after overlap. A better HBM figure helps local kernels. It cannot remove an overloaded network cut.</p>
 <p>The remaining operator examples use the September 13 software baseline unless a version is named. The <a href="supplement-accelerator-platform-notes.html">platform notes</a> give implementation details for Pallas, HIP and NKI.</p>
 <h2 id="first-separate-the-layers">First separate the layers<a class="headerlink" href="#first-separate-the-layers" title="Permanent link">¶</a></h2>
 <p>CUDA names more than a kernel language: an application may depend on its runtime, libraries, compiler, graph execution, and development tools. Replacing CUDA C++ with Triton can change how kernels are written while leaving the application on NVIDIA hardware. Moving to AMD changes the underlying stack as well. Moving to TPU or Trainium changes the device execution model enough that a literal translation of warp-level code is usually the wrong starting point.</p>
-<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/accelerator_portability.svg" width="430" height="344" alt="Keep the model contract above the porting boundary. Below it, choose a supported implementation path and revalidate kernels, state layout, and distributed execution. These are representative paths, not an exhaustive compatibility matrix; Pallas also has GPU backends." loading="lazy"></div><a class="figure-open" href="assets/accelerator_portability.svg">Open full diagram ↗</a><figcaption><p>Keep the model contract above the porting boundary. Below it, choose a supported implementation path and revalidate kernels, state layout, and distributed execution. These are representative paths, not an exhaustive compatibility matrix; Pallas also has GPU backends.</p></figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/accelerator_portability.svg" width="430" height="344" alt="PORT THE CONTRACT; REVALIDATE THE EXECUTION" loading="lazy"></div><a class="figure-open" href="assets/accelerator_portability.svg">Open full diagram ↗</a><figcaption><p>Keep the model contract above the porting boundary. Below it, choose a supported implementation path and revalidate kernels, state layout, and distributed execution. These are representative paths, not an exhaustive compatibility matrix; Pallas also has GPU backends.</p></figcaption></figure>
 
 <p>There are three separate acceptance tests. <strong>Source portability</strong> asks how much code can be reused. <strong>Semantic portability</strong> asks whether it still implements the required computation and state transitions. <strong>Performance portability</strong> asks whether the target meets the workload's service objective. A successful import or compilation establishes none of the latter two by itself.</p>
 <p>We will follow that boundary in three stages: port an operator, place the model's state and compiled variants, then judge a deployment against the service's workload. Triton supplies the worked tiled kernel; HIP exposes block synchronization; TPU and NKI illustrate different tile schedules. At each stop, ask who owns the row, where working values live, how tails remain correct, and what evidence establishes performance.</p>
@@ -96,7 +358,7 @@
 <h2 id="carry-one-operation-across-the-boundary">Carry one operation across the boundary<a class="headerlink" href="#carry-one-operation-across-the-boundary" title="Permanent link">¶</a></h2>
 <p>Use RMSNorm as a small porting exercise before moving the whole model. For an input row <code>x</code> of actual width <code>N</code>, learned weights <code>w</code>, and positive epsilon, the operation is <code>y[i] = x[i] * rsqrt(sum(x[j]^2) / N + epsilon) * w[i]</code>. Unlike LayerNorm, it does not subtract a mean. The contract is short; the implementation decisions are not. Who owns a row? Where does its partial sum live? Which participants synchronize? What happens to a padded lane?</p>
 <p>For the examples here, input rows and weights are separate read-only tensors; the output is newly allocated. Convert loaded values to FP32 before squaring and accumulating, then convert the final result to the output storage dtype.</p>
-<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/rmsnorm_port.svg" width="430" height="320" alt="Padding changes the tile, not the mathematical row width." loading="lazy"></div><a class="figure-open" href="assets/rmsnorm_port.svg">Open full diagram ↗</a><figcaption><p>Padding changes the tile, not the mathematical row width.</p></figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram"><img src="assets/rmsnorm_port.svg" width="430" height="320" alt="RMSNORM: ACTUAL WIDTH AND MASKED LANES" loading="lazy"></div><a class="figure-open" href="assets/rmsnorm_port.svg">Open full diagram ↗</a><figcaption><p>Padding changes the tile, not the mathematical row width.</p></figcaption></figure>
 
 <p>For <code>x = [3, 4, 0]</code>, unit weights, and epsilon <code>1e-6</code>, the squared sum is 25. Using the actual width <code>N=3</code> in the mean-square term produces approximately <code>[1.0392304, 1.3856406, 0]</code>. Mistakenly using the padded width four produces approximately <code>[1.1999999, 1.5999999, 0]</code>. Both look plausible. A width-4096-only test would never expose this bug. The repository's <code>examples/accelerator_portability.py</code> provides a higher-precision CPU oracle and rejection tests for out-of-range arithmetic.</p>
 <p>Keep two references when validating a real kernel: higher-precision arithmetic for the mathematics, and a framework expression with the chosen accumulation and output dtypes. Set tolerances for a bounded activation range: finite FP32 inputs can still overflow when squared, and a very small positive epsilon can round to zero. Reduction trees and reciprocal-square-root implementations need not agree bitwise, but an overly loose tolerance can conceal a systematic error. Follow operator tests with model-quality checks; a training port also needs backward and gradient tests.</p>
@@ -171,5 +433,8 @@ rocprofv3-avail list --pmc
 <p>A portable block reduction cannot replace CUDA's literal 32 with a different number in only the lane-index expression. Subgroup width determines the shuffle tree, the count of partials, the neutral lanes in the final reduction, and the launch divisibility requirement. Write these as a single contract: for width <code>W</code> and block size <code>B</code>, a full-subgroup implementation requires <code>B mod W=0</code>, allocates <code>B/W</code> partials, and proves that the final subgroup has enough lanes or performs multiple rounds.</p>
 <p>If the target's subgroup width is selected at compile time, compile and test each supported choice. If it is variable, choose an API whose collectives describe the actual subgroup instead of assuming a fixed mask representation. The numerical operation can remain identical while the barrier scope and scratch-allocation contract change. A translation that preserves source syntax but violates those contracts is not a correct port.</p>
 <h2 id="other-execution-models">Other execution models<a class="headerlink" href="#other-execution-models" title="Permanent link">¶</a></h2>
-<p>The optional accelerator platform notes cover TPU/Pallas and Trainium/Neuron/NKI. Their tile and compilation models require target-specific work; a translated CUDA kernel does not establish compatibility. The remainder of this chapter returns to model state, compiled variants, and deployment acceptance.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="35-kernel-engineering-profiling-and-correctness.html"><small>← Previous</small>Kernel Engineering, Profiling, and Correctness</a><a href="37-model-portability-and-compiled-state.html"><small>Next →</small>Model Portability and Compiled State</a></nav><footer><p>Engineering Large Language Models</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
+<p>The optional accelerator platform notes cover TPU/Pallas and Trainium/Neuron/NKI. Their tile and compilation models require target-specific work; a translated CUDA kernel does not establish compatibility.</p>
+<h2 id="what-travels-across-accelerators">What travels across accelerators<a class="headerlink" href="#what-travels-across-accelerators" title="Permanent link">¶</a></h2>
+<p>A reduction has the same mathematical purpose on an NVIDIA GPU, an AMD GPU, and a TPU. The cost of sharing a partial sum depends on where it resides and which workers can reach it. Comparing register capacity per execution unit, memory bandwidth per device, and network capacity per host requires keeping those scopes distinct.</p>
+<p>Even when individual operations agree, a model may recompile for an unfamiliar shape or interpret saved state differently. Portability therefore needs a second test at the level of a complete request.</p></div></article><nav class="page-turn" aria-label="Reading navigation"><a href="35-kernel-engineering-profiling-and-correctness.html"><small>← Previous</small>Kernel Engineering, Profiling, and Correctness</a><a href="37-model-portability-and-compiled-state.html"><small>Next →</small>Model Portability and Compiled State</a></nav><footer><p>Engineering Large Language Models</p><p><a href="LICENSE-BOOK">CC BY 4.0</a> for text and figures · <a href="LICENSE-CODE">MIT</a> for code</p><p><a href="https://github.com/ykirpichev/llm-book-site/issues">Report a correction</a> · <a href="index.html#about-this-edition">Review &amp; validation</a></p></footer></main>
 </body></html>

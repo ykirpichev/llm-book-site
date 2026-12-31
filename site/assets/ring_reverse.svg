@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="247" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 247" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>RING BACKWARD / RETURN THE GRADIENTS TO THE KEY OWNER</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="247"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-247)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="247" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="196" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="234" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,468) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="215" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,430) scale(1,-1)">RING BACKWARD / RETURN THE GRADIENTS TO THE KEY OWNER</text>
+			<rect x="18" y="203" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="18" y="181" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,362) scale(1,-1)">Follow key block 0 through four query owners</text>
+			<rect x="18" y="115" width="82" height="43" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="44.57109375" y="139.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,279) scale(1,-1)">Rank 0</text>
+			<text x="34.056640625" y="127.5" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,255) scale(1,-1)">Add from Q0</text>
+			<path d="M 102,136 L 119,136 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="119 136, 114.6121 138.3971, 114.6121 133.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="121" y="115" width="82" height="43" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="147.57109375" y="139.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,279) scale(1,-1)">Rank 1</text>
+			<text x="137.056640625" y="127.5" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,255) scale(1,-1)">Add from Q1</text>
+			<path d="M 205,136 L 222,136 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="222 136, 217.6121 138.3971, 217.6121 133.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="224" y="115" width="82" height="43" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="250.57109375" y="139.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,279) scale(1,-1)">Rank 2</text>
+			<text x="240.056640625" y="127.5" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,255) scale(1,-1)">Add from Q2</text>
+			<path d="M 308,136 L 325,136 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="325 136, 320.6121 138.3971, 320.6121 133.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="327" y="115" width="82" height="43" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="353.57109375" y="139.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,279) scale(1,-1)">Rank 3</text>
+			<text x="343.056640625" y="127.5" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,255) scale(1,-1)">Add from Q3</text>
+			<text x="145.5618896484375" y="94" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,188) scale(1,-1)">Three sends carry K, V, dK and dV</text>
+			<path d="M 368,112 L 368,74 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 368,74 L 59,74 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 59,74 L 59,112 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="59 112, 56.60287 107.6121, 61.39713 107.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<text x="127.15283203125" y="52" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(67%,25%,18%); stroke:none;" transform="translate(0,104) scale(1,-1)">Final send returns only dK and dV to rank 0</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Each rank keeps its own dQ. Other key blocks circulate at the same time.</text>
+		</g>
+	</g>
+</svg>

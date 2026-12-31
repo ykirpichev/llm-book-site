@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="240" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 240" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>TWO READS / WHERE DID THE ANSWER GO WRONG?</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="240"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-240)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="240" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="189" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="227" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,454) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="208" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,416) scale(1,-1)">TWO READS / WHERE DID THE ANSWER GO WRONG?</text>
+			<rect x="18" y="196" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="50.04541015625" y="181" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,362) scale(1,-1)">Start key</text>
+			<text x="203.8419189453125" y="181" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,362) scale(1,-1)">Alias</text>
+			<text x="345.647705078125" y="181" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,362) scale(1,-1)">Answer</text>
+			<rect x="18" y="128" width="100" height="33" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="46.73046875" y="141.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,283) scale(1,-1)">Account 8</text>
+			<rect x="164" y="128" width="100" height="33" rx="5" ry="5" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="197.865234375" y="141.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,283) scale(1,-1)">Route 3</text>
+			<rect x="311" y="128" width="100" height="33" rx="5" ry="5" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="344.865234375" y="141.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,283) scale(1,-1)">Depot 5</text>
+			<path d="M 122,144 L 160,144 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="160 144, 155.6121 146.3971, 155.6121 141.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 268,144 L 306,144 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="306 144, 301.6121 146.3971, 301.6121 141.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="18" y="62" width="100" height="33" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="44.521874999999994" y="75.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,151) scale(1,-1)">Skip read 1</text>
+			<rect x="164" y="62" width="100" height="33" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="197.865234375" y="75.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,151) scale(1,-1)">Route 7</text>
+			<rect x="311" y="62" width="100" height="33" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="344.865234375" y="75.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,151) scale(1,-1)">Depot 2</text>
+			<path d="M 122,78 L 160,78 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="160 78, 155.6121 80.39713, 155.6121 75.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 268,78 L 306,78 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="306 78, 301.6121 80.39713, 301.6121 75.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="157.322265625" y="107" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,214) scale(1,-1)">Repeat with the known alias</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Illustrative trace. The second read succeeds with Route 7, isolating a first-read failure.</text>
+		</g>
+	</g>
+</svg>

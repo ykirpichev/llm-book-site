@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="220" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 220" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>RoPE / THE SAME GAP AFTER A COMMON SHIFT</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="220"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-220)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="220" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="169" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="207" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,414) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="188" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,376) scale(1,-1)">RoPE / THE SAME GAP AFTER A COMMON SHIFT</text>
+			<rect x="18" y="176" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 43,100 L 167,100 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 105,51 L 105,161 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 105,100 L 154.983395,110.132136 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="154.9834 110.1321, 150.2067 111.6097, 151.1592 106.911" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="163.67498053681072" y="109.51616784008885" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,219) scale(1,-1)">K</text>
+			<path d="M 105,100 L 123.480245,147.533993 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="123.4802 147.534, 119.656 144.3129, 124.1245 142.5757" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<text x="124.52275239921794" y="155.71846241593525" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(67%,25%,18%); stroke:none;" transform="translate(0,311) scale(1,-1)">Q</text>
+			<path d="M 126.561465,104.370725 L 126.246374,105.708906 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 126.246374,105.708906 L 125.848316,107.024793 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 125.848316,107.024793 L 125.368846,108.313249 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 125.368846,108.313249 L 124.809836,109.569242 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 124.809836,109.569242 L 124.173469,110.787867 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 124.173469,110.787867 L 123.462231,111.964365 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 123.462231,111.964365 L 122.678897,113.094143 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 122.678897,113.094143 L 121.826528,114.172789 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 121.826528,114.172789 L 120.908452,115.19609 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 120.908452,115.19609 L 119.928253,116.160051 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 119.928253,116.160051 L 118.88976,117.060907 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 118.88976,117.060907 L 117.797028,117.895141 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 117.797028,117.895141 L 116.654324,118.659495 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 116.654324,118.659495 L 115.466109,119.350983 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 115.466109,119.350983 L 114.237025,119.966907 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 114.237025,119.966907 L 112.971871,120.50486 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="70.0474853515625" y="39" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,78) scale(1,-1)">Positions 1 and 6</text>
+			<path d="M 258,100 L 382,100 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 320,51 L 320,161 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 320,100 L 338.480245,147.533993 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="338.4802 147.534, 334.656 144.3129, 339.1245 142.5757" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="339.75932466484295" y="155.71846241593525" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,311) scale(1,-1)">K</text>
+			<path d="M 320,100 L 289.986443,141.233317 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="289.9864 141.2333, 290.6307 136.275, 294.5068 139.0964" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<text x="279.61864348010073" y="147.93527344063418" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(67%,25%,18%); stroke:none;" transform="translate(0,295) scale(1,-1)">Q</text>
+			<path d="M 327.971871,120.50486 L 326.675586,120.962742 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 326.675586,120.962742 L 325.353233,121.338765 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 325.353233,121.338765 L 324.009977,121.631461 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 324.009977,121.631461 L 322.651061,121.839686 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 322.651061,121.839686 L 321.281793,121.962628 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 321.281793,121.962628 L 319.907519,121.999806 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 319.907519,121.999806 L 318.533607,121.951075 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 318.533607,121.951075 L 317.165421,121.816626 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 317.165421,121.816626 L 315.808304,121.596983 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 315.808304,121.596983 L 314.467555,121.293005 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 314.467555,121.293005 L 313.148411,120.905878 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 313.148411,120.905878 L 311.856022,120.437114 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 311.856022,120.437114 L 310.595435,119.888543 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 310.595435,119.888543 L 309.371572,119.262308 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 309.371572,119.262308 L 308.189213,118.560854 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 308.189213,118.560854 L 307.052975,117.786921 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="282.683837890625" y="39" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,78) scale(1,-1)">Positions 6 and 11</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Both start at (1, 0). At 0.2 radians per token, each gold arc spans one radian.</text>
+		</g>
+	</g>
+</svg>

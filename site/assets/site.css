@@ -61,15 +61,22 @@ main{margin-left:var(--sidebar);padding:45px clamp(25px,5vw,85px) 24px;max-width
 .table-scroll{overflow-x:auto;width:100%;margin:26px 0}
 .table-scroll table{border-collapse:collapse;width:100%;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.6;min-width:470px}
 .table-scroll th{background:#e5ecdf;text-align:left;font-weight:650}
-.table-scroll :is(th,td){overflow-wrap:normal}
-@media screen and (max-width:600px){
+.table-scroll :is(th,td){overflow-wrap:normal;font-variant-numeric:tabular-nums}
+.table-scroll code{font-size:.95em}
+.table-scroll th{color:#183f37}
+@media screen {
+  .table-scroll table:has(th:nth-child(5)){min-width:620px}
+  .table-scroll table:has(th:nth-child(6)){min-width:700px}
+  .table-scroll table:has(th:nth-child(3)) :is(th,td){min-width:108px}
+}
+@media screen and (max-width:900px){
   .table-scroll table:not(:has(th:nth-child(4))){min-width:0}
   .table-scroll table :is(th,td){padding:10px 6px}
 }
 .table-scroll td,.table-scroll th{padding:13px 14px;border:1px solid #dce2d6;vertical-align:top}
 .table-scroll tr:nth-child(even){background:#f2f4ed}figure{margin:32px 0;border:1px solid var(--line);background:white;border-radius:6px;overflow:hidden}
 .figure-scroll{overflow-x:auto;padding:18px}
-.figure-scroll img{display:block;width:100%;min-width:540px;max-width:850px;margin:auto}figcaption{font-family:system-ui,-apple-system,sans-serif;font-size:12px;line-height:1.65;color:var(--muted);padding:14px 20px;border-top:1px solid var(--line);background:#f5f6f0}figcaption p{margin:0!important}
+.figure-scroll img{display:block;width:100%;min-width:540px;max-width:850px;margin:auto}figcaption{font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.55;color:var(--muted);padding:14px 20px;border-top:1px solid var(--line);background:#f5f6f0}figcaption p{margin:0!important}
 .equation{background:#f0f3eb}
 .equation-expression{font-family:"Cambria Math",Georgia,serif;font-size:20px;line-height:1.8;overflow-x:auto;white-space:nowrap;padding:22px}
 .equation sub,.equation sup{font-size:.72em}
@@ -120,6 +127,22 @@ main{margin-left:var(--sidebar);padding:45px clamp(25px,5vw,85px) 24px;max-width
 .equation-expression svg{display:block;margin:8px auto;max-width:none}
 .inline-math{display:inline-block;vertical-align:middle;line-height:1}
 .inline-math svg{display:block;max-width:none}
+@media screen {
+  .figure-scroll img{min-width:680px}
+  .figure-scroll.overview img{min-width:0}
+  .figure-open{font-size:13px;text-decoration:underline;padding:10px}
+  .visual-tools{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap}
+  .visual-tools button{font:600 13px var(--sans);color:var(--accent);padding:9px 13px;border-radius:5px;border:1px solid var(--line);background:var(--panel)}
+  .visual-tools:has(button:not([hidden])){padding:8px 4px 12px}
+  .scroll-tip{margin:0 0 4px;font:500 12px/1.5 var(--sans);text-align:center;color:#335c55}
+  .table-scroll:has(+.scroll-tip){margin-bottom:6px}
+}
+@media print {
+  .visual-tools,.scroll-tip{display:none}
+  .equation-expression svg{max-width:100%;height:auto}
+  .table-scroll table{min-width:0;table-layout:fixed}
+  .table-scroll :is(th,td){overflow-wrap:anywhere;padding:5px}
+}
 
 /* Illustrated reader */
 :root{
