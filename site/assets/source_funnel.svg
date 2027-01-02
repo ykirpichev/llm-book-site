@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="259" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 259" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>FROM RETRIEVED PARAGRAPH TO VERIFIED SPAN</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="259"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-259)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="259" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="208" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="246" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,492) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="227" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,454) scale(1,-1)">FROM RETRIEVED PARAGRAPH TO VERIFIED SPAN</text>
+			<rect x="18" y="215" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="18" y="174" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">Questions</text>
+			<rect x="112" y="167" width="232" height="22" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="112" y="167" width="232.0" height="22" rx="2" ry="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="124" y="174" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,348) scale(1,-1)">256</text>
+			<text x="18" y="136" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,272) scale(1,-1)">Source in top five</text>
+			<rect x="112" y="129" width="232" height="22" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="112" y="129" width="215.6875" height="22" rx="2" ry="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="124" y="136" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,272) scale(1,-1)">238</text>
+			<text x="360" y="136" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(67%,25%,18%); stroke:none;" transform="translate(0,272) scale(1,-1)">18 lost</text>
+			<text x="18" y="98" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,196) scale(1,-1)">Source selected</text>
+			<rect x="112" y="91" width="232" height="22" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="112" y="91" width="185.78125" height="22" rx="2" ry="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="124" y="98" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,196) scale(1,-1)">205</text>
+			<text x="360" y="98" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(67%,25%,18%); stroke:none;" transform="translate(0,196) scale(1,-1)">33 lost</text>
+			<text x="18" y="60" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,120) scale(1,-1)">Exact with source</text>
+			<rect x="112" y="53" width="232" height="22" rx="2" ry="2" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="112" y="53" width="159.5" height="22" rx="2" ry="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="124" y="60" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,120) scale(1,-1)">176</text>
+			<text x="360" y="60" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(67%,25%,18%); stroke:none;" transform="translate(0,120) scale(1,-1)">29 lost</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">A hit requires the annotated paragraph. The final check also requires an exact answer.</text>
+		</g>
+	</g>
+</svg>

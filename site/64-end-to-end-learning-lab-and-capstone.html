@@ -16,6 +16,7 @@
 <main id="main" tabindex="-1"><div class="breadcrumb"><a href="index.html#contents">All chapters</a><span>/</span>Part IX - Field Reference</div><article><header class="chapter-header"><p class="eyebrow">Chapter 64</p><h1>End-to-End Learning Lab and Capstone</h1></header><details class="page-toc"><summary>On this page</summary><div class="toc">
 <ul>
 <li><a href="#worked-capstone-review-a-plausible-service-that-cannot-be-admitted">Worked capstone review: a plausible service that cannot be admitted</a></li>
+<li><a href="#check-the-experiment-before-committing-a-gpu">Check the experiment before committing a GPU</a></li>
 <li><a href="#reproduce-the-connected-six-stage-experiment">Reproduce the connected six-stage experiment</a></li>
 <li><a href="#reproduce-the-next-six-depth-experiments">Reproduce the next six depth experiments</a></li>
 <li><a href="#reproduce-the-reliability-and-systems-route">Reproduce the reliability and systems route</a></li>
@@ -95,10 +96,18 @@ assert 30 * 2 &gt; 50
 </tbody>
 </table></div>
 <p>The completed review is therefore <strong>revise before canary</strong>. It identifies which assumption to change and which evidence would reopen the decision. A passing CPU arithmetic check cannot fill the missing latency, quality or authority results. Keep this distinction in the final capstone submission: calculations eliminate inconsistent plans, executable references establish local invariants, and workload experiments decide whether the complete service meets its contract.</p>
+<h2 id="check-the-experiment-before-committing-a-gpu">Check the experiment before committing a GPU<a class="headerlink" href="#check-the-experiment-before-committing-a-gpu" title="Permanent link">¶</a></h2>
+<p>Extract the laboratory companion linked in the reading guide. The file <code>SHA256SUMS</code> identifies the version of every included program and data file. Verify it before making local edits. The 23 short programs under <code>standalone</code> run with Python 3.12 alone. For the measurement exercises, install the requirements in <code>examples/measurements</code> in a fresh environment.</p>
+<p>Example status: Requires the source checkout (<a href="llm-labs-v1.zip" download>download labs</a>). Run from the extracted directory on macOS or Linux.</p>
+<pre><code class="language-sh">shasum -a 256 -c SHA256SUMS
+python -m unittest discover -s tests -p test_measurements.py
+python -m examples.precision_drift --steps 10 --interval 5
+</code></pre>
+<p>The tests recompute the rates from the recorded times and check that the two fault-study runs agree before the intervention. They also feed the attention checker a result that uses only the first key. A checker that accepts that row cannot detect the masking error in Chapter 35. The last command trains a fresh model for ten steps. Use the full run in Chapter 8 to compare convergence.</p>
 <h2 id="reproduce-the-connected-six-stage-experiment">Reproduce the connected six-stage experiment<a class="headerlink" href="#reproduce-the-connected-six-stage-experiment" title="Permanent link">¶</a></h2>
 <p>The October 18 learning path completes a bounded reference implementation across the six highest-priority review gaps. It trains a small Transformer, adapts it through several objectives, measures its generated HTTP streams, integrates a registered operation into a compiled model, evaluates learned tool actions, and seals the resulting artifacts into a verifiable local bundle. Its finite inventory domain is deliberately inspectable. It complements the larger documentation-service capstone below rather than claiming to have trained a general documentation assistant.</p>
 <p>Use Python 3.12 in a separate environment with <code>requirements-lifecycle.txt</code>. No model download or paid API is required. The complete command needs permission to bind a loopback socket and an available host compiler for the Inductor experiment. It refuses to reuse an existing output directory. The individual commands in Parts II, III, IV, and VI provide checkpoints for inspecting each stage before proceeding.</p>
-<p>Example status: Requires the source checkout. Full CPU experiment. Output names are examples and must point to a fresh directory.</p>
+<p>Example status: Requires the source checkout (<a href="llm-labs-v1.zip" download>download labs</a>). Full CPU experiment. Output names are examples and must point to a fresh directory.</p>
 <pre><code class="language-bash">python -m venv /tmp/book-lifecycle-env
 /tmp/book-lifecycle-env/bin/python -m pip install \
   -r requirements-lifecycle.txt
@@ -149,14 +158,14 @@ assert 30 * 2 &gt; 50
 <p>The sealing step checks that the training result, streaming server, compiler experiment, and post-training branches reference the same base checkpoint. It verifies that all checkpoints carry the same data identity, that agent trials name those checkpoint hashes, and that the profiler trace matches its recorded digest. It then inventories the output files and the experiment source hashes. A digest binds bytes; it is not a signature proving who ran them, and this local bundle is not a deployment authorization.</p>
 <p>The release candidate is the group-relative branch declared by the recipe. It is not selected by sorting held-out test scores after the run. The decision compares it with the fixed workflow. If the workflow completes at least as many greedy tasks, the bundle records <code>retain_workflow</code>: the finite task does not justify adding model-token cost for equal or worse completion. If the candidate performs better, the code records <code>investigate_candidate</code>, not automatic deployment. Broader confirmation, operational budgets, and an appropriate workload would still be required.</p>
 <p>The corruption drill copies the release to a temporary directory, alters the candidate checkpoint, and requires hash verification to fail before any model is loaded. Restoring the original file makes the same bundle verify again. This demonstrates detection and restoration of a local artifact mismatch. It does not simulate a distributed rollback, preserve external service compatibility, or secure the bundle against an attacker who can replace both files and manifest.</p>
-<p>Example status: Requires the source checkout. Verification of an already completed bundle. Verification skips training and model execution.</p>
+<p>Example status: Requires the source checkout (<a href="llm-labs-v1.zip" download>download labs</a>). Verification of an already completed bundle. Verification skips training and model execution.</p>
 <pre><code class="language-bash">python -m examples.lifecycle.capstone \
   --verify output/experiments/my-lifecycle
 </code></pre>
 <p>Keep the evidence hierarchy intact when extending the experiment. A new pretrained checkpoint requires a new tokenizer/configuration contract and task evaluation; a production serving engine requires target execution and identity checks; unrestricted language actions require parsing, schema validation, and new adversarial cases. The current CPU experiment demonstrates the complete path on a finite domain. It does not close the separate acceptance gates for natural-language generalization, long-horizon agent RL, NVIDIA performance, or production-scale service reliability.</p>
 <h2 id="reproduce-the-next-six-depth-experiments">Reproduce the next six depth experiments<a class="headerlink" href="#reproduce-the-next-six-depth-experiments" title="Permanent link">¶</a></h2>
 <p>The second extension route addresses F02, F04, F06, F08, F09, and F11 from the technical-depth review, in that order. It uses the modern decoder introduced in the first route; the original F01 requirement for a complete padding and backend-equivalence matrix remains broader than simply supplying that architecture. The new modules live in <code>examples/depth</code>, preserving the first route's source and checkpoint identities.</p>
-<p>Example status: Requires the source checkout. CPU route using an existing completed lifecycle. Install <code>requirements-lifecycle.txt</code> in Python 3.12.</p>
+<p>Example status: Requires the source checkout (<a href="llm-labs-v1.zip" download>download labs</a>). CPU route using an existing completed lifecycle. Install <code>requirements-lifecycle.txt</code> in Python 3.12.</p>
 <pre><code class="language-bash">python -m examples.depth.run \
   --source output/experiments/my-lifecycle \
   --output output/experiments/my-next-six
@@ -168,7 +177,7 @@ python -m examples.verify_tensor_tests
 <p>The retained guide, <code>docs/next-six-gaps-2026-10-18.md</code>, links the six reports, traces, figures, and exact commands. Read outcome scope alongside each number: the long-context tasks use synthetic symbols, FP8 uses a numerical simulator, packed inference uses explicit FP32 expansion, the budget controller replays measured candidate pools, and the causal profile targets CPU. These experiments make the mechanisms inspectable and repeatable while leaving native FP8 and accelerator-specific validation visible as remaining work.</p>
 <h2 id="reproduce-the-reliability-and-systems-route">Reproduce the reliability and systems route<a class="headerlink" href="#reproduce-the-reliability-and-systems-route" title="Permanent link">¶</a></h2>
 <p>The next route starts with evaluator reliability and decoder correctness, then proceeds through hybrid training, a trained MoE router, rollout/learner probability diagnosis, learned retrieval, memory selection, and an execution boundary. The eight modules live in <code>examples/reliability</code>. They reuse the earlier SFT checkpoint where appropriate, while keeping prior experiment sources unchanged.</p>
-<p>Example status: Requires the source checkout. Use macOS with <code>sandbox-exec</code>, local sockets for CPU/Gloo and Python 3.12 with <code>requirements-systems.txt</code>.</p>
+<p>Example status: Requires the source checkout (<a href="llm-labs-v1.zip" download>download labs</a>). Use macOS with <code>sandbox-exec</code>, local sockets for CPU/Gloo and Python 3.12 with <code>requirements-systems.txt</code>.</p>
 <pre><code class="language-bash">python -m examples.reliability.run \
   --source output/experiments/my-lifecycle \
   --output output/experiments/my-systems
@@ -179,7 +188,7 @@ python -m unittest tests.test_reliability -v
 <p>The guide <code>docs/reliability-systems-2026-10-18.md</code> links the measurements, source identities, and validation records. The manifest binds artifacts and source snapshots and rejects missing or altered files. Model correctness, grader validity, and sandbox effectiveness are checked separately; artifact hashes cannot prove them. The experiments demonstrate finite-domain and local-process behavior. Human adjudication, general-language retrieval quality, accelerator collectives, live distributed-rank recovery, and production security remain distinct claims requiring additional evidence.</p>
 <h2 id="reproduce-the-natural-language-application-and-human-review">Reproduce the natural-language application and human review<a class="headerlink" href="#reproduce-the-natural-language-application-and-human-review" title="Permanent link">¶</a></h2>
 <p>The first application-depth extension replaces symbolic actions and passage IDs with free-form answers over real pinned Python documentation. It preserves the earlier experiments as separate evidence. Create a Python 3.12 environment with <code>requirements-natural-language.txt</code>; the corpus is included with upstream provenance and license, while the pretrained weights are obtained separately.</p>
-<p>Example status: Requires the source checkout. Model download and evaluation. The first command accesses a public model repository, and evaluation then runs locally.</p>
+<p>Example status: Requires the source checkout (<a href="llm-labs-v1.zip" download>download labs</a>). Model download and evaluation. The first command accesses a public model repository, and evaluation then runs locally.</p>
 <pre><code class="language-bash">python -m examples.natural_language.download \
   --cache-dir output/models/natural-language
 python -m examples.natural_language.run \
@@ -191,7 +200,7 @@ python -m unittest tests.test_natural_language -v
 </code></pre>
 <p>Every output directory must be new. The completed bundle contains configuration, source chunks, questions, exact prompts and tokens, answers, automatic diagnostics, a blinded review packet, a separate method key, and integrity hashes. An interrupted run retains completed answers but has no successful final manifest. The four-question development probe is separate from the canonical complete run; its outputs are not an additional independent confirmation sample.</p>
 <p>Open the generated <code>review.html</code> locally, or use <code>review-packet.json</code> and <code>ratings-template.json</code>. Two people should independently score the same prespecified subset, export their own files, and keep those files outside the sealed run. The importer rejects absent scores and mismatched packet identities. It reports disagreement and missing coverage without claiming a human evaluation has occurred merely because a template exists.</p>
-<p>Example status: Requires the source checkout. Import after two real reviewers have supplied completed rating files.</p>
+<p>Example status: Requires the source checkout (<a href="llm-labs-v1.zip" download>download labs</a>). Import after two real reviewers have supplied completed rating files.</p>
 <pre><code class="language-bash">python -m examples.natural_language.assessment \
   --run output/experiments/my-natural-language \
   --ratings reviewer-a.json reviewer-b.json \

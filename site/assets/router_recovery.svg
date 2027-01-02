@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="261" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 261" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>ROUTER FEEDBACK BEFORE AND AFTER A FORCED ROUTE</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="261"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-261)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="261" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="210" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="248" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,496) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="229" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,458) scale(1,-1)">ROUTER FEEDBACK BEFORE AND AFTER A FORCED ROUTE</text>
+			<rect x="18" y="217" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="94" y="57" width="63" height="118" style="stroke: rgb(98%,94%,85%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<path d="M 37,57 L 333,57 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="27.55078125" y="54" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,108) scale(1,-1)">0</text>
+			<path d="M 37,86 L 333,86 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="16.4296875" y="83" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,166) scale(1,-1)">0.25</text>
+			<path d="M 37,115 L 333,115 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="20.87890625" y="112" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,224) scale(1,-1)">0.5</text>
+			<path d="M 37,144 L 333,144 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="16.4296875" y="141" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,282) scale(1,-1)">0.75</text>
+			<path d="M 37,173 L 333,173 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="27.55078125" y="170" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,340) scale(1,-1)">1</text>
+			<text x="54.326171875" y="41" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,82) scale(1,-1)">119</text>
+			<text x="97.326171875" y="41" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,82) scale(1,-1)">120</text>
+			<text x="140.326171875" y="41" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,82) scale(1,-1)">139</text>
+			<text x="183.326171875" y="41" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,82) scale(1,-1)">140</text>
+			<text x="226.326171875" y="41" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,82) scale(1,-1)">160</text>
+			<text x="269.326171875" y="41" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,82) scale(1,-1)">200</text>
+			<text x="312.326171875" y="41" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,82) scale(1,-1)">240</text>
+			<path d="M 61,137.184098 L 104,57 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 104,57 L 147,57 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 147,57 L 190,115.890433 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 190,115.890433 L 233,110.743516 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 233,110.743516 L 276,108.917672 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 276,108.917672 L 319,114.424856 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<rect x="59" y="135.18409822909337" width="4" height="4.0" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="102" y="55.0" width="4" height="4.0" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="145" y="55.0" width="4" height="4.0" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="188" y="113.89043312821397" width="4" height="4.0" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="231" y="108.74351635739951" width="4" height="4.0" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="274" y="106.91767219250318" width="4" height="4.0" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="317" y="112.42485574085865" width="4" height="4.0" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 340,134 L 353,134 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="358" y="131" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,262) scale(1,-1)">Information</text>
+			<path d="M 61,67.447238 L 104,148.819208 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 104,148.819208 L 147,117.854617 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 147,117.854617 L 190,118.236443 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 190,118.236443 L 233,70.747001 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 233,70.747001 L 276,62.498475 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 276,62.498475 L 319,57.351504 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<rect x="59" y="65.44723764052226" width="4" height="4.0" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<rect x="102" y="146.81920774777728" width="4" height="4.0" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<rect x="145" y="115.85461743672688" width="4" height="4.0" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<rect x="188" y="116.2364432613055" width="4" height="4.0" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<rect x="231" y="68.74700102210045" width="4" height="4.0" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<rect x="274" y="60.498475204842784" width="4" height="3.999999999999993" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<rect x="317" y="55.35150392066377" width="4" height="4.0" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<path d="M 340,113 L 353,113 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="358" y="110" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(67%,25%,18%); stroke:none;" transform="translate(0,220) scale(1,-1)">Error</text>
+			<text x="104.216796875" y="186" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(56%,34%,2%); stroke:none;" transform="translate(0,372) scale(1,-1)">Forced pair</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Checkpoints are equally spaced here. The two curves show nats and mean squared error.</text>
+		</g>
+	</g>
+</svg>

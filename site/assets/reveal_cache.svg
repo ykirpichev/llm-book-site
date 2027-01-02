@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="262" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 262" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>TWO REVEAL ORDERS / ONE ANSWER</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="262"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-262)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="262" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="211" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="249" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,498) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="230" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,460) scale(1,-1)">TWO REVEAL ORDERS / ONE ANSWER</text>
+			<rect x="18" y="218" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="15" y="98" width="87" height="44" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="37.476611328125" y="117.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.6px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,234) scale(1,-1)">Two holes</text>
+			<text x="39.572265625" y="81" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,162) scale(1,-1)">One state</text>
+			<rect x="157" y="150" width="113" height="40" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="196.5" y="173.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,346) scale(1,-1)">Left first</text>
+			<text x="200.978271484375" y="161.0" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,322) scale(1,-1)">i then j</text>
+			<text x="198.9921875" y="138" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,276) scale(1,-1)">4 states</text>
+			<rect x="157" y="52" width="113" height="40" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="193.432861328125" y="75.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,150) scale(1,-1)">Right first</text>
+			<text x="200.978271484375" y="63.0" style="font-family: Arial, sans-serif; font-size: 8.5px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,126) scale(1,-1)">j then i</text>
+			<text x="198.9921875" y="40" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,80) scale(1,-1)">4 states</text>
+			<rect x="325" y="98" width="89" height="44" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="353.71875" y="123.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,246) scale(1,-1)">Pair (i, j)</text>
+			<text x="341.482421875" y="111.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,222) scale(1,-1)">Sum both paths</text>
+			<path d="M 103,128 L 129,128 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 129,128 L 129,170 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 129,170 L 156,170 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="156 170, 151.6121 172.3971, 151.6121 167.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 271,170 L 299,170 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 299,170 L 299,128 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 299,128 L 324,128 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="324 128, 319.6121 130.3971, 319.6121 125.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,34%,2%); fill-rule: evenodd;"/>
+			<path d="M 103,111 L 129,111 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 129,111 L 129,72 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 129,72 L 156,72 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="156 72, 151.6121 74.39713, 151.6121 69.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 271,72 L 299,72 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 299,72 L 299,111 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 299,111 L 324,111 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="324 111, 319.6121 113.3971, 319.6121 108.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,34%,2%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">One initial state plus eight partial answers determine all 32 path probabilities.</text>
+		</g>
+	</g>
+</svg>

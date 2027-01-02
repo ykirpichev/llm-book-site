@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="248" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 248" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>ONE QUERY HEAD / A SHARED LATENT CACHE</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="248"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-248)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="248" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="197" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="235" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,470) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="216" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,432) scale(1,-1)">ONE QUERY HEAD / A SHARED LATENT CACHE</text>
+			<rect x="18" y="204" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="15" y="134" width="82" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="31.791406249999998" y="158.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,316) scale(1,-1)">Query head</text>
+			<text x="38.1421875" y="146.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,292) scale(1,-1)">q and qR</text>
+			<rect x="119" y="134" width="93" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="137.3791015625" y="158.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,316) scale(1,-1)">Project query</text>
+			<text x="134.3154296875" y="146.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,292) scale(1,-1)">U transpose × q</text>
+			<rect x="234" y="134" width="76" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="259.77109375" y="158.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,316) scale(1,-1)">Score</text>
+			<text x="244.3625" y="146.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,292) scale(1,-1)">and normalize</text>
+			<rect x="332" y="134" width="82" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="350.5080078125" y="158.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,316) scale(1,-1)">Sum latent</text>
+			<text x="358.8181640625" y="146.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,292) scale(1,-1)">vectors</text>
+			<path d="M 98,155 L 118,155 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="118 155, 113.6121 157.3971, 113.6121 152.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 213,155 L 233,155 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="233 155, 228.6121 157.3971, 228.6121 152.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 311,155 L 331,155 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="331 155, 326.6121 157.3971, 326.6121 152.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 56,133 L 56,110 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 56,110 L 250,110 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 250,110 L 250,132 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="250 132, 247.6029 127.6121, 252.3971 127.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="121.6484375" y="115" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,230) scale(1,-1)">Rotated query qR</text>
+			<rect x="20" y="54" width="153" height="41" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="46.858203124999996" y="77.5" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,155) scale(1,-1)">Shared cache per token</text>
+			<text x="44.159765625" y="65.5" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,131) scale(1,-1)">latent c and rotated key kR</text>
+			<path d="M 174,75 L 272,75 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 272,75 L 272,132 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="272 132, 269.6029 127.6121, 274.3971 127.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,34%,2%); fill-rule: evenodd;"/>
+			<text x="200.21484375" y="82" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(56%,34%,2%); stroke:none;" transform="translate(0,164) scale(1,-1)">c and kR</text>
+			<path d="M 173,61 L 311,61 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 311,61 L 311,111 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 311,111 L 373,111 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 373,111 L 373,132 Z" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="373 132, 370.6029 127.6121, 375.3971 127.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,34%,2%); fill-rule: evenodd;"/>
+			<text x="340" y="116" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(56%,34%,2%); stroke:none;" transform="translate(0,232) scale(1,-1)">c</text>
+			<rect x="330" y="43" width="86" height="42" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="346.59140625" y="67.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,134) scale(1,-1)">Project once</text>
+			<text x="356.7384765625" y="55.0" style="font-family: Arial, sans-serif; font-size: 8.8px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,110) scale(1,-1)">V × sum</text>
+			<path d="M 403,133 L 403,87 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="403 87, 405.3971 91.38791, 400.6029 91.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">The position term enters the score separately. Only the content query changes basis.</text>
+		</g>
+	</g>
+</svg>
