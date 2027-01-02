@@ -30,7 +30,10 @@
 <li><a href="#compression-shifts-the-optimum">Compression shifts the optimum</a></li>
 <li><a href="#choose-a-deployment-recipe-from-the-limiting-resource">Choose a deployment recipe from the limiting resource</a></li>
 <li><a href="#measure-what-a-matching-token-hides">Measure what a matching token hides</a></li>
-<li><a href="#separate-prefill-and-decode-in-a-precision-benchmark">Separate prefill and decode in a precision benchmark</a></li>
+<li><a href="#separate-prefill-and-decode-in-a-precision-benchmark">Separate prefill and decode in a precision benchmark</a><ul>
+<li><a href="#how-much-of-the-request-can-improve">How much of the request can improve?</a></li>
+</ul>
+</li>
 <li><a href="#quantization-validation-ladder">Quantization validation ladder</a></li>
 <li><a href="#multi-adapter-serving">Multi-adapter serving</a></li>
 <li><a href="#adapter-lifecycle-and-isolation">Adapter lifecycle and isolation</a></li>
@@ -97,7 +100,7 @@
 <p>Embedding weights, normalization weights, activations, and KV caches remain FP32. Packed linear weights and their row scales reduce persistent model storage, while each call creates an expanded FP32 weight and intermediate unpack tensors. The report gives exact resident tensor bytes and the largest expanded weight allocation. It does not claim these are the process peak or allocator-reserved memory. Measuring those requires an isolated process or a target-device allocator ledger that includes overlapping temporaries.</p>
 <p>The profiler labels every expansion <code>book_unpack_weight_to_fp32</code>. There are thirteen such regions per complete forward: six projections in each of two blocks plus the vocabulary head. The subsequent matrix multiplication is FP32. This trace is decisive evidence about what executed; a filename ending in INT4 is not. A fused production kernel would load the packed representation and perform its supported computation without this standalone expansion, subject to layout, group-size, shape, and device constraints.</p>
 <p>The timing contract uses batch one, 12- and 96-token prompts, three warmups, and ten measured trials. Prefill latency covers the model forward; decode latency covers sixteen cached token steps. It excludes tokenization, admission queues, network transport, and client parsing, so it is not end-to-end TTFT. On the recorded CPU path, INT4 decode takes roughly twice as long as FP32 despite the much smaller file. Extra unpack work overwhelms any storage advantage at this scale. The separate cold-load measurement is a single observation per format, not a stable load-time benchmark.</p>
-<p>Example status: Requires the source checkout. Checkpoint conversion, reload, quality, timing, and CPU profiler experiment.</p>
+<p>Example status: Requires the source checkout (<a href="llm-labs-v1.zip" download>download labs</a>). Checkpoint conversion, reload, quality, timing, and CPU profiler experiment.</p>
 <pre><code class="language-bash">python -m examples.depth.quantization \
   --checkpoint output/experiments/my-lifecycle/sft.pt \
   --output output/experiments/my-quantization
@@ -347,6 +350,9 @@
 <p>Time each window between device synchronizations. Divide global useful tokens by the slowest rank's elapsed time. For example, two ranks processing 128 streams for eight decode positions over 30 repetitions complete 61,440 positions. If the slower rank takes two seconds, aggregate throughput is 30,720 tokens/s. This arithmetic example is independent of any particular GPU. The lab reports a separate peak allocation and allocator reservation for training, prefill and decode. The maximum for each metric may come from a different rank.</p>
 <p><strong>Read memory in layers.</strong> An FP32 parameter plus its gradient and two FP32 Adam moments accounts for 16 bytes per parameter before temporary buffers. Moving the projection operands to NVFP4 leaves those persistent training bytes intact in this implementation. The peak also includes activations, temporary quantized weight orientations, scales and any live cache. Allocator reservations can persist after a tensor dies. PyTorch memory statistics exclude some driver and communication allocations. Pair them with device-wide observations before making a capacity decision.</p>
 <p><strong>Interpret the comparison table.</strong> Each run directory supplies a local BF16 denominator. A speedup of 1.2 means 20% more tokens per second. At fixed work this saves about 16.7% of the original time. A negative allocation delta means fewer peak allocated MiB on the busiest device. Accuracy deltas use percentage points. The same cached quality evaluation appears on both inference rows, so count it once. Across hosts compare the absolute rates of the shared BF16 and FP8 paths first. Only then ask how much extra benefit the Blackwell block-scaled formats delivered.</p>
+<h3 id="how-much-of-the-request-can-improve">How much of the request can improve?<a class="headerlink" href="#how-much-of-the-request-can-improve" title="Permanent link">¶</a></h3>
+<p>The two attention rows in Chapter 35 give a useful bound on a proposed optimization. Suppose a trace attributes 30% of the original request time to prompt attention and 20% to decode attention. The remaining half is unchanged. If the respective speedups were 10.57 and 1.92, the new time as a fraction of the original would be <code>0.30/10.57 + 0.20/1.92 + 0.50</code>, about 0.633. The whole request would speed up by a factor of 1.58.</p>
+<p>Those fractions are illustrative. For a precision change, measure them again with the same prompt lengths and output lengths. Include conversion, packing and cache reads in the affected phases. If some of that work overlaps communication, count only the change on the critical path. A kernel trace supplies the candidate savings. A replay of completed requests tests the prediction.</p>
 <h2 id="quantization-validation-ladder">Quantization validation ladder<a class="headerlink" href="#quantization-validation-ladder" title="Permanent link">¶</a></h2>
 <p>Use a staged evaluation:</p>
 <ol>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="253" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 253" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>TWO HEAD GROUPS AND TWO SEQUENCE GROUPS</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="253"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-253)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="253" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="202" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="240" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,480) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="221" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,442) scale(1,-1)">TWO HEAD GROUPS AND TWO SEQUENCE GROUPS</text>
+			<rect x="18" y="209" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="82.9720458984375" y="182" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,364) scale(1,-1)">Heads 0–3</text>
+			<text x="297.9720458984375" y="182" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,364) scale(1,-1)">Heads 4–7</text>
+			<rect x="39" y="128" width="130" height="40" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="65.035986328125" y="151.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,302) scale(1,-1)">Rank 0  /  KV head 0</text>
+			<text x="64.34130859375" y="139.0" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,278) scale(1,-1)">Token shards 0 and 1</text>
+			<rect x="39" y="44" width="130" height="40" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="65.035986328125" y="67.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,134) scale(1,-1)">Rank 2  /  KV head 0</text>
+			<text x="64.34130859375" y="55.0" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,110) scale(1,-1)">Token shards 2 and 3</text>
+			<path d="M 97,126 L 97,87 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="97 87, 99.39713 91.38791, 94.60287 91.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<path d="M 111,87 L 111,126 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="111 126, 108.6029 121.6121, 113.3971 121.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<rect x="254" y="128" width="130" height="40" rx="5" ry="5" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="280.035986328125" y="151.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,302) scale(1,-1)">Rank 1  /  KV head 1</text>
+			<text x="279.34130859375" y="139.0" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,278) scale(1,-1)">Token shards 0 and 1</text>
+			<rect x="254" y="44" width="130" height="40" rx="5" ry="5" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="280.035986328125" y="67.0" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.2px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,134) scale(1,-1)">Rank 3  /  KV head 1</text>
+			<text x="279.34130859375" y="55.0" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,110) scale(1,-1)">Token shards 2 and 3</text>
+			<path d="M 312,126 L 312,87 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="312 87, 314.3971 91.38791, 309.6029 91.38791" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<path d="M 326,87 L 326,126 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="326 126, 323.6029 121.6121, 328.3971 121.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<path d="M 171,69 L 252,69 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="252 69, 247.6121 71.39713, 247.6121 66.60287" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 252,59 L 171,59 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="171 59, 175.3879 56.60287, 175.3879 61.39713" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 171,153 L 252,153 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="252 153, 247.6121 155.3971, 247.6121 150.6029" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 252,143 L 171,143 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<polygon points="171 143, 175.3879 140.6029, 175.3879 145.3971" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="201.557861328125" y="103" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(67%,25%,18%); stroke:none;" transform="translate(0,206) scale(1,-1)">Ring</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Exchange heads across each row. Circulate the two KV shards down each column.</text>
+		</g>
+	</g>
+</svg>

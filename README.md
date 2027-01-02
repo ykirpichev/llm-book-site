@@ -1,10 +1,14 @@
 # Engineering Large Language Models
 
-By Yury Kirpichev · Public edition, December 31, 2026
+By Yury Kirpichev · Public edition, January 1, 2027
 
 [Read the book](https://ykirpichev.github.io/llm-book-site/) · [Download the PDF](https://ykirpichev.github.io/llm-book-site/engineering-large-language-models.pdf)
 
-98 chapters on model foundations, training, inference, accelerators, distributed systems and application engineering, including diffusion transformers and flow matching. The reader includes diagrams, typeset mathematics, offline search and five optional companions.
+98 chapters in 15 parts on model foundations, training, inference, accelerators, distributed systems and application engineering, including diffusion transformers and flow matching. The reader includes diagrams, typeset mathematics, offline search and five optional companions.
+
+[Download the laboratory companion](https://ykirpichev.github.io/llm-book-site/llm-labs-v1.zip) · [SHA-256](https://ykirpichev.github.io/llm-book-site/llm-labs-v1.zip.sha256) · [Reading guide](https://ykirpichev.github.io/llm-book-site/introduction.html#working-with-the-examples)
+
+The January edition adds experiments on scaling, million-token retrieval, reinforcement learning, expert placement, checkpoint recovery and multimodal training. The PDF has 867 pages and the reader includes 152 figures.
 
 Explore the [SmolLM2 memory estimator](https://ykirpichev.github.io/llm-book-site/98-an-executable-research-record.html#workbench) and [download the PyTorch companion](https://ykirpichev.github.io/llm-book-site/98-an-executable-research-record.html#registry). Chapters 84–98 include 15 reproducible CPU studies with six pretrained checkpoints.
 

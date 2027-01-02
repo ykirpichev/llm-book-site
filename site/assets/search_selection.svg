@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="251" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 251" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>WHAT THE SELECTOR RECOVERS FROM SIXTEEN SAMPLES</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="251"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-251)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="251" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="200" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="238" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,476) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="219" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,438) scale(1,-1)">WHAT THE SELECTOR RECOVERS FROM SIXTEEN SAMPLES</text>
+			<rect x="18" y="207" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="19" y="181" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,362) scale(1,-1)">Arithmetic</text>
+			<text x="19" y="158" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,316) scale(1,-1)">Any candidate</text>
+			<rect x="103" y="157" width="263" height="9" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="103" y="157" width="263.0" height="9" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="385.53515625" y="158" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(56%,34%,2%); stroke:none;" transform="translate(0,316) scale(1,-1)">64 / 64</text>
+			<text x="19" y="141" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,282) scale(1,-1)">Public checks</text>
+			<rect x="103" y="140" width="263" height="9" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="103" y="140" width="263.0" height="9" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="385.53515625" y="141" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,282) scale(1,-1)">64 / 64</text>
+			<text x="19" y="124" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,248) scale(1,-1)">Vote</text>
+			<rect x="103" y="123" width="263" height="9" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="103" y="123" width="193.140625" height="9" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,92%,90%); fill-rule: evenodd;"/>
+			<text x="385.53515625" y="124" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(67%,25%,18%); stroke:none;" transform="translate(0,248) scale(1,-1)">47 / 64</text>
+			<text x="19" y="99" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,198) scale(1,-1)">Program synthesis</text>
+			<text x="19" y="76" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,152) scale(1,-1)">Any candidate</text>
+			<rect x="103" y="75" width="263" height="9" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="103" y="75" width="28.765625" height="9" style="stroke: rgb(56%,34%,2%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(98%,94%,85%); fill-rule: evenodd;"/>
+			<text x="389.984375" y="76" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(56%,34%,2%); stroke:none;" transform="translate(0,152) scale(1,-1)">7 / 64</text>
+			<text x="19" y="59" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,118) scale(1,-1)">Public checks</text>
+			<rect x="103" y="58" width="263" height="9" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="103" y="58" width="28.765625" height="9" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(89%,95%,95%); fill-rule: evenodd;"/>
+			<text x="389.984375" y="59" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,118) scale(1,-1)">7 / 64</text>
+			<text x="19" y="42" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,84) scale(1,-1)">Vote</text>
+			<rect x="103" y="41" width="263" height="9" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="389.984375" y="42" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(67%,25%,18%); stroke:none;" transform="translate(0,84) scale(1,-1)">0 / 64</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Each bar counts questions solved. The candidate set is identical within each task.</text>
+		</g>
+	</g>
+</svg>

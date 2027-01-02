@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="430" height="254" preserveAspectRatio="xMinYMin meet" viewBox="0 0 430 254" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>UNSEEN WIDTH / LOSS IN NATS PER TARGET</title>
+	
+	<clipPath id="clip">
+		<rect x="0" y="0" width="430" height="254"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-254)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="430" height="254" rx="7" ry="7" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="1" y="203" width="428" height="50" rx="6" ry="6" style="stroke: rgb(96%,97%,98%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<text x="18" y="241" style="font-family: Arial, sans-serif;font-weight:700; font-size: 6.5px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,482) scale(1,-1)">COMPUTATION / STATE / SYSTEMS</text>
+			<text x="18" y="222" style="font-family: Arial, sans-serif;font-weight:700; font-size: 10.5px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,444) scale(1,-1)">UNSEEN WIDTH / LOSS IN NATS PER TARGET</text>
+			<rect x="18" y="210" width="28" height="2" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<text x="22.87890625" y="50.0" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,100) scale(1,-1)">0.6</text>
+			<path d="M 41,53 L 326,53 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="22.87890625" y="93.2" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,186) scale(1,-1)">1.0</text>
+			<path d="M 41,96.2 L 326,96.2 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="22.87890625" y="136.39999999999998" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,272) scale(1,-1)">1.4</text>
+			<path d="M 41,139.4 L 326,139.4 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="22.87890625" y="179.60000000000002" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,359) scale(1,-1)">1.8</text>
+			<path d="M 41,182.6 L 326,182.6 Z" style="stroke: rgb(85%,89%,92%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="37.990234375" y="37" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,74) scale(1,-1)">7,680</text>
+			<text x="125.765625" y="37" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,74) scale(1,-1)">15,360</text>
+			<text x="215.765625" y="37" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,74) scale(1,-1)">30,720</text>
+			<text x="305.765625" y="37" style="font-family: Arial, sans-serif; font-size: 8px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,74) scale(1,-1)">61,440</text>
+			<path d="M 48,162.126085 L 138,109.844393 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 138,109.844393 L 228,85.454121 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<path d="M 228,85.454121 L 318,74.075657 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<rect x="46" y="160.12608512938016" width="4" height="4.0" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<rect x="136" y="107.84439279533981" width="4" height="4.0" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<rect x="226" y="83.45412089482149" width="4" height="4.0" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<rect x="316" y="72.07565671695312" width="4" height="4.0" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(67%,25%,18%); fill-rule: evenodd;"/>
+			<path d="M 48,123.511355 L 138,111.946382 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 138,111.946382 L 228,93.727076 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<path d="M 228,93.727076 L 318,67.781393 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<rect x="46" y="121.51135511398314" width="4" height="4.0" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="136" y="109.9463822364807" width="4" height="4.0" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="226" y="91.72707624435424" width="4" height="4.0" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<rect x="316" y="65.78139252662659" width="4" height="4.0" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(2%,42%,47%); fill-rule: evenodd;"/>
+			<path d="M 338,155 L 355,155 Z" style="stroke: rgb(67%,25%,18%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 3;"/>
+			<text x="360" y="152" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(67%,25%,18%); stroke:none;" transform="translate(0,304) scale(1,-1)">Forecast</text>
+			<path d="M 338,134 L 355,134 Z" style="stroke: rgb(2%,42%,47%); stroke-linecap: butt; stroke-width: 1.2;"/>
+			<text x="360" y="131" style="font-family: Arial, sans-serif;font-weight:700; font-size: 8px;fill: rgb(2%,42%,47%); stroke:none;" transform="translate(0,262) scale(1,-1)">Measured</text>
+			<text x="18" y="17" style="font-family: Arial, sans-serif; font-size: 8.2px;fill: rgb(32%,40%,47%); stroke:none;" transform="translate(0,34) scale(1,-1)">Input tokens on a doubling scale. The solid line averages three runs at width 96.</text>
+		</g>
+	</g>
+</svg>
