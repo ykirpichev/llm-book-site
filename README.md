@@ -28,7 +28,7 @@ The December edition compares FlashAttention 1–4, works through GPU, TPU and T
 - [Chapter 48](https://ykirpichev.github.io/llm-book-site/48-rag-vector-search-and-evaluation-pipelines.html) traces a wrong answer back through retrieval and generation.
 - [Chapter 57](https://ykirpichev.github.io/llm-book-site/57-diffusion-transformers-flow-matching-and-parallel-generation.html) follows the decisions that earn a reward during denoising.
 
-This repository contains the generated reading site and its 790-page PDF. It does not contain the private authoring repository or its history. Corrections are welcome through [Issues](https://github.com/ykirpichev/llm-book-site/issues).
+This repository contains the reading site, PDF and laboratory companion. The authoring repository and its history remain private. Corrections are welcome through [Issues](https://github.com/ykirpichev/llm-book-site/issues).
 
 ## Review and validation
 
